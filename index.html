@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.38.0">
+<meta name="app-versao" content="5.38.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -4606,7 +4606,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.38.0';
+  return '5.38.1';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -7321,23 +7321,37 @@ var _BUSCA_SINONIMOS = {
 
 function _semAcBusca(t){ return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
 
+/* 5.38.1: alem do menu e da Recepcao, os cards que moram dentro de outro
+   card (Fechamento Teachers, Nivelamento, Prospectos). O "pai" e aberto antes. */
+var _SUBGRADES = [
+  { grade: 'fechaSubcards', pai: 'cardFechaTeachers',    nome: 'Fechamento Teachers' },
+  { grade: 'nivSubcards',   pai: 'recepCardNivelamento', nome: 'Nivelamento' },
+  { grade: 'prospSubcards', pai: 'recepCardProspectos',  nome: 'Prospectos' }
+];
+
 function _cardsBuscaveis(){
   var grades = [];
   if(_temMenuPrincipal() || !(PERM && PERM.recepcao)) grades.push('menuCards');
   if(PERM && PERM.recepcao) grades.push('recepCards');
-  var out = [];
-  grades.forEach(function(g){
-    var grade = document.getElementById(g);
+  var out = [], porId = {};
+  var juntar = function(gradeId, pai, nomePai){
+    var grade = document.getElementById(gradeId);
     if(!grade) return;
     Array.prototype.forEach.call(grade.querySelectorAll('.menu-card[id]'), function(el){
-      if(el.classList.contains('hidden') || el.disabled) return;
+      if(el.classList.contains('hidden') || el.disabled || porId[el.id]) return;
       var tit = el.querySelector('.menu-card-titulo'), sub = el.querySelector('.menu-card-sub');
       var sec = '', p = el.previousElementSibling;
       while(p){ if(p.classList.contains('sec-titulo')){ sec = p.textContent.trim(); break; } p = p.previousElementSibling; }
-      out.push({ el: el, id: el.id, grade: g, titulo: tit ? tit.textContent.trim() : el.id,
-        sub: sub ? sub.textContent.trim() : '', secao: sec,
-        texto: _semAcBusca([tit && tit.textContent, sub && sub.textContent, el.getAttribute('data-dica'), _BUSCA_SINONIMOS[el.id], sec].join(' ')) });
+      var c = { el: el, id: el.id, grade: gradeId, pai: pai || null, titulo: tit ? tit.textContent.trim() : el.id,
+        sub: sub ? sub.textContent.trim() : '', secao: nomePai || sec,
+        texto: _semAcBusca([tit && tit.textContent, sub && sub.textContent, el.getAttribute('data-dica'), _BUSCA_SINONIMOS[el.id], sec, nomePai].join(' ')) };
+      porId[el.id] = c; out.push(c);
     });
+  };
+  grades.forEach(function(g){ juntar(g); });
+  _SUBGRADES.forEach(function(sg){
+    var pai = porId[sg.pai];
+    if(pai) juntar(sg.grade, pai, sg.nome);   // so entra se a pessoa enxerga o card "pai"
   });
   return out;
 }
@@ -7365,7 +7379,7 @@ function _montarBuscaCards(){
       res.classList.remove('hidden');
       res.innerHTML = achados.length ? achados.map(function(c, i){
         return '<button type="button" class="bc-item" data-i="' + i + '"><b>' + _escH(c.titulo) + '</b>'
-          + '<span>' + _escH([c.grade === 'recepCards' ? 'Recepção' : 'Menu', c.secao].filter(Boolean).join(' · ')) + (c.sub ? ' · ' + _escH(c.sub) : '') + '</span></button>';
+          + '<span>' + _escH([(c.pai || c).grade === 'recepCards' ? 'Recepção' : 'Menu', c.secao].filter(Boolean).join(' · ')) + (c.sub ? ' · ' + _escH(c.sub) : '') + '</span></button>';
       }).join('') : '<div class="bc-vazio">Nenhum card com esse nome.</div>';
       Array.prototype.forEach.call(res.querySelectorAll('.bc-item'), function(b){
         b.onclick = function(){ _abrirCardBuscado(achados[Number(this.dataset.i)], campo, res); };
@@ -7383,20 +7397,44 @@ function _abrirCardBuscado(c, campo, res){
   if(!c) return;
   campo.value = ''; res.classList.add('hidden'); res.innerHTML = '';
   var telaR = document.getElementById('telaRecepcao');
-  if(c.grade === 'recepCards' && telaR && telaR.classList.contains('hidden')){
-    // mora na Recepcao: abre a Recepcao antes, guardando o menu para o Voltar
-    _navGuardar();
+  var telaM = $telaMenu;
+  var visivel = function(el){ return el && !el.classList.contains('hidden'); };
+  var origem = visivel(telaR) ? telaR : (visivel(telaM) ? telaM : null);
+
+  // guarda a tela de onde a busca foi feita: e para ela que o Voltar retorna
+  _navGuardar();
+  var n = _NAV_HIST.length;
+
+  var alvo = c.pai || c;   // card que mora dentro de outro: primeiro abre o de fora
+  if(alvo.grade === 'recepCards' && !visivel(telaR)){
+    // card da Recepcao buscado no menu: abre a Recepcao antes
     _PAINEL_VEIO_DO_MENU = false;
-    $telaMenu.classList.add('hidden');
+    telaM.classList.add('hidden');
     abrirRecepcao();
-    var n = _NAV_HIST.length;
-    c.el.click();
-    // o clique no card guardou a tela de cards da Recepcao, que a pessoa nem viu:
-    // tira esse passo, para o Voltar levar direto de volta ao menu
-    if(_NAV_HIST.length > n) _NAV_HIST.splice(n, 1);
-    return;
+  }else if(alvo.grade === 'menuCards' && !visivel(telaM)){
+    // 5.38.1: card do menu buscado na Recepcao. O card so esconde o menu ao
+    // abrir; a Recepcao ficava aberta por baixo e a tela nova ocupava metade.
+    telaR.classList.add('hidden');
+    telaM.classList.remove('hidden');
   }
-  c.el.click();
+  alvo.el.click();
+  if(c.pai) c.el.click();
+  // o clique guardou uma tela de passagem que a pessoa nem viu: sai da pilha
+  if(_NAV_HIST.length > n) _NAV_HIST.splice(n);
+  _umaTelaSo(origem);
+  setTimeout(function(){ _umaTelaSo(origem); }, 400);   // cards que abrem a tela depois de buscar dados
+}
+
+/** 5.38.1: rede de seguranca. Nunca duas telas inteiras abertas ao mesmo tempo. */
+function _umaTelaSo(origem){
+  var abertas = Array.prototype.filter.call(document.querySelectorAll('[id^="tela"]'), function(t){
+    return t.id !== 'telaLogin' && t.parentElement && !t.parentElement.closest('[id^="tela"]') && !t.classList.contains('hidden');
+  });
+  if(abertas.length <= 1) return;
+  // fica a tela nova; a de origem (menu ou recepcao) sai
+  var sair = abertas.filter(function(t){ return t === origem || t.id === 'telaMenu' || t.id === 'telaRecepcao'; });
+  if(sair.length === abertas.length) sair = sair.filter(function(t){ return t === origem; });
+  sair.forEach(function(t){ t.classList.add('hidden'); });
 }
 
 /* ===== 3.2.0: MEDIDOR DE FORCA DA SENHA ===== */
