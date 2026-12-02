@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.38.1">
+<meta name="app-versao" content="5.40.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -872,6 +872,38 @@
   .rel-hist{ font-size:11.5px; color:#9a9a94; margin-top:5px; line-height:1.5; }
   .rel-hist a{ color:var(--verde-escuro); }
   #relPalco{ position:fixed; left:-10000px; top:0; width:794px; background:#fff; }
+  /* ===== 5.40.0: geracao em lote ===== */
+  .lote-box{ margin:18px 20px 28px; border:1px solid var(--linha); border-radius:14px; padding:16px; background:var(--branco); }
+  .lote-cab b{ display:block; font-size:15px; color:var(--carvao); }
+  .lote-cab span{ font-size:12px; color:#9a9a94; }
+  .lote-ctrl{ display:flex; gap:10px; margin:12px 0; }
+  .lote-ctrl .field{ flex:1; }
+  .lote-turma{ width:100%; margin:12px 0 8px; }
+  .lote-chips{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .lote-chip{ font-family:'Poppins',sans-serif; font-size:12px; border:1px solid var(--linha); background:var(--perola);
+    color:var(--carvao); border-radius:20px; padding:6px 12px; cursor:pointer; }
+  .lote-chip.on{ background:var(--verde-escuro); color:#fff; border-color:var(--verde-escuro); }
+  .lote-lendo{ font-size:11.5px; color:#9a9a94; }
+  .lote-marcar{ font-size:12px; color:#9a9a94; margin:10px 0 6px; }
+  .lote-marcar a{ color:var(--verde-escuro); font-weight:600; cursor:pointer; text-decoration:underline; }
+  .lote-item, .lote-baixar{ text-transform:none !important; letter-spacing:normal !important; font-weight:400 !important; }
+  .lote-nome{ font-weight:600; }
+  .lote-item{ display:flex; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px solid var(--linha); cursor:pointer; }
+  .lote-item input{ width:18px; height:18px; accent-color:var(--verde-escuro); flex:0 0 auto; }
+  .lote-item.off{ cursor:default; }
+  .lote-nome{ flex:1; font-size:13.5px; color:var(--carvao); line-height:1.3; }
+  .lote-nome small{ display:block; font-size:11px; color:#9a9a94; }
+  .lote-st{ font-size:11px; font-weight:600; border-radius:6px; padding:3px 8px; white-space:nowrap; }
+  .lote-st.pronto{ background:#E6EEE9; color:#4D6B5A; }
+  .lote-st.falta1, .lote-st.falta2{ background:#FDF6E3; color:#7a5c14; }
+  .lote-st.sem, .lote-st.erro{ background:#FBECE9; color:#8a3b2d; }
+  .lote-st.carregando{ background:var(--perola); color:#9a9a94; }
+  .lote-baixar{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--carvao); margin:14px 0 10px; }
+  .lote-barra{ height:8px; background:var(--perola); border-radius:5px; overflow:hidden; margin:14px 0 8px; }
+  .lote-barra i{ display:block; height:100%; background:var(--verde-escuro); transition:width .3s; }
+  .lote-log{ font-size:12px; line-height:1.7; color:var(--carvao); }
+  .lote-log .ok{ color:#3E8E5A; } .lote-log .ruim{ color:#8a3b2d; }
+  .lote-txt{ width:100%; min-height:180px; margin-top:12px; font-size:12px; border-radius:10px; border:1px solid var(--linha); padding:10px; box-sizing:border-box; }
   /* ===== 3.6.1: Livros e licoes parava de caber e a tela deslizava ===== */
   /* o <select> com texto longo ("Functional English 2 - 17 licao(oes) - 10 turma(s)")
      empurrava a largura para fora da tela no celular, e o dedo arrastava a pagina toda */
@@ -2006,6 +2038,30 @@
     </div>
 
     <div class="assess-resultado" id="assessResultado"></div>
+
+    <!-- 5.40.0: geracao em lote -->
+    <div class="lote-box">
+      <div class="lote-cab"><b>Gerar em lote</b><span>Vários alunos de uma vez, com as pendências de checkpoint</span></div>
+      <div class="lote-ctrl">
+        <div class="field"><label for="loteSemestre">Semestre</label><select id="loteSemestre"></select></div>
+        <div class="field"><label for="loteTipo">Relatório</label>
+          <select id="loteTipo"><option value="semestral">Do semestre</option><option value="final">Completo, desde o Dia 1</option></select></div>
+      </div>
+      <button class="per-btn" id="btnLoteCarregar" style="width:100%;">Carregar alunos</button>
+      <div id="loteFiltros" class="hidden">
+        <select id="loteTurma" class="lote-turma"></select>
+        <div id="loteChips" class="lote-chips"></div>
+        <div class="lote-marcar"><a onclick="_loteMarcarTodos(true)">Marcar todos os prontos</a> · <a onclick="_loteMarcarTodos(false)">Desmarcar</a>
+          · <a onclick="copiarPendenciasLote()">Copiar pendências</a></div>
+      </div>
+      <div id="loteLista"></div>
+      <div id="loteAcoes" class="hidden">
+        <label class="lote-baixar"><input type="checkbox" id="loteBaixar"> Baixar também neste computador</label>
+        <button class="per-btn final" id="btnLoteGerar" onclick="gerarLote()" disabled>Selecione os alunos</button>
+        <button class="per-btn hidden" id="btnLoteParar" onclick="_LOTE.parar=true;this.textContent='Parando depois deste...';" style="width:100%;margin-top:8px;background:#9a9a94;">Parar</button>
+      </div>
+      <div id="loteProgresso"></div>
+    </div>
   </div>
 
   <!-- TELA MATERIAIS -->
@@ -4606,7 +4662,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.38.1';
+  return '5.40.0';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -10409,25 +10465,97 @@ function radarSVG(series, tam, comRotulo){
   return p.join('');
 }
 
+/* ======================================================================
+   5.39.0: RELATORIOS DO ASSESSMENT EM CONCEITOS (A+ ... D)
+   O aluno nao ve mais nota de 0 a 10. A nota e lida DENTRO do nivel dele:
+   um B- num A2 quer dizer "no caminho do B1". A tabela abaixo e a unica
+   fonte da conversao: mudou aqui, muda em todo o relatorio e na legenda.
+   ====================================================================== */
+var ESCALA_CONCEITO = [
+  { min:9.5, letra:'A+' }, { min:9.0, letra:'A'  }, { min:8.5, letra:'A-' },
+  { min:8.0, letra:'B+' }, { min:7.5, letra:'B'  }, { min:7.0, letra:'B-' },
+  { min:6.5, letra:'C+' }, { min:6.0, letra:'C'  }, { min:5.0, letra:'C-' },
+  { min:4.0, letra:'D+' }, { min:0,   letra:'D'  }
+];
+
+/* faixas da legenda: textos sempre no tom de incentivo */
+var FAIXAS_CONCEITO = [
+  { letras:['A+','A','A-'], cor:'#4D6B5A', fundo:'#E6EEE9', nome:'Destaque',
+    texto:function(n,p){ return 'Domínio acima do esperado para o ' + n + '. Você já está preparando o terreno para o ' + p + '.'; } },
+  { letras:['B+','B','B-'], cor:'#6E9180', fundo:'#EEF3F0', nome:'No caminho certo',
+    texto:function(n,p){ return 'Ótimo ritmo no ' + n + '. Cada aula está levando você direto ao ' + p + '.'; } },
+  { letras:['C+','C','C-'], cor:'#B8925A', fundo:'#F7F0E4', nome:'Base sólida',
+    texto:function(n,p){ return 'Você tem o que o ' + n + ' pede. Com constância, o próximo degrau chega rápido.'; } },
+  { letras:['D+','D'], cor:'#DB776B', fundo:'#FBECE9', nome:'Em construção',
+    texto:function(n,p){ return 'É aqui que mora o maior potencial de crescimento. Com prática guiada, a evolução aparece logo.'; } }
+];
+
+var PROXIMO_NIVEL = { 'A1':'A2', 'A2':'B1', 'B1':'B2', 'B2':'C1', 'C1':'C2', 'C2':'C2' };
+var TRILHA_NIVEIS = ['A1','A2','B1','B2','C1','C2'];
+
+function conceito(v){
+  v = Number(v) || 0;
+  for(var i=0;i<ESCALA_CONCEITO.length;i++){ if(v >= ESCALA_CONCEITO[i].min) return ESCALA_CONCEITO[i].letra; }
+  return 'D';
+}
+/** posicao na escada: D = 0 ... A+ = 10. Diferenca entre posicoes = degraus. */
+function degrau(v){
+  var l = conceito(v);
+  for(var i=0;i<ESCALA_CONCEITO.length;i++){ if(ESCALA_CONCEITO[i].letra === l) return ESCALA_CONCEITO.length-1-i; }
+  return 0;
+}
+function faixaDe(letra){
+  for(var i=0;i<FAIXAS_CONCEITO.length;i++){ if(FAIXAS_CONCEITO[i].letras.indexOf(letra) >= 0) return FAIXAS_CONCEITO[i]; }
+  return FAIXAS_CONCEITO[FAIXAS_CONCEITO.length-1];
+}
+function _nivelBase(n){ var m = String(n||'').toUpperCase().match(/[ABC][12]/); return m ? m[0] : ''; }
+function _proxNivel(n){ var b = _nivelBase(n); return PROXIMO_NIVEL[b] || 'próximo nível'; }
+
+function selo(v, tam){
+  var l = conceito(v), f = faixaDe(l);
+  return '<span class="selo' + (tam ? ' ' + tam : '') + '" style="color:' + f.cor + ';background:' + f.fundo
+    + ';border-color:' + f.cor + '33;">' + l + '</span>';
+}
+/** percentual de melhora. So mostra quando e positivo. */
+function _pct(a, b){
+  a = Number(a)||0; b = Number(b)||0;
+  if(a <= 0 || b <= a) return '';
+  return '+' + Math.round((b-a)/a*100) + '%';
+}
+function _degrausTxt(n){
+  if(n > 0) return '▲ ' + n + (n === 1 ? ' degrau' : ' degraus');
+  if(n === 0) return 'Consolidando';
+  return 'Em ajuste';
+}
+function _evoCel(a, b){
+  var n = degrau(b) - degrau(a);
+  if(n > 0) return '<td class="ev up">▲ ' + n + '</td>';
+  if(n === 0) return '<td class="ev flat">mantido</td>';
+  return '<td class="ev foco">foco</td>';
+}
+function _media(arr){ return arr.reduce(function(x,y){ return x+Number(y); },0) / (arr.length||1); }
+function _esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function _primeiroNome(n){ return String(n||'').trim().split(/\s+/)[0] || ''; }
+
 function linhaSVG(valores, rotulos){
-  var larg=430, alt=120, esq=26, dir=8, topo=10, base=22;
+  var larg=690, alt=130, esq=40, dir=34, topo=18, base=22;
   var w = larg-esq-dir, h = alt-topo-base, pts=[], extra=[];
-  valores.forEach(function(v,i){
-    var x = esq + (w*i/Math.max(1, valores.length-1));
-    var y = topo + h - (h*(v-4)/6);
-    pts.push(x.toFixed(1)+','+y.toFixed(1));
-    extra.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4" fill="#5A7568"/>');
-    extra.push('<text x="'+x.toFixed(1)+'" y="'+(y-7).toFixed(1)+'" text-anchor="middle" font-size="8" '
-      +'font-weight="700" fill="#5A7568" font-family="Poppins">'+v.toFixed(1).replace('.',',')+'</text>');
-    extra.push('<text x="'+x.toFixed(1)+'" y="'+(alt-7)+'" text-anchor="middle" font-size="7.5" '
-      +'fill="#8a8a84" font-family="Poppins">'+rotulos[i]+'</text>');
-  });
+  function y(v){ return topo + h - (h*(Math.max(4,v)-4)/6); }
   var grade = '';
-  [4,6,8,10].forEach(function(g){
-    var y = topo + h - (h*(g-4)/6);
-    grade += '<line x1="'+esq+'" y1="'+y.toFixed(1)+'" x2="'+(larg-dir)+'" y2="'+y.toFixed(1)
-      +'" stroke="#E4E1DA" stroke-width="0.6"/><text x="'+(esq-4)+'" y="'+(y+2.5).toFixed(1)
-      +'" text-anchor="end" font-size="7" fill="#b5b0a6" font-family="Poppins">'+g+'</text>';
+  [[10,'A+'],[8,'B+'],[6,'C'],[4,'D+']].forEach(function(g){
+    grade += '<line x1="'+esq+'" y1="'+y(g[0]).toFixed(1)+'" x2="'+(larg-dir)+'" y2="'+y(g[0]).toFixed(1)
+      +'" stroke="#E4E1DA" stroke-width="0.6"/><text x="'+(esq-6)+'" y="'+(y(g[0])+3).toFixed(1)
+      +'" text-anchor="end" font-size="8" font-weight="600" fill="#b5b0a6" font-family="Poppins">'+g[1]+'</text>';
+  });
+  valores.forEach(function(v,i){
+    var x = esq + (valores.length > 1 ? w*i/(valores.length-1) : w/2);
+    pts.push(x.toFixed(1)+','+y(v).toFixed(1));
+    var f = faixaDe(conceito(v));
+    extra.push('<circle cx="'+x.toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="9" fill="'+f.fundo+'" stroke="'+f.cor+'" stroke-width="1.4"/>');
+    extra.push('<text x="'+x.toFixed(1)+'" y="'+(y(v)+3).toFixed(1)+'" text-anchor="middle" font-size="8" '
+      +'font-weight="700" fill="'+f.cor+'" font-family="Poppins">'+conceito(v)+'</text>');
+    extra.push('<text x="'+x.toFixed(1)+'" y="'+(alt-5)+'" text-anchor="middle" font-size="8" '
+      +'fill="#8a8a84" font-family="Poppins">'+rotulos[i]+'</text>');
   });
   return '<svg viewBox="0 0 '+larg+' '+alt+'" width="'+larg+'" height="'+alt+'" xmlns="http://www.w3.org/2000/svg">'
     + grade + '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#5A7568" stroke-width="2"/>'
@@ -10437,44 +10565,88 @@ function linhaSVG(valores, rotulos){
 var CSS_REL = '<style>'
  + '.rel{font-family:Poppins,sans-serif;color:#2B2E2C;font-size:9.5pt;width:794px;'
  + 'box-sizing:border-box;padding:0;background:#fff;}'
- + '.rel .pg{padding:14mm 13mm;box-sizing:border-box;}'
- + '.rel .topo{display:flex;justify-content:space-between;align-items:flex-start;'
+ + '.rel .pg{padding:6mm 13mm;box-sizing:border-box;}'
+ + '.rel .topo{display:flex;justify-content:space-between;align-items:center;'
  + 'border-bottom:2px solid #5A7568;padding-bottom:8px;margin-bottom:12px;}'
- + '.rel .topo img{width:56px;}.rel .tt{text-align:right;}'
- + '.rel .tt h1{margin:0;font-size:14pt;white-space:nowrap;color:#5A7568;font-weight:700;}'
+ + '.rel .topo img{width:86px;}.rel .tt{text-align:right;}'
+ + '.rel .tt h1{margin:0;font-size:15pt;white-space:nowrap;color:#5A7568;font-weight:700;}'
  + '.rel .tt p{margin:2px 0 0;font-size:8.5pt;color:#8a8a84;}'
- + '.rel .ident{background:#F5F4F0;border-radius:8px;padding:9px 12px;margin-bottom:12px;'
- + 'display:flex;flex-wrap:wrap;gap:5px 26px;}'
+ + '.rel .ident{background:#F5F4F0;border-radius:8px;padding:8px 12px;margin-bottom:12px;'
+ + 'display:flex;flex-wrap:wrap;gap:4px 24px;}'
  + '.rel .ident div{font-size:8.5pt;}.rel .ident span{color:#8a8a84;}'
- + '.rel h2{font-size:9pt;text-transform:uppercase;letter-spacing:.09em;color:#5A7568;margin:0 0 7px;font-weight:700;}'
+ + '.rel h2{font-size:8.5pt;text-transform:uppercase;letter-spacing:.09em;color:#5A7568;margin:0 0 7px;font-weight:700;}'
  + '.rel .duas{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;}'
  + '.rel table{width:100%;border-collapse:collapse;font-size:8.5pt;}'
  + '.rel th{background:#5A7568;color:#fff;text-align:left;padding:5px 7px;font-weight:600;'
  + 'font-size:7.5pt;text-transform:uppercase;}'
- + '.rel td{padding:4.5px 7px;border-bottom:1px solid #E4E1DA;}'
- + '.rel td.n{text-align:center;font-weight:600;width:38px;}'
- + '.rel .ev{text-align:center;width:44px;font-weight:700;font-size:8pt;}'
- + '.rel .up{color:#3E8E5A;}.rel .flat{color:#b5b0a6;}'
+ + '.rel td{padding:4px 7px;border-bottom:1px solid #E4E1DA;}'
+ + '.rel td.n{text-align:center;width:46px;}'
+ + '.rel .ev{text-align:center;width:62px;font-weight:700;font-size:7.5pt;}'
+ + '.rel .up{color:#3E8E5A;}.rel .flat{color:#a5a09a;font-weight:500;}.rel .foco{color:#B8925A;font-weight:600;}'
+ + '.rel .selo{display:inline-block;min-width:26px;text-align:center;font-weight:700;font-size:8pt;'
+ + 'border:1px solid;border-radius:6px;padding:1px 5px;}'
+ + '.rel .selo.g{font-size:20pt;min-width:56px;border-radius:12px;padding:4px 10px;border-width:1.5px;}'
+ + '.rel .selo.m{font-size:12pt;min-width:36px;border-radius:8px;padding:2px 7px;}'
  + '.rel .leg{display:flex;gap:14px;font-size:7.5pt;color:#6b6b64;margin-top:4px;justify-content:center;}'
  + '.rel .leg i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:4px;}'
  + '.rel .card{border:1px solid #E4E1DA;border-left:3px solid #5A7568;border-radius:7px;'
- + 'padding:9px 11px;margin-bottom:8px;}'
+ + 'padding:9px 11px;margin-bottom:8px;page-break-inside:avoid;}'
  + '.rel .card h3{margin:0 0 4px;font-size:8.5pt;color:#5A7568;}'
- + '.rel .card p{margin:0;font-size:8.5pt;line-height:1.45;color:#4a4a44;}'
+ + '.rel .card p{margin:0;font-size:9pt;line-height:1.5;color:#4a4a44;font-family:Lora,serif;font-style:italic;}'
+ + '.rel .card.cp1{border-left-color:#B9C4BC;}'
+ + '.rel .hero{display:flex;align-items:center;gap:16px;background:linear-gradient(120deg,#5A7568,#6E9180);'
+ + 'color:#fff;border-radius:12px;padding:14px 18px;margin-bottom:12px;}'
+ + '.rel .hero .txt{flex:1;}'
+ + '.rel .hero h2{color:#fff;font-size:14pt;text-transform:none;letter-spacing:0;margin:0 0 3px;}'
+ + '.rel .hero p{margin:0;font-size:8.5pt;opacity:.9;line-height:1.45;}'
+ + '.rel .hero .salto{display:flex;align-items:center;gap:8px;}'
+ + '.rel .hero .selo.g{background:#fff !important;}'
+ + '.rel .hero .seta{font-size:16pt;opacity:.85;}'
+ + '.rel .hero .pct{background:#DB776B;color:#fff;border-radius:20px;padding:3px 10px;font-size:9pt;font-weight:700;'
+ + 'display:inline-block;margin-top:6px;}'
+ + '.rel .dest{display:flex;gap:9px;margin-bottom:12px;}'
+ + '.rel .dest>div{flex:1;border-radius:9px;padding:9px 11px;background:#F5F4F0;}'
+ + '.rel .dest>div>span{display:block;font-size:7pt;text-transform:uppercase;letter-spacing:.08em;color:#8a8a84;font-weight:600;}'
+ + '.rel .dest b{display:block;font-size:10.5pt;color:#2B2E2C;margin:2px 0 1px;}'
+ + '.rel .dest small{font-size:7.5pt;color:#6b6b64;line-height:1.35;display:block;}'
+ + '.rel .trilha{display:flex;align-items:center;margin:4px 0 14px;}'
+ + '.rel .trilha .no{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;'
+ + 'justify-content:center;font-weight:700;font-size:8.5pt;background:#F5F4F0;color:#b5b0a6;border:1.5px solid #E4E1DA;}'
+ + '.rel .trilha .no.feito{background:#E6EEE9;color:#4D6B5A;border-color:#B9C4BC;}'
+ + '.rel .trilha .no.atual{background:#5A7568;color:#fff;border-color:#5A7568;width:42px;height:42px;font-size:10pt;}'
+ + '.rel .trilha .no.alvo{background:#fff;color:#DB776B;border:1.5px dashed #DB776B;}'
+ + '.rel .trilha .ln{flex:1;height:3px;background:#E4E1DA;}'
+ + '.rel .trilha .ln.feito{background:#B9C4BC;}'
+ + '.rel .trilha .ln.prog{background:linear-gradient(90deg,#5A7568 var(--p),#E4E1DA var(--p));}'
+ + '.rel .livro{border:1px solid #E4E1DA;border-radius:9px;padding:10px 12px;margin-bottom:12px;}'
+ + '.rel .livro .lt{display:flex;justify-content:space-between;align-items:baseline;}'
+ + '.rel .livro .lt b{font-size:10pt;color:#2B2E2C;}.rel .livro .lt span{font-size:8pt;color:#8a8a84;}'
+ + '.rel .barra{height:7px;background:#EEEBE4;border-radius:5px;overflow:hidden;margin:7px 0 6px;}'
+ + '.rel .barra i{display:block;height:100%;background:#5A7568;border-radius:5px;}'
+ + '.rel .chips{display:flex;flex-wrap:wrap;gap:4px;}'
+ + '.rel .chips span{font-size:7pt;background:#F5F4F0;border-radius:4px;padding:2px 6px;color:#4a4a44;}'
+ + '.rel .como{border:1px solid #E4E1DA;border-radius:9px;padding:11px 13px;page-break-inside:avoid;}'
+ + '.rel .como .intro{font-size:8.5pt;color:#4a4a44;margin:0 0 9px;line-height:1.45;}'
+ + '.rel .faixa{display:flex;align-items:center;gap:11px;padding:6px 0;border-top:1px solid #F0EDE6;}'
+ + '.rel .faixa .ls{flex:0 0 128px;min-width:128px;display:flex;gap:3px;}'
+ + '.rel .faixa b{display:block;font-size:8.5pt;}.rel .faixa small{font-size:8pt;color:#6b6b64;line-height:1.35;}'
  + '.rel .kpis{display:flex;gap:9px;margin-bottom:12px;}'
  + '.rel .kpi{flex:1;background:#F5F4F0;border-radius:8px;padding:9px 10px;text-align:center;}'
  + '.rel .kpi b{display:block;font-size:16pt;color:#5A7568;line-height:1.1;}'
  + '.rel .kpi span{font-size:7pt;color:#8a8a84;text-transform:uppercase;}'
- + '.rel .pe{border-top:1px solid #E4E1DA;margin-top:12px;padding-top:7px;font-size:7pt;'
+ + '.rel .fecho{text-align:center;font-family:Lora,serif;font-style:italic;color:#5A7568;font-size:10.5pt;margin:14px 0 2px;}'
+ + '.rel .pe{border-top:1px solid #E4E1DA;margin-top:10px;padding-top:7px;font-size:7pt;'
  + 'color:#a5a09a;text-align:center;font-style:italic;}'
- + '.rel .capa{text-align:center;padding-top:38mm;}'
- + '.rel .capa img{width:150px;margin-bottom:14px;}'
+ + '.rel .capa{text-align:center;padding-top:34mm;}'
+ + '.rel .capa img{width:170px;margin-bottom:14px;}'
  + '.rel .capa h1{font-size:24pt;color:#5A7568;margin:0 0 4px;}'
  + '.rel .capa .nome{font-size:17pt;font-weight:600;margin:16px 0 4px;}'
  + '.rel .capa .per{font-size:10pt;color:#8a8a84;}'
- + '.rel .capa .sel{display:inline-block;margin-top:26px;border:1.5px solid #DB776B;color:#DB776B;'
+ + '.rel .capa .sel{display:inline-block;margin-top:22px;border:1.5px solid #DB776B;color:#DB776B;'
  + 'border-radius:20px;padding:7px 20px;font-size:9pt;font-weight:600;}'
- + '.rel .sem{border:1px solid #E4E1DA;border-radius:8px;padding:10px 12px;margin-bottom:10px;}'
+ + '.rel .capa .salto{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:26px;}'
+ + '.rel .capa .salto small{display:block;font-size:7.5pt;color:#8a8a84;text-transform:uppercase;margin-top:4px;}'
+ + '.rel .sem{border:1px solid #E4E1DA;border-radius:8px;padding:10px 12px;margin-bottom:10px;page-break-inside:avoid;}'
  + '.rel .sem .cab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;}'
  + '.rel .sem .cab b{font-size:10pt;color:#5A7568;}'
  + '.rel .sem .cab span{font-size:8pt;color:#8a8a84;}'
@@ -10486,25 +10658,113 @@ function _cabRel(titulo, sub){
   return '<div class="topo"><img src="'+LOGO_REL_COR+'"><div class="tt"><h1>'+titulo
     +'</h1><p>'+sub+'</p></div></div>';
 }
-function _n1(v){ return (Math.round(v*10)/10).toFixed(1).replace('.',','); }
 
 function _tabelaRel(a, b, ra, rb){
   var linhas = '';
   SKILLS_REL.forEach(function(s, i){
-    var d = b[i] - a[i];
-    var cls = d > 0 ? 'up' : 'flat', sinal = d > 0 ? ('+'+d) : (d < 0 ? String(d) : '=');
-    linhas += '<tr><td>'+s+'</td><td class="n">'+a[i]+'</td><td class="n">'+b[i]
-      + '</td><td class="ev '+cls+'">'+sinal+'</td></tr>';
+    linhas += '<tr><td>'+s+'</td><td class="n">'+selo(a[i])+'</td><td class="n">'+selo(b[i])+'</td>'
+      + _evoCel(a[i], b[i]) + '</tr>';
   });
-  var ma = Math.round(a.reduce(function(x,y){return x+y;},0)/8*10)/10;
-  var mb = Math.round(b.reduce(function(x,y){return x+y;},0)/8*10)/10;
-  var ev = Math.round((mb-ma)*10)/10;
-  linhas += '<tr style="background:#F5F4F0;"><td><b>Média</b></td><td class="n"><b>'+_n1(ma)
-    + '</b></td><td class="n"><b>'+_n1(mb)+'</b></td><td class="ev '+(ev>0?'up':'flat')+'">'
-    + (ev>0?'+':'')+_n1(ev)+'</td></tr>';
+  var ma = _media(a), mb = _media(b);
+  linhas += '<tr style="background:#F5F4F0;"><td><b>Geral</b></td><td class="n">'+selo(ma)
+    + '</td><td class="n">'+selo(mb)+'</td>' + _evoCel(ma, mb) + '</tr>';
   return '<table><tr><th>Habilidade</th><th style="text-align:center;">'+ra
-    + '</th><th style="text-align:center;">'+rb+'</th><th style="text-align:center;">Evol.</th></tr>'
+    + '</th><th style="text-align:center;">'+rb+'</th><th style="text-align:center;">Evolução</th></tr>'
     + linhas + '</table>';
+}
+
+/** ponto forte, maior evolucao e proximo foco, sempre em tom positivo */
+function _destaques(a, b, nivel){
+  var forte = 0, cresc = -1, foco = -1, i;
+  function g(k){ return degrau(b[k]) - degrau(a[k]); }
+  for(i=1;i<8;i++){ if(b[i] > b[forte]) forte = i; }
+  for(i=0;i<8;i++){
+    if(cresc < 0 || g(i) > g(cresc) || (g(i) === g(cresc) && cresc === forte)) cresc = i;
+    if(i !== forte && (foco < 0 || b[i] < b[foco])) foco = i;
+  }
+  var ganho = degrau(b[cresc]) - degrau(a[cresc]);
+  var h = '<div class="dest">'
+    + '<div><span>Ponto forte</span><b>'+SKILLS_REL[forte]+' '+selo(b[forte])+'</b>'
+    + '<small>Sua habilidade mais firme hoje. Use ela como apoio para as outras.</small></div>';
+  if(ganho > 0){
+    h += '<div><span>Maior evolução</span><b>'+SKILLS_REL[cresc]+' <span class="up" style="display:inline;font-size:9pt;">▲ '
+      + ganho + '</span></b><small>Foi de '+conceito(a[cresc])+' para '+conceito(b[cresc])+'. Esse é o resultado da sua dedicação.</small></div>';
+  }
+  if(foco >= 0 && b[foco] < b[forte]){
+    h += '<div><span>Próximo foco</span><b>'+SKILLS_REL[foco]+'</b>'
+      + '<small>A habilidade com mais espaço para crescer rumo ao '+_proxNivel(nivel)+'.</small></div>';
+  }
+  return h + '</div>';
+}
+
+/** trilha A1 > A2 > B1 ... com o aluno no nivel atual */
+function _trilha(nivel, mediaAtual){
+  var b = _nivelBase(nivel), idx = TRILHA_NIVEIS.indexOf(b);
+  if(idx < 0) return '';
+  var prog = Math.max(8, Math.min(100, Math.round(((Number(mediaAtual)||0)-4)/6*100)));
+  var h = '<h2>Sua trilha na Espresso English</h2><div class="trilha">';
+  TRILHA_NIVEIS.forEach(function(n, i){
+    if(i > 0){
+      var cl = i <= idx ? 'feito' : (i === idx+1 ? 'prog' : '');
+      h += '<div class="ln '+cl+'"'+(cl==='prog' ? ' style="--p:'+prog+'%"' : '')+'></div>';
+    }
+    var c = i < idx ? 'feito' : (i === idx ? 'atual' : (i === idx+1 ? 'alvo' : ''));
+    h += '<div class="no '+c+'">'+n+'</div>';
+  });
+  return h + '</div>';
+}
+
+/** livro(s) do periodo: nome, licoes feitas e aulas assistidas */
+function _livrosPeriodo(p){
+  var lista = (p.livros && p.livros.length) ? p.livros
+    : (p.livro ? [{ livro:p.livro, licoes:p.licoes, total:(p.licoes && p.licoes.total) }] : []);
+  var aulas = p.presentes ? (p.presentes + ' aula' + (p.presentes>1?'s':'') + ' assistida' + (p.presentes>1?'s':'')) : '';
+  if(!lista.length){
+    return aulas ? '<div class="livro"><div class="lt"><b>Material do semestre</b><span>'+aulas+'</span></div></div>' : '';
+  }
+  return lista.map(function(l){
+    var lic = l.licoes || {}, qtd = Number(lic.qtd)||0, tot = Number(l.total || lic.total)||0;
+    var sub = [];
+    if(qtd) sub.push(qtd + ' lição' + (qtd>1?'ões':'') + ' concluída' + (qtd>1?'s':'') + (tot ? ' de ' + tot : ''));
+    if(aulas && lista.length === 1) sub.push(aulas);
+    var h = '<div class="livro"><div class="lt"><b>'+_esc(l.livro)+'</b><span>'+sub.join(' · ')+'</span></div>';
+    if(tot) h += '<div class="barra"><i style="width:'+Math.min(100, Math.round(qtd/tot*100))+'%"></i></div>';
+    var itens = lic.lista || [];
+    if(itens.length){
+      h += '<div class="chips">' + itens.map(function(x){
+        return '<span>' + _esc(x.codigo || x) + (x.titulo ? ' · ' + _esc(x.titulo) : '') + '</span>';
+      }).join('') + '</div>';
+    }else if(lic.texto){
+      h += '<div class="chips"><span>'+_esc(lic.texto)+'</span></div>';
+    }
+    return h + '</div>';
+  }).join('');
+}
+
+/** comentarios do periodo, do mais novo para o mais antigo */
+function _comentarios(p, comTitulo){
+  var cs = [];
+  if(p.cp2 && p.cp2.comentario) cs.push({ rot:'Checkpoint 2', data:p.cp2.data, txt:p.cp2.comentario, cl:'' });
+  if(p.cp1 && p.cp1.comentario) cs.push({ rot:'Checkpoint 1', data:p.cp1.data, txt:p.cp1.comentario, cl:' cp1' });
+  if(!cs.length) return '';
+  return (comTitulo ? '<h2>Palavra do professor</h2>' : '') + cs.map(function(c){
+    return '<div class="card'+c.cl+'"><h3>'+c.rot+(c.data ? ' · '+c.data : '')+(p.professor ? ' · '+_esc(p.professor) : '')
+      + '</h3><p>&ldquo;'+_esc(c.txt)+'&rdquo;</p></div>';
+  }).join('');
+}
+
+function _comoLer(nivel){
+  var n = _nivelBase(nivel) || 'seu nível', pr = _proxNivel(nivel);
+  return '<div class="como"><h2>Como ler este relatório</h2>'
+    + '<p class="intro">Cada habilidade recebe um conceito de <b>A+</b> a <b>D</b>, sempre avaliado <b>dentro do seu nível atual ('
+    + n + ')</b>. Ou seja, o conceito mostra como você está em relação ao que o ' + n + ' pede e o quanto já caminhou rumo ao '
+    + pr + '. Cada mudança de conceito é um <b>degrau</b> de evolução.</p>'
+    + FAIXAS_CONCEITO.map(function(f){
+        return '<div class="faixa"><div class="ls">' + f.letras.map(function(l){
+            return '<span class="selo" style="color:'+f.cor+';background:'+f.fundo+';border-color:'+f.cor+'33;">'+l+'</span>';
+          }).join('') + '</div><div><b style="color:'+f.cor+';">'+f.nome+'</b><small>'+f.texto(n, pr)+'</small></div></div>';
+      }).join('')
+    + '</div>';
 }
 
 function _pe(d){
@@ -10515,66 +10775,76 @@ function _pe(d){
 /* ---------- monta o HTML do relatorio semestral ---------- */
 function htmlSemestral(d){
   var p = d.periodo, c1 = p.cp1, c2 = p.cp2;
-  var m1 = c1.media, m2 = c2.media, ev = Math.round((m2-m1)*10)/10;
-  var freq = p.aulas ? (p.frequencia + '% (' + p.presentes + ' de ' + p.aulas + ' aulas)') : '—';
-  var lic = p.licoes && p.licoes.qtd ? p.licoes.texto : '—';
+  var m1 = _media(c1.notas), m2 = _media(c2.notas);
+  var sobe = degrau(m2) - degrau(m1), pct = _pct(m1, m2);
+  var nome = _primeiroNome(d.aluno);
+  var titulo = sobe > 0 ? (nome + ', você subiu ' + sobe + (sobe>1?' degraus':' degrau') + ' neste semestre!')
+             : sobe === 0 ? (nome + ', você consolidou o seu nível neste semestre!')
+             : (nome + ', este semestre preparou o seu próximo salto.');
+  var freq = p.aulas ? (p.frequencia + '%') : '—';
 
   var h = '<div class="rel"><div class="pg">'
    + _cabRel('Relatório de Progresso', p.rotulo + ' · Espresso English')
+   + '<div class="hero"><div class="txt"><h2>'+titulo+'</h2><p>Do primeiro ao segundo checkpoint, sua média geral foi de '
+   + conceito(m1) + ' para ' + conceito(m2) + '. Seguimos juntos rumo ao ' + _proxNivel(p.nivel) + '.</p>'
+   + (pct ? '<span class="pct">' + pct + ' de evolução</span>' : '') + '</div>'
+   + '<div class="salto">' + selo(m1,'g') + '<span class="seta">→</span>' + selo(m2,'g') + '</div></div>'
    + '<div class="ident">'
-   + '<div><span>Aluno</span> <b>'+d.aluno+'</b></div>'
+   + '<div><span>Aluno</span> <b>'+_esc(d.aluno)+'</b></div>'
    + '<div><span>Turma</span> <b>'+p.turmaId+(p.nivel?(' · '+p.nivel):'')+'</b></div>'
-   + '<div><span>Professor(a)</span> <b>'+(p.professor||'—')+'</b></div>'
-   + '<div><span>Livro</span> <b>'+(p.livro||'—')+'</b></div>'
-   + '<div><span>Lições concluídas</span> <b>'+lic+'</b></div>'
+   + '<div><span>Professor(a)</span> <b>'+_esc(p.professor||'—')+'</b></div>'
    + '<div><span>Frequência</span> <b>'+freq+'</b></div></div>'
-   + '<div class="kpis">'
-   + '<div class="kpi"><b>'+_n1(m1)+'</b><span>Checkpoint 1</span></div>'
-   + '<div class="kpi"><b>'+_n1(m2)+'</b><span>Checkpoint 2</span></div>'
-   + '<div class="kpi"><b style="color:#DB776B;">'+(ev>0?'+':'')+_n1(ev)+'</b><span>Evolução</span></div>'
-   + '<div class="kpi"><b>'+(p.licoes?p.licoes.qtd:0)+'</b><span>Lições no semestre</span></div></div>'
+   + _trilha(p.nivel, m2)
+   + _destaques(c1.notas, c2.notas, p.nivel)
    + '<div class="duas"><div style="flex:0 0 250px;"><h2>Perfil de habilidades</h2>'
    + radarSVG([{cor:'#B9C4BC', fill:'rgba(185,196,188,.45)', notas:c1.notas},
                {cor:'#5A7568', fill:'rgba(90,117,104,.30)', notas:c2.notas}], 250, true)
    + '<div class="leg"><span><i style="background:#B9C4BC;"></i>Checkpoint 1</span>'
    + '<span><i style="background:#5A7568;"></i>Checkpoint 2</span></div></div>'
-   + '<div style="flex:1;"><h2>Notas por habilidade</h2>'+_tabelaRel(c1.notas, c2.notas, 'CP1', 'CP2')
-   + '</div></div>';
+   + '<div style="flex:1;"><h2>Conceito por habilidade</h2>'+_tabelaRel(c1.notas, c2.notas, 'CP1', 'CP2')
+   + '</div></div>' + _pe(d) + '</div>';
 
-  if(c1.comentario || c2.comentario){
-    h += '<h2>Comentário do professor</h2>';
-    if(c1.comentario) h += '<div class="card"><h3>Checkpoint 1 · '+c1.data+'</h3><p>'+c1.comentario+'</p></div>';
-    if(c2.comentario) h += '<div class="card"><h3>Checkpoint 2 · '+c2.data+'</h3><p>'+c2.comentario+'</p></div>';
-  }
-  return CSS_REL + h + _pe(d) + '</div></div>';
+  h += '<div class="pg quebra">' + _cabRel('Relatório de Progresso', _esc(d.aluno) + ' · ' + p.rotulo)
+   + '<h2>Seu material no semestre</h2>' + _livrosPeriodo(p)
+   + _comentarios(p, true)
+   + '<div style="margin-top:12px;">' + _comoLer(p.nivel) + '</div>'
+   + '<div class="fecho">Small steps every week, big results every semester.</div>'
+   + _pe(d) + '</div>';
+  return CSS_REL + h + '</div>';
 }
 
 /* ---------- monta o HTML do relatorio final ---------- */
 function htmlFinal(d){
-  var comp = d.completos;
-  var medias = comp.map(function(p){ return p.cp2.media; });
-  var rot = comp.map(function(p){ return String(p.ano).slice(2)+'.'+p.semestre; });
+  var comp = d.completos.slice();
+  var medias = comp.map(function(p){ return _media(p.cp2.notas); });
+  var rot = comp.map(function(p){ return p.semestre + 'º sem/' + String(p.ano).slice(2); });
+  var mIni = _media(d.primeiro.notas), mFim = _media(d.ultimo.notas);
+  var sobe = degrau(mFim) - degrau(mIni), pct = _pct(mIni, mFim);
+  var nivelAtual = comp.length ? comp[comp.length-1].nivel : '';
 
   var h = '<div class="rel"><div class="pg"><div class="capa"><img src="'+LOGO_REL_COR+'">'
    + '<h1>Relatório Final</h1>'
-   + '<p style="font-size:9.5pt;color:#8a8a84;margin:0;">Trajetória completa na Espresso English</p>'
-   + '<div class="nome">'+d.aluno+'</div>'
+   + '<p style="font-size:9.5pt;color:#8a8a84;margin:0;">Sua trajetória completa na Espresso English</p>'
+   + '<div class="nome">'+_esc(d.aluno)+'</div>'
    + '<div class="per">'+d.inicio+' a '+d.fim+' · '+comp.length+' semestre(s)</div>'
-   + '<div class="sel">'+d.avaliacoes+' avaliações · '+d.livros.length+' livro(s)</div></div></div>';
+   + '<div class="salto"><div>'+selo(mIni,'g')+'<small>Início</small></div><span style="font-size:20pt;color:#B9C4BC;">→</span>'
+   + '<div>'+selo(mFim,'g')+'<small>Hoje</small></div></div>'
+   + '<div class="sel">'+(sobe>0 ? _degrausTxt(sobe) + (pct ? ' · ' + pct : '') : 'Trajetória consistente')
+   + ' · ' + d.livros.length + ' livro(s)</div></div></div>';
 
-  h += '<div class="pg quebra">' + _cabRel('Visão geral da trajetória', d.aluno)
+  h += '<div class="pg quebra">' + _cabRel('Visão geral da trajetória', _esc(d.aluno))
    + '<div class="kpis">'
-   + '<div class="kpi"><b>'+_n1(d.mediaInicial)+'</b><span>Primeira avaliação</span></div>'
-   + '<div class="kpi"><b>'+_n1(d.mediaFinal)+'</b><span>Última avaliação</span></div>'
-   + '<div class="kpi"><b style="color:#DB776B;">'+(d.evolucaoTotal>0?'+':'')+_n1(d.evolucaoTotal)
-   + '</b><span>Evolução total</span></div>'
-   + '<div class="kpi"><b>'+d.totalAulas+'</b><span>Aulas realizadas</span></div>'
-   + '<div class="kpi"><b>'+d.frequencia+'%</b><span>Frequência</span></div></div>';
+   + '<div class="kpi"><b>'+selo(mIni,'m')+'</b><span>Primeira avaliação</span></div>'
+   + '<div class="kpi"><b>'+selo(mFim,'m')+'</b><span>Última avaliação</span></div>'
+   + '<div class="kpi"><b style="color:#DB776B;">'+(sobe>0 ? '▲ '+sobe : '=')+'</b><span>'+(sobe===1?'Degrau':'Degraus')+'</span></div>'
+   + '<div class="kpi"><b>'+d.totalAulas+'</b><span>Aulas assistidas</span></div>'
+   + '<div class="kpi"><b>'+d.frequencia+'%</b><span>Frequência</span></div></div>'
+   + _trilha(nivelAtual, mFim);
 
   if(medias.length > 1){
-    h += '<h2>Média geral por semestre</h2>' + linhaSVG(medias, rot);
+    h += '<h2>Conceito geral semestre a semestre</h2>' + linhaSVG(medias, rot);
   }
-  h += '<div class="duas" style="margin-top:14px;"><div style="flex:0 0 250px;">'
+  h += '<div class="duas" style="margin-top:12px;"><div style="flex:0 0 250px;">'
    + '<h2>Onde começou e onde chegou</h2>'
    + radarSVG([{cor:'#B9C4BC', fill:'rgba(185,196,188,.45)', notas:d.primeiro.notas},
                {cor:'#5A7568', fill:'rgba(90,117,104,.30)', notas:d.ultimo.notas}], 250, true)
@@ -10584,37 +10854,38 @@ function htmlFinal(d){
    + _tabelaRel(d.primeiro.notas, d.ultimo.notas, 'Início', 'Hoje') + '</div></div>';
 
   if(d.livros.length){
-    h += '<h2 style="margin-top:16px;">Livros no percurso</h2><table>'
+    h += '<h2 style="margin-top:10px;">Livros no percurso</h2><table>'
       + '<tr><th>Livro</th><th>Período</th><th style="text-align:center;">Lições</th>'
       + '<th style="text-align:center;">Nível</th></tr>'
       + d.livros.map(function(l){
-          return '<tr><td>'+l.livro+'</td><td>'+(l.de===l.ate?l.de:(l.de+' a '+l.ate))
+          return '<tr><td>'+_esc(l.livro)+'</td><td>'+(l.de===l.ate?l.de:(l.de+' a '+l.ate))
             + '</td><td class="n">'+l.licoes+'</td><td class="n">'+(l.nivel||'—')+'</td></tr>';
         }).join('') + '</table>';
   }
   h += _pe(d) + '</div>';
 
-  for(var i = 0; i < comp.length; i += 2){
-    var parte = Math.floor(i/2) + 1, total = Math.ceil(comp.length/2);
-    h += '<div class="pg quebra">' + _cabRel('Semestre a semestre', 'Parte '+parte+' de '+total);
-    comp.slice(i, i+2).forEach(function(p){
-      h += '<div class="sem"><div class="cab"><b>'+p.rotulo+'</b><span>'+p.turmaId
-        + (p.nivel?(' · '+p.nivel):'') + ' · ' + (p.professor||'—') + '</span></div>'
+  /* semestre a semestre: do mais novo para o mais antigo */
+  var desc = comp.slice().sort(function(a,b){ return (b.ano*10+b.semestre) - (a.ano*10+a.semestre); });
+  for(var i = 0; i < desc.length; i++){
+    h += '<div class="pg quebra">' + _cabRel('Semestre a semestre', 'Do mais recente ao primeiro · '+(i+1)+' de '+desc.length);
+    desc.slice(i, i+1).forEach(function(p){
+      var a = _media(p.cp1.notas), b = _media(p.cp2.notas), sp = _pct(a, b);
+      h += '<div class="sem"><div class="cab"><b>'+p.rotulo+' &nbsp;'+selo(a)+' → '+selo(b)
+        + (sp ? ' <span class="up" style="font-size:8pt;">'+sp+'</span>' : '') + '</b><span>Turma '+p.turmaId
+        + (p.nivel?(' · '+p.nivel):'') + ' · ' + _esc(p.professor||'—') + '</span></div>'
         + '<div class="mini"><div style="flex:0 0 170px;">'
         + radarSVG([{cor:'#B9C4BC', fill:'rgba(185,196,188,.45)', notas:p.cp1.notas},
                     {cor:'#5A7568', fill:'rgba(90,117,104,.30)', notas:p.cp2.notas}], 170, false)
         + '</div><div style="flex:1;">' + _tabelaRel(p.cp1.notas, p.cp2.notas, 'CP1', 'CP2')
-        + '</div></div>';
-      var com = p.cp2.comentario || p.cp1.comentario || '';
-      if(p.livro || com){
-        h += '<div class="card" style="margin:9px 0 0;"><h3>'+(p.livro||'—')
-          + (p.licoes && p.licoes.qtd ? (' · '+p.licoes.texto) : '')+'</h3>'
-          + (com ? '<p>'+com+'</p>' : '') + '</div>';
-      }
-      h += '</div>';
+        + '</div></div><div style="margin-top:9px;">' + _livrosPeriodo(p) + _comentarios(p, false) + '</div></div>';
     });
     h += _pe(d) + '</div>';
   }
+
+  h += '<div class="pg quebra">' + _cabRel('Como ler este relatório', _esc(d.aluno))
+    + _comoLer(nivelAtual)
+    + '<div class="fecho">Every class counts. Thank you for growing with us.</div>'
+    + _pe(d) + '</div>';
   return CSS_REL + h + '</div>';
 }
 
@@ -10622,14 +10893,21 @@ function htmlFinal(d){
 async function gerarRelatorioPDF(tipo, aluno, ano, semestre, botao){
   var rot = botao ? botao.textContent : '';
   if(botao){ botao.disabled = true; botao.textContent = 'Gerando...'; }
+  var r = await _produzirRelatorio(tipo, aluno, ano, semestre, { baixar:true });
+  if(!r.ok) mostrarToast(r.erro || 'Erro ao gerar o relatório');
+  else mostrarToast(r.arquivou ? 'Relatório gerado e guardado no Drive'
+                               : ('PDF baixado, mas não arquivou: ' + (r.erroDrive||'')));
+  if(botao){ botao.disabled = false; botao.textContent = rot; }
+}
+
+/** 5.40.0: o miolo da geracao, usado pelo botao de um aluno e pelo lote.
+    Devolve { ok, arquivou, erro } e nunca mostra toast sozinho. */
+async function _produzirRelatorio(tipo, aluno, ano, semestre, op){
+  op = op || {};
   try{
     var d = await chamarAPI({ acao:'dadosRelatorio', tipo: tipo, aluno: aluno,
                               ano: ano, semestre: semestre });
-    if(!d.sucesso){
-      mostrarToast(d.erro || 'Não consegui montar o relatório');
-      if(botao){ botao.disabled = false; botao.textContent = rot; }
-      return;
-    }
+    if(!d.sucesso) return { ok:false, erro: d.erro || 'Não consegui montar o relatório' };
 
     var palco = document.getElementById('relPalco');
     palco.innerHTML = (tipo === 'final') ? htmlFinal(d) : htmlSemestral(d);
@@ -10640,7 +10918,9 @@ async function gerarRelatorioPDF(tipo, aluno, ano, semestre, botao){
              + (tipo === 'final' ? '' : ('_' + ano + '-' + semestre));
 
     var opt = {
-      margin: [15, 15, 15, 15],
+      /* 5.38.2: o .rel ja tem 794px (A4 inteira) e o .pg ja da o respiro
+         lateral. Com 15mm de margem dos lados o conteudo cortava a direita. */
+      margin: [8, 0, 8, 0],
       filename: nome + '.pdf',
       image: { type:'jpeg', quality:0.98 },
       html2canvas: { scale:2, useCORS:true, backgroundColor:'#ffffff', scrollY:0 },
@@ -10648,15 +10928,28 @@ async function gerarRelatorioPDF(tipo, aluno, ano, semestre, botao){
       pagebreak: { mode:['css','legacy'], before:'.quebra', avoid:'tr' }
     };
 
-    var worker = html2pdf().set(opt).from(palco.firstElementChild);
+    /* 5.38.2: o PDF saia 100% em branco. O HTML do relatorio comeca com o
+       <style> (CSS_REL), entao palco.firstElementChild era o <style>, que nao
+       aparece na tela. O html2pdf fotografava o nada. Agora o alvo e o .rel.
+       Tambem espera fontes e duas voltas de frame, como os outros PDFs (5.6.4). */
+    var alvo = palco.querySelector('.rel');
+    if(!alvo) throw new Error('relatorio sem conteudo');
+    if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(_e){} }
+    await new Promise(function(r){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(r, 60); }); });
+    });
+
+    var worker = html2pdf().set(opt).from(alvo);
     var blob = await worker.outputPdf('blob');
 
-    // baixa para quem clicou
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = opt.filename; document.body.appendChild(a); a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    // baixa para quem clicou (no lote, so se pediu)
+    if(op.baixar){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = opt.filename; document.body.appendChild(a); a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    }
 
     // arquiva na pasta Reports
     var b64 = await new Promise(function(res){
@@ -10666,14 +10959,12 @@ async function gerarRelatorioPDF(tipo, aluno, ano, semestre, botao){
     });
     var g = await chamarAPI({ acao:'arquivarRelatorio', aluno: aluno, tipo: tipo,
                               periodo: per, base64: b64, nomeArquivo: opt.filename });
-    mostrarToast(g.sucesso ? 'Relatório gerado e guardado no Drive'
-                           : ('PDF baixado, mas não arquivou: ' + (g.erro||'')));
     palco.innerHTML = '';
+    return { ok:true, arquivou: !!(g && g.sucesso), erroDrive: g && g.erro };
   }catch(e){
-    mostrarToast('Erro ao gerar o relatório');
     document.getElementById('relPalco').innerHTML = '';
+    return { ok:false, erro: 'Erro ao gerar o PDF' };
   }
-  if(botao){ botao.disabled = false; botao.textContent = rot; }
 }
 
 /* ---------- busca do aluno e linha do tempo ---------- */
@@ -10752,6 +11043,233 @@ async function buscarAlunoAssessment(nomeExato){
     if(e.key === 'Enter') buscarAlunoAssessment();
   });
 })();
+
+/* ======================================================================
+   5.40.0: GERACAO EM LOTE DOS RELATORIOS + PENDENCIAS DE CHECKPOINT
+   Lista os alunos de todas as turmas, le o historico de notas de cada um
+   (linhaDoTempoAluno) e mostra quem esta pronto e quem falta checkpoint.
+   Gera um por vez (o html2pdf e pesado) e arquiva cada PDF no Drive.
+   ====================================================================== */
+var _LOTE = { alunos:[], hist:{}, filtro:'pronto', turma:'', parar:false, rodando:false };
+
+function _loteSemestres(){
+  var h = new Date(), ano = h.getFullYear(), sem = h.getMonth() < 6 ? 1 : 2, out = [];
+  for(var i=0;i<4;i++){
+    out.push({ ano:ano, sem:sem, rot: sem + 'º semestre de ' + ano });
+    if(sem === 2){ sem = 1; } else { sem = 2; ano--; }
+  }
+  return out;
+}
+
+(function(){
+  var s = document.getElementById('loteSemestre');
+  if(!s) return;
+  s.innerHTML = _loteSemestres().map(function(x){
+    return '<option value="'+x.ano+'-'+x.sem+'">'+x.rot+'</option>';
+  }).join('');
+  document.getElementById('btnLoteCarregar').addEventListener('click', carregarLote);
+  s.addEventListener('change', function(){ if(_LOTE.alunos.length) desenharLote(); });
+  document.getElementById('loteTipo').addEventListener('change', function(){ if(_LOTE.alunos.length) desenharLote(); });
+})();
+
+function _loteSel(){
+  var v = document.getElementById('loteSemestre').value.split('-');
+  return { ano:Number(v[0]), sem:Number(v[1]), tipo:document.getElementById('loteTipo').value };
+}
+
+/** status do aluno no semestre escolhido */
+function _loteStatus(a){
+  var r = _LOTE.hist[a.nome], s = _loteSel();
+  if(!r) return { k:'carregando', rot:'Lendo...' };
+  if(r.erro) return { k:'erro', rot:'Não consegui ler' };
+  if(s.tipo === 'final'){
+    return r.podeFinal ? { k:'pronto', rot:'Pronto' }
+                       : { k:'sem', rot:'Sem semestre completo' };
+  }
+  var p = (r.periodos || []).filter(function(x){ return Number(x.ano) === s.ano && Number(x.semestre) === s.sem; })[0];
+  if(!p) return { k:'sem', rot:'Sem checkpoint' };
+  if(p.completo) return { k:'pronto', rot:'Pronto', per:p };
+  return p.temCP1 ? { k:'falta2', rot:'Falta CP2' } : { k:'falta1', rot:'Falta CP1' };
+}
+
+async function carregarLote(){
+  if(_LOTE.rodando) return;
+  var btn = document.getElementById('btnLoteCarregar');
+  var box = document.getElementById('loteLista');
+  btn.disabled = true; btn.textContent = 'Carregando...';
+  box.innerHTML = '<p style="color:#9a9a94;font-size:13px;">Buscando as turmas...</p>';
+  try{
+    var r = await chamarAPI({ acao:'listarTurmas' });
+    if(!r.sucesso) throw new Error(r.erro || 'Não consegui ler as turmas');
+    var mapa = {};
+    (r.turmas || []).forEach(function(t){
+      (t.alunos || []).forEach(function(nome){
+        nome = String(nome || '').trim();
+        if(!nome) return;
+        if(!mapa[nome]) mapa[nome] = { nome:nome, turmas:[] };
+        mapa[nome].turmas.push({ id:String(t.turmaId), nivel:t.nivel || '', prof:t.professor || '' });
+      });
+    });
+    _LOTE.alunos = Object.keys(mapa).sort(function(a,b){ return a.localeCompare(b,'pt-BR'); })
+      .map(function(k){ return mapa[k]; });
+    _LOTE.hist = {};
+    _LOTE.filtro = 'pronto';
+    var turmas = {};
+    _LOTE.alunos.forEach(function(a){ a.turmas.forEach(function(t){ turmas[t.id] = t; }); });
+    document.getElementById('loteTurma').innerHTML = '<option value="">Todas as turmas</option>'
+      + Object.keys(turmas).sort(function(a,b){ return Number(a)-Number(b) || a.localeCompare(b); })
+        .map(function(id){ var t = turmas[id];
+          return '<option value="'+id+'">Turma '+id+(t.nivel?' · '+t.nivel:'')+(t.prof?' · '+t.prof:'')+'</option>'; }).join('');
+    document.getElementById('loteTurma').onchange = function(){ _LOTE.turma = this.value; desenharLote(); };
+    document.getElementById('loteFiltros').classList.remove('hidden');
+    desenharLote();
+
+    /* le o historico de 4 em 4, para nao travar o Apps Script */
+    var fila = _LOTE.alunos.slice(), feitos = 0, total = fila.length;
+    async function trabalhador(){
+      while(fila.length){
+        var a = fila.shift();
+        try{
+          var h = await chamarAPI({ acao:'linhaDoTempoAluno', aluno:a.nome, exato:true });
+          _LOTE.hist[a.nome] = (h && h.sucesso) ? h : { erro:true };
+          if(h && h.sucesso && !h.total) _LOTE.hist[a.nome] = { periodos:[], podeFinal:false };
+        }catch(e){ _LOTE.hist[a.nome] = { erro:true }; }
+        feitos++;
+        btn.textContent = 'Lendo notas ' + feitos + ' de ' + total + '...';
+        if(feitos % 5 === 0 || feitos === total) desenharLote();
+      }
+    }
+    await Promise.all([trabalhador(), trabalhador(), trabalhador(), trabalhador()]);
+    desenharLote();
+  }catch(e){
+    box.innerHTML = '<div class="assess-aviso">' + (e.message || 'Falha ao carregar') + '</div>';
+  }
+  btn.disabled = false; btn.textContent = 'Atualizar lista';
+}
+
+function _loteVisiveis(){
+  return _LOTE.alunos.filter(function(a){
+    return !_LOTE.turma || a.turmas.some(function(t){ return t.id === _LOTE.turma; });
+  });
+}
+
+function desenharLote(){
+  var vis = _loteVisiveis(), cont = { pronto:0, falta1:0, falta2:0, sem:0, carregando:0, erro:0 };
+  vis.forEach(function(a){ a._st = _loteStatus(a); cont[a._st.k] = (cont[a._st.k]||0) + 1; });
+  var chips = [
+    ['pronto','Prontos',cont.pronto], ['pend','Falta checkpoint',cont.falta1+cont.falta2],
+    ['sem','Sem checkpoint',cont.sem], ['todos','Todos',vis.length]
+  ];
+  document.getElementById('loteChips').innerHTML = chips.map(function(c){
+    return '<button class="lote-chip'+(_LOTE.filtro===c[0]?' on':'')+'" onclick="_LOTE.filtro=\''+c[0]
+      +'\';desenharLote();">'+c[1]+' <b>'+c[2]+'</b></button>';
+  }).join('') + (cont.carregando ? '<span class="lote-lendo">Lendo '+cont.carregando+'...</span>' : '');
+
+  var lista = vis.filter(function(a){
+    var k = a._st.k, f = _LOTE.filtro;
+    if(f === 'todos') return true;
+    if(f === 'pend') return k === 'falta1' || k === 'falta2';
+    if(f === 'sem') return k === 'sem' || k === 'erro';
+    return k === 'pronto' || k === 'carregando';
+  });
+
+  var box = document.getElementById('loteLista');
+  if(!lista.length){
+    box.innerHTML = '<div class="busca-vazia">Ninguém nesta lista.</div>';
+  }else{
+    box.innerHTML = lista.map(function(a){
+      var pode = a._st.k === 'pronto';
+      if(pode && !a._visto){ a._marcado = true; a._visto = true; }   // pronto entra marcado uma vez
+      if(!pode && a._st.k !== 'carregando') a._marcado = false;
+      var tur = a.turmas.map(function(t){ return t.id + (t.nivel?' · '+t.nivel:'') + ' · ' + t.prof; }).join(' / ');
+      return '<label class="lote-item'+(pode?'':' off')+'">'
+        + '<input type="checkbox" '+(pode?'':'disabled ')+(a._marcado?'checked ':'')
+        + 'onchange="_loteMarcar(\''+encodeURIComponent(a.nome)+'\', this.checked)">'
+        + '<span class="lote-nome">'+_escH(a.nome)+'<small>'+_escH(tur)+'</small></span>'
+        + '<span class="lote-st '+a._st.k+'">'+a._st.rot+'</span></label>';
+    }).join('');
+  }
+  _loteRodape();
+}
+
+function _loteMarcar(nomeCod, v){
+  var n = decodeURIComponent(nomeCod);
+  _LOTE.alunos.forEach(function(a){ if(a.nome === n) a._marcado = v; });
+  _loteRodape();
+}
+function _loteMarcarTodos(v){
+  _loteVisiveis().forEach(function(a){ if(a._st && a._st.k === 'pronto') a._marcado = v; });
+  desenharLote();
+}
+function _loteSelecionados(){
+  return _loteVisiveis().filter(function(a){ return a._marcado && a._st && a._st.k === 'pronto'; });
+}
+function _loteRodape(){
+  var n = _loteSelecionados().length, b = document.getElementById('btnLoteGerar');
+  document.getElementById('loteAcoes').classList.toggle('hidden', !_LOTE.alunos.length);
+  if(!_LOTE.rodando){
+    b.disabled = !n;
+    b.textContent = n ? ('Gerar ' + n + ' relatório' + (n>1?'s':'')) : 'Selecione os alunos';
+  }
+}
+
+/** texto das pendencias, por professor, pronto para colar no WhatsApp */
+function copiarPendenciasLote(){
+  var s = _loteSel(), porProf = {};
+  _loteVisiveis().forEach(function(a){
+    var k = a._st && a._st.k;
+    if(k !== 'falta1' && k !== 'falta2' && k !== 'sem') return;
+    a.turmas.forEach(function(t){
+      if(_LOTE.turma && t.id !== _LOTE.turma) return;
+      (porProf[t.prof || 'Sem professor'] = porProf[t.prof || 'Sem professor'] || [])
+        .push('• ' + a.nome + ' (turma ' + t.id + '): ' + (k === 'sem' ? 'sem nenhum checkpoint' : (k === 'falta1' ? 'falta o CP1' : 'falta o CP2')));
+    });
+  });
+  var profs = Object.keys(porProf).sort();
+  if(!profs.length){ mostrarToast('Nenhuma pendência nesta lista'); return; }
+  var txt = 'Checkpoints pendentes · ' + s.sem + 'º semestre de ' + s.ano + '\n\n'
+    + profs.map(function(p){ return '*' + p + '*\n' + porProf[p].join('\n'); }).join('\n\n');
+  var ok = function(){ mostrarToast('Pendências copiadas. É só colar no WhatsApp.'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok, function(){ _loteMostrarTexto(txt); });
+  }else{ _loteMostrarTexto(txt); }
+}
+function _loteMostrarTexto(txt){
+  document.getElementById('loteProgresso').innerHTML =
+    '<textarea class="lote-txt" readonly>' + _escH(txt) + '</textarea>';
+}
+
+async function gerarLote(){
+  var sel = _loteSelecionados(), s = _loteSel();
+  if(!sel.length || _LOTE.rodando) return;
+  var baixar = document.getElementById('loteBaixar').checked;
+  var b = document.getElementById('btnLoteGerar'), parar = document.getElementById('btnLoteParar');
+  var prog = document.getElementById('loteProgresso');
+  _LOTE.rodando = true; _LOTE.parar = false;
+  b.disabled = true; parar.classList.remove('hidden');
+  document.getElementById('btnLoteCarregar').disabled = true;
+  var ok = 0, falhas = [], linhas = [];
+  for(var i=0;i<sel.length;i++){
+    if(_LOTE.parar) break;
+    var a = sel[i];
+    b.textContent = 'Gerando ' + (i+1) + ' de ' + sel.length + '...';
+    prog.innerHTML = '<div class="lote-barra"><i style="width:'+Math.round(i/sel.length*100)+'%"></i></div>'
+      + '<div class="lote-log">' + linhas.slice(-6).join('') + '<div>⏳ ' + _escH(a.nome) + '</div></div>';
+    var r = await _produzirRelatorio(s.tipo, a.nome, s.tipo === 'final' ? 0 : s.ano, s.tipo === 'final' ? 0 : s.sem, { baixar:baixar });
+    if(r.ok){ ok++; a._marcado = false; linhas.push('<div class="ok">✓ ' + _escH(a.nome) + (r.arquivou ? '' : ' (não arquivou no Drive)') + '</div>'); }
+    else{ falhas.push(a.nome + ': ' + r.erro); linhas.push('<div class="ruim">✗ ' + _escH(a.nome) + ' · ' + _escH(r.erro) + '</div>'); }
+  }
+  prog.innerHTML = '<div class="lote-barra"><i style="width:100%"></i></div>'
+    + '<div class="msg-ok"><b>' + ok + ' relatório' + (ok===1?'':'s') + ' gerado' + (ok===1?'':'s')
+    + ' e guardado' + (ok===1?'':'s') + ' na pasta Reports do Drive.</b>'
+    + (_LOTE.parar ? '<br>Parado a seu pedido.' : '')
+    + (falhas.length ? '<br><br>Não deu certo com ' + falhas.length + ':<br>' + falhas.map(_escH).join('<br>') : '')
+    + '</div>';
+  _LOTE.rodando = false;
+  parar.classList.add('hidden');
+  document.getElementById('btnLoteCarregar').disabled = false;
+  desenharLote();
+}
 
 document.getElementById('btnTrocarSenha').addEventListener('click', async function(){
   var btn = this;
