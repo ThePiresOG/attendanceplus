@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.40.0">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="app-versao" content="5.41.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4D6B5A">
@@ -1579,6 +1579,160 @@
 .org-fim{ font-size:11px; color:var(--verde-medio); padding:7px 12px; border-top:1px dashed var(--linha);
   text-align:center; }
 .org-alvo-fim{ background:var(--azul-claro); color:var(--carvao); }
+
+/* =====================================================================
+   5.41.0: TELA CHEIA NO COMPUTADOR E CELULAR CONFORTAVEL
+   Tudo o que mudou de layout nesta versao mora neste bloco, no fim da
+   folha, para ganhar das regras antigas sem mexer nelas.
+   ===================================================================== */
+
+/* --- todos os tamanhos --- */
+body{ height:100dvh; }                                   /* barra de endereco do celular nao corta o rodape */
+button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* sem zoom no toque duplo */
+.ap-lateral{ display:none; }
+.ap-home{ display:block; }
+.ap-home-col{ min-width:0; }
+
+/* campos de texto sem estilo proprio (formularios de contrato, ficha, turma)
+   ganham o mesmo visual dos seletores. :where() tem peso zero, entao qualquer
+   regra que ja existe para um campo especifico continua valendo. */
+:where(input:not([type]), input[type=text], input[type=tel], input[type=email], input[type=number],
+       input[type=search], input[type=password], input[type=time], textarea){
+  font-family:'Poppins',sans-serif; font-size:14px; color:var(--carvao); background:var(--perola);
+  border:1.5px solid var(--linha); border-radius:10px; padding:10px 12px; box-sizing:border-box; max-width:100%; }
+:where(.field) > :where(input, textarea, select){ width:100%; }
+
+/* --- celular e tablet pequeno --- */
+@media (max-width:819px){
+  /* celular deitado e tablet pequeno: a coluna de 460px deixava faixas verdes enormes */
+  .app{ max-width:760px; }
+}
+
+/* --- tudo que e tocado com o dedo (celular e tablet) --- */
+@media (max-width:1023px){
+  /* campo com letra menor que 16px faz o iPhone dar zoom ao tocar */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea{ font-size:16px !important; }
+
+  /* botoes de presenca maiores: o dedo acerta sem mirar */
+  .stamp{ width:46px; height:46px; font-size:16px; }
+  .aluno{ padding:12px 12px 12px 14px; gap:10px; }
+  .aluno .nome{ font-size:15px; line-height:1.35; }
+  .aluno .botoes{ gap:8px; flex:none; }
+
+  /* botoes do cabecalho (Sair, Menu) com area de toque decente */
+  .sair{ font-size:13px; padding:10px 16px; min-height:40px; }
+
+  /* Salvar sempre a vista: o professor marca e salva sem rolar a tela */
+  #telaApp > footer{ position:sticky; bottom:0; z-index:6; background:var(--branco);
+    margin-top:0; padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -8px 18px rgba(43,46,44,.08); }
+  #telaApp button.acao{ min-height:50px; font-size:15px; }
+  #telaApp .resumo{ padding-bottom:4px; }
+  #telaApp > footer{ margin-top:auto; }
+
+  /* cards do menu: leitura confortavel */
+  .menu-card{ min-height:64px; }
+}
+@media (max-width:360px){
+  /* a regra antiga encolhia os botoes para 32px nos celulares pequenos */
+  .stamp{ width:42px; height:42px; font-size:15px; }
+  .aluno .nome{ font-size:14px; }
+}
+
+/* --- tela larga (com ou sem barra lateral) ---
+   As colunas centrais da 5.8.0 usavam margem automatica dentro de uma tela em
+   flex de coluna. Nesse caso o navegador encolhe o bloco ate o tamanho do
+   conteudo: os alunos de Lancar notas viravam uma tira de 280px no meio. */
+@media (min-width:820px){
+  .recep-painel, #telaNotas .controls, #telaAssessment .controls, #telaAssessment .assess-form,
+  #listaNotas, #telaAssessment .assess-resultado, #permCartao, #orgCartao,
+  #telaMenu .home-secao, #telaMenu .home-aviso, #telaMenu .home-limpo, #telaMenu .home-hoje,
+  #telaMenu .pend-box, #telaMenu .nov-banner, #telaMenu #resumoSemana{ width:100%; box-sizing:border-box; }
+}
+
+/* --- computador: barra lateral fixa e conteudo na largura toda --- */
+@media (min-width:1024px){
+  body.ap-shell{ background:var(--perola); }
+  body.ap-shell .deco{ display:none; }
+  body.ap-shell .app{ max-width:none; width:100%; flex-direction:row; background:var(--branco); box-shadow:none; }
+  body.ap-shell .app > [id^="tela"]{ flex:1 1 auto; min-width:0; }
+  body.ap-shell .app > .modal-overlay{ flex:none; }
+
+  body.ap-shell .ap-lateral{ display:flex; flex-direction:column; flex:0 0 248px; height:100%;
+    background:var(--verde-escuro); color:var(--branco); overflow-y:auto; padding:16px 0 12px; }
+  .ap-marca{ margin:0 14px 14px; padding:12px 14px; background:var(--perola); border-radius:12px; }
+  .ap-marca img{ width:100%; max-width:160px; height:auto; display:block; margin:0 auto; }
+  .ap-nav{ flex:1; padding:0 10px; }
+  .ap-nav-secao{ font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+    color:rgba(255,255,255,.5); padding:16px 12px 6px; }
+  .ap-nav-item{ display:flex; align-items:center; gap:10px; width:100%; border:0; background:none;
+    color:rgba(255,255,255,.88); font-family:inherit; font-size:13.5px; text-align:left;
+    padding:9px 12px; border-radius:9px; cursor:pointer; transition:background .12s; }
+  .ap-nav-item:hover{ background:rgba(255,255,255,.12); color:var(--branco); }
+  .ap-nav-item.ativo{ background:var(--branco); color:var(--verde-escuro); font-weight:600; }
+  .ap-nav-item.ativo .ap-nav-ic{ background:var(--verde-escuro); color:var(--branco); }
+  .ap-nav-ic{ width:24px; height:24px; border-radius:7px; background:rgba(255,255,255,.14);
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px; flex:none; }
+  .ap-nav-ic svg{ width:14px; height:14px; }
+  .ap-rodape{ margin:10px 14px 0; padding:12px 6px 0; border-top:1px solid rgba(255,255,255,.14);
+    display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .ap-quem{ font-size:12.5px; line-height:1.35; min-width:0; }
+  .ap-quem b{ display:block; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ap-quem span{ color:rgba(255,255,255,.5); font-size:10.5px; }
+  .ap-sair{ border:1px solid rgba(255,255,255,.3); background:none; color:var(--branco);
+    font-family:inherit; font-size:12px; padding:7px 12px; border-radius:20px; cursor:pointer; flex:none; }
+  .ap-sair:hover{ background:rgba(255,255,255,.12); }
+
+  /* o conteudo das telas deixa de ser uma tira de 760-880px no meio */
+  body.ap-shell .recep-painel,
+  body.ap-shell #telaNotas .controls, body.ap-shell #telaAssessment .controls,
+  body.ap-shell #telaAssessment .assess-form, body.ap-shell #listaNotas,
+  body.ap-shell #telaAssessment .assess-resultado,
+  body.ap-shell #permCartao, body.ap-shell #orgCartao{ max-width:1400px; }
+
+  /* formularios (contrato, ficha, turma...): campos lado a lado em vez de
+     uma coluna de 1.200px. Vale para qualquer bloco da Recepcao com tres ou
+     mais campos seguidos; o que nao e campo ocupa a linha inteira. */
+  body.ap-shell .recep-painel div:has(> .field + .field + .field):not(.controls){
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:4px 18px; align-items:end; }
+  body.ap-shell .recep-painel div:has(> .field + .field + .field):not(.controls) > :not(.field){ grid-column:1 / -1; }
+  body.ap-shell .recep-painel div:has(> .field + .field + .field):not(.controls) > .field:has(textarea){ grid-column:1 / -1; }
+
+  /* listas dos alunos para lancar nota: grade em vez de uma tira */
+  body.ap-shell #listaNotas{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:10px; align-content:start; }
+  body.ap-shell #listaNotas .aluno-nota{ margin:0; }
+
+  /* listas de cartoes: quantas colunas couberem */
+  body.ap-shell #nivListaResultado, body.ap-shell #recepcaoResultado, body.ap-shell #matResultado,
+  body.ap-shell #finResultado, body.ap-shell #ctResultado, body.ap-shell #prResultadoLista{
+    grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); }
+
+  /* MENU: o que precisa de voce e a agenda de hoje lado a lado, cards em grade */
+  body.ap-shell #telaMenu .ap-home{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:8px 28px; padding:6px 32px 0; align-items:start; }
+  body.ap-shell #telaMenu .ap-home .home-secao, body.ap-shell #telaMenu .ap-home .home-aviso,
+  body.ap-shell #telaMenu .ap-home .home-limpo, body.ap-shell #telaMenu .ap-home .home-hoje,
+  body.ap-shell #telaMenu .ap-home .pend-box, body.ap-shell #telaMenu .ap-home #resumoSemana,
+  body.ap-shell #telaMenu .nov-banner{ max-width:none; margin-left:0; margin-right:0; }
+  body.ap-shell #telaMenu .ap-home #homeHoje, body.ap-shell #telaMenu .ap-home #homeAvisos{ padding-left:0; padding-right:0; }
+  body.ap-shell .menu-opcoes{ grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); padding:24px 32px; }
+  body.ap-shell #menuCards .bc-caixa, body.ap-shell #menuCards .sec-titulo,
+  body.ap-shell #recepCards .bc-caixa, body.ap-shell #recepCards .sec-titulo{ grid-column:1 / -1; }
+
+  /* PRESENCA: alunos em duas colunas quando cabe, campos da aula ao lado */
+  body.ap-shell .presenca-corpo{ grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr); gap:28px; }
+  body.ap-shell #telaApp > footer{ position:sticky; bottom:0; z-index:6; background:var(--branco);
+    padding:12px 32px; box-shadow:0 -8px 18px rgba(43,46,44,.06); }
+  body.ap-shell #telaApp > footer .acao{ max-width:320px; }
+  body.ap-shell #telaApp > footer{ margin-top:auto; }
+}
+@media (min-width:1440px){
+  body.ap-shell #telaApp .presenca-corpo .lista{ display:grid; grid-template-columns:repeat(auto-fill, minmax(380px,1fr)); align-content:start; }
+  body.ap-shell #telaApp .presenca-corpo .lista > .dica-swipe{ grid-column:1 / -1; }
+}
+@media (min-width:1024px) and (max-width:1279px){
+  body.ap-shell #telaMenu .ap-home{ grid-template-columns:minmax(0,1fr); }
+}
 </style>
 </head>
 <body>
@@ -4662,7 +4816,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.40.0';
+  return '5.41.0';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -19351,5 +19505,169 @@ function alxVoltarParaLista(){
 }
 
 </script>
+<script>
+/* =====================================================================
+   5.41.0: MOLDURA DO COMPUTADOR
+   A partir de 1024px o app ganha uma barra lateral que fica em TODAS as
+   telas, nao so no menu, e o conteudo usa a largura toda.
+   Regras que segui:
+     1. no celular nada disto aparece (a barra so existe no CSS >= 1024px);
+     2. a barra nao tem regra propria: ela espelha os cartoes do menu (ou da
+        Recepcao) e CLICA no cartao de verdade, entao permissao e
+        organizador continuam mandando;
+     3. nenhuma ida a mais ao servidor.
+   ===================================================================== */
+(function(){
+  var montado = false, ultimoAlvo = null, relogio = null;
+
+  function telas(){
+    return Array.prototype.filter.call(document.querySelectorAll('.app > [id^="tela"]'), function(t){
+      return t.id !== 'telaLogin';
+    });
+  }
+  function soRecepcao(){
+    try{ return !!(PERM && PERM.recepcao) && !(typeof _temMenuPrincipal === 'function' && _temMenuPrincipal()); }
+    catch(e){ return false; }
+  }
+  function grade(){ return document.getElementById(soRecepcao() ? 'recepCards' : 'menuCards'); }
+
+  function fecharTudo(){
+    telas().forEach(function(t){ t.classList.add('hidden'); });
+  }
+
+  function irInicio(){
+    if(typeof _SALVANDO_PRESENCA !== 'undefined' && _SALVANDO_PRESENCA){ mostrarToast('Aguarde terminar de salvar, é rapidinho'); return; }
+    ultimoAlvo = null;
+    fecharTudo();
+    if(soRecepcao() && typeof abrirRecepcao === 'function') abrirRecepcao();
+    else document.getElementById('telaMenu').classList.remove('hidden');
+    marcarAtivo();
+  }
+
+  function ir(idCard){
+    if(typeof _SALVANDO_PRESENCA !== 'undefined' && _SALVANDO_PRESENCA){ mostrarToast('Aguarde terminar de salvar, é rapidinho'); return; }
+    var card = document.getElementById(idCard);
+    if(!card) return;
+    ultimoAlvo = idCard;
+    // o cartao foi feito para ser clicado a partir do menu: volta ao menu antes
+    fecharTudo();
+    var origem;
+    if(soRecepcao() && typeof abrirRecepcao === 'function'){ abrirRecepcao(); origem = document.getElementById('telaRecepcao'); }
+    else { origem = document.getElementById('telaMenu'); origem.classList.remove('hidden'); }
+    card.click();
+    if(typeof _umaTelaSo === 'function'){
+      _umaTelaSo(origem);
+      setTimeout(function(){ _umaTelaSo(origem); }, 400);
+    }
+    marcarAtivo();
+  }
+
+  function marcarAtivo(){
+    var nav = document.getElementById('apNav');
+    if(!nav) return;
+    Array.prototype.forEach.call(nav.querySelectorAll('.ap-nav-item'), function(b){
+      b.classList.toggle('ativo', ultimoAlvo ? b.dataset.alvo === ultimoAlvo : b.dataset.alvo === '_inicio');
+    });
+  }
+
+  var IC_INICIO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>';
+
+  function desenharNav(){
+    var nav = document.getElementById('apNav'), g = grade();
+    if(!nav || !g) return;
+    var html = '<button type="button" class="ap-nav-item" data-alvo="_inicio"><span class="ap-nav-ic">' + IC_INICIO + '</span><span>Início</span></button>';
+    var secao = null;
+    Array.prototype.forEach.call(g.children, function(el){
+      if(el.classList.contains('sec-titulo')){ secao = el; return; }
+      if(!el.classList.contains('menu-card') || el.classList.contains('hidden') || !el.id) return;
+      if(secao && !secao.classList.contains('hidden')){
+        html += '<div class="ap-nav-secao">' + secao.textContent.trim() + '</div>';
+        secao = null;
+      }
+      var t = el.querySelector('.menu-card-titulo'), ic = el.querySelector('.menu-card-icone');
+      html += '<button type="button" class="ap-nav-item" data-alvo="' + el.id + '">'
+        + '<span class="ap-nav-ic">' + (ic ? ic.innerHTML : '') + '</span>'
+        + '<span>' + (t ? t.textContent.trim() : el.id) + '</span></button>';
+    });
+    nav.innerHTML = html;
+    Array.prototype.forEach.call(nav.querySelectorAll('.ap-nav-item'), function(b){
+      b.onclick = function(){ if(b.dataset.alvo === '_inicio') irInicio(); else ir(b.dataset.alvo); };
+    });
+    marcarAtivo();
+  }
+  function redesenharDepois(){ clearTimeout(relogio); relogio = setTimeout(desenharNav, 120); }
+
+  /* MENU: agrupa "precisa de voce" e "hoje" em duas colunas. No celular os
+     dois grupos so ficam um embaixo do outro, na mesma ordem de antes. */
+  function agruparHome(){
+    var menu = document.getElementById('telaMenu');
+    if(!menu || menu.querySelector('.ap-home')) return;
+    var pega = function(id){ return document.getElementById(id); };
+    var cx = document.createElement('div'); cx.className = 'ap-home';
+    var a = document.createElement('div'); a.className = 'ap-home-col';
+    var b = document.createElement('div'); b.className = 'ap-home-col';
+    var ancora = pega('homeTituloPrecisa');
+    if(!ancora || ancora.parentElement !== menu) return;
+    menu.insertBefore(cx, ancora);
+    ['homeTituloPrecisa','pendenciasBanner','homeAvisos','homeLimpo'].forEach(function(id){ var el = pega(id); if(el) a.appendChild(el); });
+    ['homeTituloHoje','homeHoje','resumoSemana'].forEach(function(id){ var el = pega(id); if(el) b.appendChild(el); });
+    cx.appendChild(a); cx.appendChild(b);
+  }
+
+  function montar(){
+    if(montado) return;
+    montado = true;
+    agruparHome();
+    var app = document.querySelector('.app');
+    var lat = document.createElement('aside');
+    lat.className = 'ap-lateral'; lat.id = 'apLateral';
+    var logo = (typeof LOGO_LATERAL !== 'undefined') ? LOGO_LATERAL : '';
+    lat.innerHTML = '<div class="ap-marca">' + (logo ? '<img src="' + logo + '" alt="Espresso English">' : '') + '</div>'
+      + '<nav class="ap-nav" id="apNav"></nav>'
+      + '<div class="ap-rodape"><div class="ap-quem"><b id="apQuem"></b><span>Versão ' + APP_VERSAO + '</span></div>'
+      + '<button type="button" class="ap-sair" id="apSair">Sair</button></div>';
+    app.insertBefore(lat, app.firstChild);
+    document.getElementById('apSair').onclick = function(){
+      var s = document.getElementById('btnSairMenu');
+      if(s){ irInicio(); s.click(); }
+    };
+    // cartao clicado na grade do menu tambem acende o item na barra
+    ['menuCards', 'recepCards'].forEach(function(id){
+      var g = document.getElementById(id);
+      if(g) g.addEventListener('click', function(e){
+        var c = e.target.closest('.menu-card');
+        if(c && c.id && g === grade()){ ultimoAlvo = c.id; setTimeout(marcarAtivo, 0); }
+      }, true);
+    });
+    // cartao que aparece ou some (permissao, organizador) atualiza a barra
+    ['menuCards', 'recepCards'].forEach(function(id){
+      var g = document.getElementById(id);
+      if(g) new MutationObserver(redesenharDepois).observe(g, { attributes:true, attributeFilter:['class'], subtree:true, childList:true });
+    });
+  }
+
+  function ligar(){
+    var login = document.getElementById('telaLogin');
+    var logado = login && login.classList.contains('hidden');
+    document.body.classList.toggle('ap-shell', !!logado);
+    if(!logado) return;
+    montar();
+    var q = document.getElementById('apQuem');
+    if(q) q.textContent = (typeof professorLogado !== 'undefined' && professorLogado) ? professorLogado : '';
+    desenharNav();
+  }
+
+  var login = document.getElementById('telaLogin');
+  if(login) new MutationObserver(ligar).observe(login, { attributes:true, attributeFilter:['class'] });
+  ligar();
+
+  // quem volta ao menu pelo botao da propria tela tambem desmarca a barra
+  var menu = document.getElementById('telaMenu');
+  if(menu) new MutationObserver(function(){
+    if(!menu.classList.contains('hidden') && !soRecepcao()){ ultimoAlvo = null; marcarAtivo(); }
+  }).observe(menu, { attributes:true, attributeFilter:['class'] });
+})();
+</script>
+
 </body>
 </html>
