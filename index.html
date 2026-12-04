@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.41.0">
+<meta name="app-versao" content="5.42.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -4816,7 +4816,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.41.0';
+  return '5.42.0';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -5060,6 +5060,38 @@ function rotuloTurma(t){
 
 function turmaAtual(){ return TURMAS.find(t=>t.id===$turma.value); }
 
+// 5.42.0: na falta (F), quem avisou com menos de 12h. Mesmo formato da sessao.
+const sessaoAvisos = {};
+function avisosSessao(){
+  const t = turmaAtual();
+  if(!sessaoAvisos[t.id]) sessaoAvisos[t.id] = {};
+  if(!sessaoAvisos[t.id][$data.value]) sessaoAvisos[t.id][$data.value] = {};
+  return sessaoAvisos[t.id][$data.value];
+}
+
+/** 5.42.0: pergunta de dois botoes grandes. Resolve true (SIM), false (NAO) ou null (cancelou). */
+function apSimNao(titulo, sub, rotuloSim, rotuloNao){
+  return new Promise(function(resolve){
+    var fundo = document.createElement('div');
+    fundo.className = 'ap-fundo';
+    fundo.innerHTML = '<div class="ap-cx" style="max-width:400px;">'
+      + '<div class="sai-cx">'
+      + '<div class="sai-tit">' + titulo + '</div>'
+      + (sub ? '<div class="sai-sub" style="font-size:13px;">' + sub + '</div>' : '')
+      + '<div class="sai-btns">'
+      + '<button class="sai-btn fica" id="snNao">' + (rotuloNao || 'NÃO') + '</button>'
+      + '<button class="sai-btn vai" id="snSim">' + (rotuloSim || 'SIM') + '</button>'
+      + '</div>'
+      + '<button class="link-cancelar" id="snCancel" style="margin-top:14px;background:none;border:0;color:#8a8a84;'
+      + 'font-family:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:40px;">Cancelar</button>'
+      + '</div></div>';
+    document.body.appendChild(fundo);
+    fundo.querySelector('#snSim').onclick = function(){ fundo.remove(); resolve(true); };
+    fundo.querySelector('#snNao').onclick = function(){ fundo.remove(); resolve(false); };
+    fundo.querySelector('#snCancel').onclick = function(){ fundo.remove(); resolve(null); };
+  });
+}
+
 function chaveSessao(){
   const t = turmaAtual();
   if(!sessao[t.id]) sessao[t.id] = {};
@@ -5171,6 +5203,7 @@ async function carregarAulaDoDia(){
 
 function criarLinhaAluno(nome, t){
   const status = chaveSessao()[nome];
+  const faltaAvisada = status === 'F' && !!avisosSessao()[nome];
   const remFeitas = remarcacoesSemestre[nome] || 0;
   let badgeRem = '';
   if(remFeitas > 0){
@@ -5190,7 +5223,7 @@ function criarLinhaAluno(nome, t){
     <div class="aluno-bg editar">Editar</div>
     <div class="aluno-bg excluir">Excluir</div>
     <div class="aluno ${status ? 'marcado' : ''}${afast ? ' afastado' : ''}">
-      <span class="nome">${nome}${badgeRem}${badgeAfast}</span>
+      <span class="nome">${nome}${badgeRem}${badgeAfast}${faltaAvisada ? '<span class="badge-afast" style="background:#FCEFEA;color:#A0453A;">avisou</span>' : ''}</span>
       <div class="botoes">
         <div class="stamp p ${status==='P' ? 'p-on' : ''}" title="Presente">P</div>
         <div class="stamp f ${status==='F' ? 'f-on' : ''}" title="Falta">F</div>
@@ -5355,11 +5388,31 @@ function ativarSlot(slot, t){
   input.addEventListener('blur', confirmar);
 }
 
-function marcar(nome, status){
+async function marcar(nome, status){
+  // 5.42.0: ao marcar F, pergunta se o aluno avisou
+  if(status === 'F' && chaveSessao()[nome] !== 'F'){
+    const avisou = await apSimNao('O aluno avisou que faltaria?', nome);
+    if(avisou === null) return;
+    if(avisou){
+      const cedo = await apSimNao('Avisou com 12h ou mais de antecedência?', nome
+        + '<br><span style="font-size:12px;">Sim: vira <b>R</b>, com direito a reposição. Não: falta avisada, sem reposição.</span>',
+        'SIM, 12h ou mais', 'NÃO, menos de 12h');
+      if(cedo === null) return;
+      if(cedo){
+        delete avisosSessao()[nome];
+        if(chaveSessao()[nome] === 'R') return;
+        return marcar(nome, 'R');
+      }
+      avisosSessao()[nome] = true;
+    }else{
+      delete avisosSessao()[nome];
+    }
+  }
   const marcados = chaveSessao();
   const jaEra = marcados[nome];
   marcados[nome] = (marcados[nome] === status) ? undefined : status;
   if(marcados[nome] === undefined) delete marcados[nome];
+  if(marcados[nome] !== 'F') delete avisosSessao()[nome];
 
   // aviso de limite de remarcacoes (so ao ATIVAR o R, nao ao desmarcar)
   if(status === 'R' && marcados[nome] === 'R'){
@@ -5572,7 +5625,8 @@ document.getElementById('btnSalvar').addEventListener('click', async (ev)=>{
       }))
     : nomes.map(nome => ({
         turmaId: t.turmaId, nivel: t.nivel, professor: t.professor,
-        data: $data.value, aluno: nome, status: marcados[nome]
+        data: $data.value, aluno: nome, status: marcados[nome],
+        aviso: marcados[nome] === 'F' && !!avisosSessao()[nome]
       }));
   mostrarToast('Salvando...');
   try{
@@ -5682,6 +5736,7 @@ $btnEntrar.addEventListener('click', async ()=>{
       aplicarPermissoes();
       abrirRecepcao();
       abrirMenuComTudo(nome);
+      agendarAlertaFaltas();
       return;
     }
     if(PERM.presenca){
@@ -5705,6 +5760,7 @@ $btnEntrar.addEventListener('click', async ()=>{
     aplicarPermissoes();
     abrirMenuComTudo(nome);
     ligarAutoAltura();
+    if(PERFIL === 'ADMIN' || ehRecepcao) agendarAlertaFaltas();
     if(PERM.presenca){
       carregarResumoSemana(nome);
       popularTurmas();
@@ -5776,6 +5832,69 @@ var _DESPEDIDAS = [
    significa nada para quem usa. Estas tres substituem quase todas.
    (confirm() fica para a proxima versao: sao 19 pontos e varios moram no
    fluxo de salvar presenca, que ja quebrou antes por mexida apressada.) */
+
+// ===== 5.42.0: ALERTA DE FALTAS SEGUIDAS (Felipe e recepcao) =====
+var _ALERTA_FALTAS_VISTO = false;
+function agendarAlertaFaltas(){
+  if(_ALERTA_FALTAS_VISTO) return;
+  _ALERTA_FALTAS_VISTO = true;
+  var tentativas = 0;
+  (function esperar(){
+    // espera as novidades e outros avisos fecharem, para nao empilhar janelas
+    if(document.querySelector('.ap-fundo, .nov-fundo') && tentativas++ < 120){ setTimeout(esperar, 1000); return; }
+    mostrarAlertaFaltas();
+  })();
+}
+
+async function mostrarAlertaFaltas(){
+  var r;
+  try{ r = await chamarAPI({ acao:'alertasFaltasSeguidas' }); }catch(e){ return; }
+  if(!r || !r.sucesso || !r.total) return;
+  var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var fundo = document.createElement('div');
+  fundo.className = 'ap-fundo';
+  function desenhar(){
+    var html = r.turmas.map(function(t, ti){
+      if(!t.alunos.length) return '';
+      return '<div style="border:1px solid var(--linha);border-radius:12px;padding:10px 12px;margin-bottom:10px;">'
+        + '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;">'
+        + '<b style="font-size:13.5px;">Turma ' + esc(t.turmaId) + ' · ' + esc(t.professor) + '</b>'
+        + '<span style="font-size:11.5px;color:#8a8a84;">' + esc(t.tipo) + ' · ' + esc(t.dias) + ' ' + esc(t.horario) + '</span></div>'
+        + (t.turmaInteira ? '<div style="font-size:12px;color:#A0453A;margin-top:4px;">Ningu&eacute;m da turma veio nas &uacute;ltimas aulas. A turma est&aacute; acontecendo?</div>' : '')
+        + t.alunos.map(function(a, ai){
+            return '<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--linha);margin-top:6px;">'
+              + '<span style="flex:1;min-width:0;"><b style="font-size:12.5px;display:block;">' + esc(a.aluno) + '</b>'
+              + '<i style="font-size:11.5px;color:#8a8a84;font-style:normal;">' + a.faltas + ' faltas seguidas desde ' + esc(a.desde)
+              + (a.avisadas ? ' · ' + a.avisadas + ' avisada(s)' : '') + '</i></span>'
+              + '<button class="ren-btn sec" data-t="' + ti + '" data-a="' + ai + '" style="min-height:40px;font-size:12px;white-space:nowrap;">Continua matriculado</button>'
+              + '</div>';
+          }).join('')
+        + '</div>';
+    }).join('');
+    var total = r.turmas.reduce(function(s, t){ return s + t.alunos.length; }, 0);
+    if(!total){ fundo.remove(); mostrarToast('Tudo conferido'); return; }
+    fundo.innerHTML = '<div class="ap-cx" style="max-width:560px;">'
+      + '<div class="ap-topo"><b>Faltas seguidas: esses alunos ainda est&atilde;o matriculados?</b>'
+      + '<span>' + total + ' aluno(s) com ' + (r.minimo || 3) + ' ou mais faltas seguidas. Confira com o aluno e com o teacher. '
+      + 'Quem saiu precisa de baixa na Recep&ccedil;&atilde;o.</span></div>'
+      + '<div class="ap-lista">' + html + '</div>'
+      + '<div class="ap-rod"><div style="flex:1;font-size:11.5px;color:#8a8a84;">Quem n&atilde;o for confirmado aparece de novo no pr&oacute;ximo login.</div>'
+      + '<button class="ren-btn" id="alfFechar">Ver depois</button></div></div>';
+    fundo.querySelector('#alfFechar').onclick = function(){ fundo.remove(); };
+    fundo.querySelectorAll('button[data-t]').forEach(function(b){
+      b.onclick = async function(){
+        var t = r.turmas[Number(b.dataset.t)], a = t.alunos[Number(b.dataset.a)];
+        b.disabled = true; b.textContent = 'Salvando...';
+        var c = await chamarAPI({ acao:'confirmarAlertaFalta', chaves:[a.chave], por: professorLogado || '' });
+        if(!c.sucesso){ b.disabled = false; b.textContent = 'Continua matriculado'; mostrarToast(c.erro || 'Não consegui salvar'); return; }
+        t.alunos.splice(Number(b.dataset.a), 1);
+        desenhar();
+      };
+    });
+  }
+  document.body.appendChild(fundo);
+  desenhar();
+}
 
 function apAviso(titulo, texto){
   return new Promise(function(resolve){
@@ -11941,9 +12060,19 @@ function desenharConversa(){
   }).join('');
 
   var qtd = Object.keys(CONV_MARCADOS).length;
+  var noHorario = Object.keys(CONV_PRESENTES).filter(function(k){
+    return String(CONV_PRESENTES[k].horario || '').trim() === horario;
+  }).length;
+  var botoesSem = (horario && !noHorario && !qtd)
+    ? '<div id="convSemBox" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">'
+      + '<button class="ren-btn sec" id="btnConvNinguem" style="min-height:44px;">Ningu&eacute;m veio</button>'
+      + '<button class="ren-btn sec" id="btnConvNaoTeve" style="min-height:44px;">N&atilde;o teve conversa&ccedil;&atilde;o</button>'
+      + '</div>'
+    : '';
   html += '<div class="conv-barra">'
     + '<button class="acao salvar" id="btnSalvarConv" style="width:100%;"' + (qtd ? '' : ' disabled') + '>'
     + (qtd ? 'Registrar presença de ' + qtd + ' aluno' + (qtd>1?'s':'') : 'Marque quem veio') + '</button>'
+    + botoesSem
     + (horario ? '' : '<p class="dica" style="margin:6px 0 0;font-size:11.5px;color:#8a6d1a;">Preencha o horário antes de salvar.</p>')
     + '</div>';
 
@@ -11959,11 +12088,38 @@ function desenharConversa(){
       var n = Object.keys(CONV_MARCADOS).length;
       b.disabled = !n;
       b.textContent = n ? 'Registrar presença de ' + n + ' aluno' + (n>1?'s':'') : 'Marque quem veio';
+      var sb = document.getElementById('convSemBox');
+      if(sb) sb.style.display = n ? 'none' : 'grid';
     });
   });
 
   var btn = document.getElementById('btnSalvarConv');
   if(btn) btn.addEventListener('click', salvarConversa);
+  var bN = document.getElementById('btnConvNinguem');
+  if(bN) bN.addEventListener('click', function(){ registrarSemConversa('ninguem'); });
+  var bT = document.getElementById('btnConvNaoTeve');
+  if(bT) bT.addEventListener('click', function(){ registrarSemConversa('nao_houve'); });
+}
+
+/** 5.41.1: encontro sem check-in. Tira o lembrete da conversacao. */
+async function registrarSemConversa(motivo){
+  var horario = document.getElementById('convHorario').value.trim();
+  var professor = document.getElementById('convProfessor').value;
+  var dataIso = document.getElementById('convData').value;
+  if(!horario){ mostrarToast('Preencha o horário'); return; }
+  if(!professor){ mostrarToast('Escolha o professor'); return; }
+  var pergunta = motivo === 'ninguem'
+    ? 'Confirmar que você deu a conversação de ' + _isoParaBr(dataIso) + ' e nenhum aluno veio?'
+    : 'Confirmar que NÃO teve conversação em ' + _isoParaBr(dataIso) + '? Essa aula não entra no pagamento.';
+  if(!confirm(pergunta)) return;
+  var r = await chamarAPI({ acao:'semConversacao', data: _isoParaBr(dataIso), horario: horario,
+    professor: professor, motivo: motivo, duracao: document.getElementById('convDuracao').value });
+  if(!r.sucesso){ mostrarToast(r.erro || 'Não consegui registrar'); return; }
+  mostrarToast(motivo === 'ninguem'
+    ? (r.paga ? 'Registrado: ninguém veio. A aula entra no pagamento.' : 'Registrado: ninguém veio.')
+    : 'Registrado: não teve conversação nesse dia.');
+  try{ carregarPendencias(professorLogado); }catch(e){}
+  carregarConversa();
 }
 
 async function salvarConversa(){
@@ -12010,6 +12166,7 @@ async function salvarConversa(){
       + p.motivo + '</div>');
   }
 
+  try{ carregarPendencias(professorLogado); }catch(e){}
   carregarConversa();
 }
 
@@ -13081,7 +13238,7 @@ function montarListaPendencias(){
     return '<button class="pend-item" data-i="' + i + '"' + (euLanco ? '' : ' disabled style="cursor:default;"') + '>'
       + '<span class="pend-quando">' + p.diaSemana + ' ' + p.dataBr + '</span>'
       + '<span class="pend-turma">' + p.nivel
-      + '<small>' + p.turmaId + (p.horario ? ' · ' + p.horario : '')
+      + '<small>' + (p.ehConversa ? 'check-in dos alunos' : p.turmaId) + (p.horario ? ' · ' + p.horario : '')
       + (euLanco ? '' : ' · ' + p.professor) + '</small></span>'
       + '<span class="pend-atraso' + velho + '">' + atraso + '</span>'
       + '</button>';
@@ -13097,6 +13254,18 @@ function montarListaPendencias(){
 
 /** Abre a tela de presença já na turma e na data que ficaram pendentes. */
 function irParaPendencia(p){
+  // 5.41.1: conversacao abre direto o check-in, ja no dia e no horario
+  if(p.ehConversa){
+    document.getElementById('convData').value = p.data;
+    document.getElementById('convHorario').value = p.horario || '';
+    if(p.duracao) document.getElementById('convDuracao').value = String(p.duracao);
+    document.getElementById('cardConversaProf').click();
+    var selP = document.getElementById('convProfessor');
+    var achou = [].slice.call(selP.options).find(function(o){ return _chaveNome(o.value) === _chaveNome(p.professor); });
+    if(achou){ selP.value = achou.value; }
+    mostrarToast('Conversação de ' + p.dataBr + ' · marque quem veio');
+    return;
+  }
   var t = TURMAS.find(function(x){ return String(x.turmaId) === String(p.turmaId); });
   if(!t){ mostrarToast('Turma não encontrada na sua lista'); return; }
   VEIO_DE_PENDENCIA = true;
