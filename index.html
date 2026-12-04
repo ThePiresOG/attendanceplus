@@ -2538,6 +2538,14 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
         </div>
         <span class="menu-card-seta">&rarr;</span>
       </button>
+      <button class="menu-card" id="recepCardFaltas">
+        <div class="menu-card-icone">&#128203;</div>
+        <div class="menu-card-txt">
+          <span class="menu-card-titulo">Faltas seguidas</span>
+          <span class="menu-card-sub">Quem faltou 3 ou mais vezes: confirmar matr&iacute;cula, encerrar aulas, desativar turma</span>
+        </div>
+        <span class="menu-card-seta">&rarr;</span>
+      </button>
       <button class="menu-card" id="recepCardConversa">
         <div class="menu-card-icone">&#128172;</div>
         <div class="menu-card-txt">
@@ -3774,6 +3782,20 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
         <span class="fa-sub" style="margin:0;flex:1;min-width:200px;">Grava todos na aba Ex-alunos com o hor&aacute;rio de hoje, para n&atilde;o se perder se a turma mudar.</span>
       </div>
       <div class="assess-resultado" id="exResultado"></div>
+    </div>
+
+    <div class="recep-painel hidden" id="painelFaltas">
+      <div class="busca-box">
+        <div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;">
+          <select id="faltasProf" style="font-family:'Poppins',sans-serif;font-size:16px;padding:10px 11px;border-radius:9px;border:1.5px solid var(--linha);background:var(--perola);min-height:44px;">
+            <option value="">Todos os teachers</option>
+          </select>
+          <button class="ren-btn sec" id="btnFaltasAtualizar" style="min-height:44px;">Atualizar</button>
+          <button class="ren-btn" id="btnFaltasPdf" style="min-height:44px;">Gerar PDF</button>
+        </div>
+        <div class="busca-contador" id="faltasContador"></div>
+      </div>
+      <div class="assess-resultado" id="faltasResultado"></div>
     </div>
 
     <div class="recep-painel hidden" id="painelConversa">
@@ -5879,8 +5901,10 @@ async function mostrarAlertaFaltas(){
       + 'Quem saiu precisa de baixa na Recep&ccedil;&atilde;o.</span></div>'
       + '<div class="ap-lista">' + html + '</div>'
       + '<div class="ap-rod"><div style="flex:1;font-size:11.5px;color:#8a8a84;">Quem n&atilde;o for confirmado aparece de novo no pr&oacute;ximo login.</div>'
-      + '<button class="ren-btn" id="alfFechar">Ver depois</button></div></div>';
+      + '<button class="ren-btn sec" id="alfFechar">Ver depois</button>'
+      + '<button class="ren-btn" id="alfAbrir">Resolver agora</button></div></div>';
     fundo.querySelector('#alfFechar').onclick = function(){ fundo.remove(); };
+    fundo.querySelector('#alfAbrir').onclick = function(){ fundo.remove(); abrirPainelFaltas(); };
     fundo.querySelectorAll('button[data-t]').forEach(function(b){
       b.onclick = async function(){
         var t = r.turmas[Number(b.dataset.t)], a = t.alunos[Number(b.dataset.a)];
@@ -5894,6 +5918,149 @@ async function mostrarAlertaFaltas(){
   }
   document.body.appendChild(fundo);
   desenhar();
+}
+
+// ===== 5.42.0: CARD FALTAS SEGUIDAS =====
+var FALTAS_DADOS = null;
+function abrirPainelFaltas(){
+  abrirPainelRecep('painelFaltas', 'Faltas seguidas');
+  carregarPainelFaltas();
+}
+document.getElementById('recepCardFaltas').addEventListener('click', abrirPainelFaltas);
+document.getElementById('btnFaltasAtualizar').addEventListener('click', carregarPainelFaltas);
+document.getElementById('faltasProf').addEventListener('change', desenharPainelFaltas);
+document.getElementById('btnFaltasPdf').addEventListener('click', async function(){
+  var b = this; b.disabled = true; b.textContent = 'Gerando...';
+  var r = await chamarAPI({ acao:'pdfFaltasSeguidas' });
+  b.disabled = false; b.textContent = 'Gerar PDF';
+  if(!r.sucesso){ mostrarToast(r.erro || 'Não consegui gerar o PDF'); return; }
+  document.getElementById('faltasResultado').insertAdjacentHTML('afterbegin',
+    '<div class="msg-ok"><b>' + r.nome + '</b><br>Salvo na pasta "' + (r.pasta || 'Drive') + '", ao lado da planilha.'
+    + '<div class="doc-acoes"><a class="doc-link" target="_blank" href="' + r.url + '">Abrir PDF</a></div></div>');
+  window.open(r.url, '_blank');
+});
+
+async function carregarPainelFaltas(){
+  var box = document.getElementById('faltasResultado');
+  box.innerHTML = '<p style="color:#9a9a94;font-size:13px;">Carregando...</p>';
+  var r = await chamarAPI({ acao:'alertasFaltasSeguidas' });
+  if(!r.sucesso){ box.innerHTML = '<div class="assess-aviso">' + (r.erro || 'Não consegui carregar.') + '</div>'; return; }
+  FALTAS_DADOS = r;
+  var sel = document.getElementById('faltasProf'), atual = sel.value;
+  var profs = {};
+  r.turmas.forEach(function(t){ profs[t.professor] = true; });
+  sel.innerHTML = '<option value="">Todos os teachers</option>' + Object.keys(profs).sort().map(function(p){
+    return '<option' + (p === atual ? ' selected' : '') + '>' + p + '</option>'; }).join('');
+  desenharPainelFaltas();
+}
+
+function _escF(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function desenharPainelFaltas(){
+  var box = document.getElementById('faltasResultado');
+  var r = FALTAS_DADOS; if(!r) return;
+  var prof = document.getElementById('faltasProf').value;
+  var turmas = r.turmas.filter(function(t){ return !prof || t.professor === prof; });
+  var pend = 0;
+  turmas.forEach(function(t){ t.alunos.forEach(function(a){ if(!a._feito) pend++; }); });
+  document.getElementById('faltasContador').textContent = pend
+    ? pend + ' aluno(s) para conferir em ' + turmas.length + ' turma(s)' : 'Nada pendente aqui.';
+  if(!turmas.length){ box.innerHTML = '<div class="busca-vazia">Nenhum aluno com ' + (r.minimo || 3) + ' ou mais faltas seguidas.</div>'; return; }
+
+  box.innerHTML = '<div class="msg-aviso" style="margin-bottom:10px;">Encerrar as aulas tira o aluno da lista do teacher a partir da data escolhida. '
+    + '<b>O contrato n&atilde;o &eacute; cancelado</b>: baixa de contrato continua no card de Baixa.</div>'
+    + turmas.map(function(t){
+      var ti = r.turmas.indexOf(t);
+      var todosFeitos = t.alunos.every(function(a){ return a._feito === 'encerrado'; });
+      return '<div class="desl-item" style="margin-bottom:12px;">'
+        + '<div class="doc-topo"><span class="doc-nome">Turma ' + _escF(t.turmaId) + ' &middot; ' + _escF(t.professor) + '</span>'
+        + '<span class="badge">' + _escF(t.tipo) + '</span></div>'
+        + '<div class="doc-meta">' + _escF(t.nivel) + ' &middot; ' + _escF(t.dias) + ' ' + _escF(t.horario)
+        + ' &middot; ' + t.alunos.length + ' de ' + t.totalAlunos + ' aluno(s) da lista com faltas seguidas</div>'
+        + (t.turmaInteira ? '<div class="doc-meta" style="color:#A0453A;">Nenhum aluno da turma veio nas &uacute;ltimas aulas. A turma est&aacute; acontecendo?</div>' : '')
+        + t.alunos.map(function(a, ai){
+            var id = 'fa' + ti + '_' + ai;
+            var feito = a._feito === 'continua' ? '<span style="font-size:12.5px;color:#3E8E5A;font-weight:600;">Continua matriculado</span>'
+              : a._feito === 'encerrado' ? '<span style="font-size:12.5px;color:#3E8E5A;font-weight:600;">Aulas encerradas em ' + _escF(a._data) + '</span>' : '';
+            return '<div style="border-top:1px solid var(--linha);margin-top:8px;padding-top:8px;' + (a._feito ? 'opacity:.6;' : '') + '">'
+              + '<b style="font-size:13px;display:block;">' + _escF(a.aluno) + '</b>'
+              + '<span style="font-size:12px;color:#8a8a84;">' + a.faltas + ' faltas seguidas desde ' + _escF(a.desde)
+              + ' &middot; &uacute;ltima ' + _escF(a.ultima) + (a.avisadas ? ' &middot; ' + a.avisadas + ' avisada(s)' : '') + '</span>'
+              + (feito ? '<div style="margin-top:6px;">' + feito + '</div>'
+                : '<div class="desl-acoes" style="margin-top:8px;">'
+                  + '<button class="ren-btn sec" data-acao="continua" data-t="' + ti + '" data-a="' + ai + '" style="min-height:44px;">Continua matriculado</button>'
+                  + '<button class="ren-btn" data-acao="abrir" data-id="' + id + '" style="min-height:44px;">Encerrar aulas</button>'
+                  + '</div>'
+                  + '<div class="desl-acoes hidden" id="' + id + '" style="margin-top:8px;">'
+                  + '<input type="date" class="desl-data" id="' + id + 'd" value="' + _escF(a.desdeIso || _hojeIso()) + '" title="Data de saída">'
+                  + '<select class="desl-data" id="' + id + 'm" style="min-width:190px;">'
+                  + MOTIVOS_ENCERRAR.map(function(m){ return '<option value="' + m + '">' + m + '</option>'; }).join('')
+                  + '</select>'
+                  + '<button class="ren-btn" data-acao="encerrar" data-t="' + ti + '" data-a="' + ai + '" data-id="' + id + '" style="min-height:44px;">Confirmar</button>'
+                  + '<span style="font-size:11.5px;color:#8a8a84;flex-basis:100%;">A data sugerida &eacute; a da 1&ordf; falta da sequ&ecirc;ncia. Ajuste se souber o dia certo.</span>'
+                  + '</div>')
+              + '</div>';
+          }).join('')
+        + ((t.turmaInteira || todosFeitos)
+            ? '<div style="border-top:1px solid var(--linha);margin-top:10px;padding-top:10px;">'
+              + '<button class="ren-btn sec" data-acao="desativar" data-t="' + ti + '" style="min-height:44px;width:100%;">Desativar turma ' + _escF(t.turmaId) + '</button>'
+              + '<span style="font-size:11.5px;color:#8a8a84;display:block;margin-top:4px;">S&oacute; funciona sem aluno ativo. A turma vai para a aba Turmas Arquivadas e pode voltar.</span></div>'
+            : '')
+        + '</div>';
+    }).join('');
+
+  box.querySelectorAll('button[data-acao]').forEach(function(b){
+    b.addEventListener('click', function(){ acaoFaltas(b); });
+  });
+}
+
+async function acaoFaltas(b){
+  var r = FALTAS_DADOS, acao = b.dataset.acao;
+  if(acao === 'abrir'){ document.getElementById(b.dataset.id).classList.remove('hidden'); b.classList.add('hidden'); return; }
+  var t = r.turmas[Number(b.dataset.t)];
+  if(acao === 'continua'){
+    var a = t.alunos[Number(b.dataset.a)];
+    b.disabled = true;
+    var c = await chamarAPI({ acao:'confirmarAlertaFalta', chaves:[a.chave], por: professorLogado || '' });
+    if(!c.sucesso){ b.disabled = false; mostrarToast(c.erro || 'Não consegui salvar'); return; }
+    a._feito = 'continua'; desenharPainelFaltas(); return;
+  }
+  if(acao === 'encerrar'){
+    var a2 = t.alunos[Number(b.dataset.a)];
+    var dIso = document.getElementById(b.dataset.id + 'd').value;
+    var motivo = document.getElementById(b.dataset.id + 'm').value;
+    if(!dIso){ mostrarToast('Informe a data'); return; }
+    if(motivo === 'Outro'){
+      var livre = await apTexto('Qual o motivo?', 'Fica registrado na saída do aluno', '');
+      if(livre === null) return;
+      motivo = String(livre).trim() || 'Saída';
+    }
+    var dataBr = _isoParaBr(dIso);
+    if(!confirm(a2.aluno + ' deixa de aparecer nas turmas a partir de ' + dataBr + '.\n\nMotivo: ' + motivo
+      + '\n\nO contrato NÃO é cancelado e o histórico de aulas continua inteiro. Confirma?')) return;
+    b.disabled = true; b.textContent = 'Salvando...';
+    var e = await chamarAPI({ acao:'registrarSaida', aluno: a2.aluno, data: dataBr, motivo: motivo, por: professorLogado || 'Recepção' });
+    if(!e.sucesso){ b.disabled = false; b.textContent = 'Confirmar'; mostrarToast(e.erro || 'Não consegui encerrar'); return; }
+    try{ await chamarAPI({ acao:'confirmarAlertaFalta', chaves:[a2.chave], por: professorLogado || '' }); }catch(eC){}
+    a2._feito = 'encerrado'; a2._data = dataBr;
+    mostrarToast('Aulas encerradas');
+    desenharPainelFaltas();
+    try{ perguntarMotivoDepoisDaSaida(a2.aluno, motivo); }catch(eM){}
+    return;
+  }
+  if(acao === 'desativar'){
+    b.disabled = true;
+    var p1 = await chamarAPI({ acao:'arquivarTurma', linha: t.linha, turmaId: t.turmaId, usuario: professorLogado || '' });
+    if(!p1.sucesso){ b.disabled = false; apAviso('Não dá para desativar ainda', _escF(p1.erro || 'Erro')); return; }
+    if(p1.confirmar){
+      if(!confirm('Desativar a turma ' + t.turmaId + ' (' + (p1.professor || t.professor) + ', ' + (p1.dias || '') + ' ' + (p1.horario || '') + ')?\n\n'
+        + 'Ela sai das listas e dos lembretes. A linha fica guardada na aba Turmas Arquivadas.')){ b.disabled = false; return; }
+      var p2 = await chamarAPI({ acao:'arquivarTurma', linha: t.linha, turmaId: t.turmaId, usuario: professorLogado || '', confirmar: true });
+      if(!p2.sucesso){ b.disabled = false; apAviso('Não consegui desativar', _escF(p2.erro || 'Erro')); return; }
+      mostrarToast('Turma ' + t.turmaId + ' desativada');
+    }
+    carregarPainelFaltas();
+  }
 }
 
 function apAviso(titulo, texto){
