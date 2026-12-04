@@ -2538,14 +2538,6 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
         </div>
         <span class="menu-card-seta">&rarr;</span>
       </button>
-      <button class="menu-card" id="recepCardFaltas">
-        <div class="menu-card-icone">&#128203;</div>
-        <div class="menu-card-txt">
-          <span class="menu-card-titulo">Faltas seguidas</span>
-          <span class="menu-card-sub">Quem faltou 3 ou mais vezes: confirmar matr&iacute;cula, encerrar aulas, desativar turma</span>
-        </div>
-        <span class="menu-card-seta">&rarr;</span>
-      </button>
       <button class="menu-card" id="recepCardConversa">
         <div class="menu-card-icone">&#128172;</div>
         <div class="menu-card-txt">
@@ -2617,6 +2609,14 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
         <div class="menu-card-txt">
           <span class="menu-card-titulo">Faltas e frequ&ecirc;ncia</span>
           <span class="menu-card-sub">Quem est&aacute; faltando, em PDF</span>
+        </div>
+        <span class="menu-card-seta">&rarr;</span>
+      </button>
+      <button class="menu-card hidden" id="recepCardFaltasSeguidas">
+        <div class="menu-card-icone">&#128203;</div>
+        <div class="menu-card-txt">
+          <span class="menu-card-titulo">Faltas seguidas</span>
+          <span class="menu-card-sub">Quem faltou 3 ou mais vezes: confirmar matr&iacute;cula, encerrar aulas, desativar turma</span>
         </div>
         <span class="menu-card-seta">&rarr;</span>
       </button>
@@ -3784,7 +3784,7 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
       <div class="assess-resultado" id="exResultado"></div>
     </div>
 
-    <div class="recep-painel hidden" id="painelFaltas">
+    <div class="recep-painel hidden" id="painelFaltasSeguidas">
       <div class="busca-box">
         <div style="display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;">
           <select id="faltasProf" style="font-family:'Poppins',sans-serif;font-size:16px;padding:10px 11px;border-radius:9px;border:1.5px solid var(--linha);background:var(--perola);min-height:44px;">
@@ -5923,10 +5923,10 @@ async function mostrarAlertaFaltas(){
 // ===== 5.42.0: CARD FALTAS SEGUIDAS =====
 var FALTAS_DADOS = null;
 function abrirPainelFaltas(){
-  abrirPainelRecep('painelFaltas', 'Faltas seguidas');
+  abrirPainelRecep('painelFaltasSeguidas', 'Faltas seguidas');
   carregarPainelFaltas();
 }
-document.getElementById('recepCardFaltas').addEventListener('click', abrirPainelFaltas);
+document.getElementById('recepCardFaltasSeguidas').addEventListener('click', abrirPainelFaltas);
 document.getElementById('btnFaltasAtualizar').addEventListener('click', carregarPainelFaltas);
 document.getElementById('faltasProf').addEventListener('change', desenharPainelFaltas);
 document.getElementById('btnFaltasPdf').addEventListener('click', async function(){
@@ -8049,7 +8049,7 @@ var _NAV_BLOCOS = [
   'recepCards','recepAbasPresenca','painelHoje','painelBuscar','painelRelatorio',
   'painelPanorama','painelContratos','painelAfastamento','painelBaixa','painelTurmas',
   'painelRenovacoes','painelDesligar','painelConversa','painelCalendario','painelConexao',
-  'painelUsuarios','painelRelAulas','painelFaltas','painelValores','painelNovidades',
+  'painelUsuarios','painelRelAulas','painelFaltas','painelFaltasSeguidas','painelValores','painelNovidades',
   'contratoSubcards','formContrato','buscaContrato',
   'afastSubcards','formAfastamento','listaAfastamento',
   'baixaSubcards','formBaixa','listaBaixa',
@@ -13587,6 +13587,7 @@ var MAPA_CARDS = [
   ['prospSubLista',        'recepcao'],
   ['prospSubRetorno',      'recepcao'],
   ['recepCardFaltas',      'recepcao'],
+  ['recepCardFaltasSeguidas', 'recepcao'],   // 5.42.0
   ['recepCardRelAluno',    'recepcao'],
   ['recepCardFicha',       'recepcao'],
   ['recepCardRelatorio',   'recepcao'],
