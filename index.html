@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.42.0">
+<meta name="app-versao" content="5.43.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -1266,6 +1266,14 @@
   .alx-chip b{ font-weight:700; margin-left:4px; opacity:.75; }
   .alx-chip.on{ background:var(--verde-escuro); color:#fff; border-color:var(--verde-escuro); }
   .alx-resumo{ padding:0 20px 10px; font-size:12.5px; color:#7a7a74; line-height:1.45; }
+  /* 5.43.0: exportar listas (Excel, CSV, PDF) */
+  .exp-barra{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:0 20px 12px; }
+  .exp-barra .exp-rot{ font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:#8a8a84; margin-right:2px; }
+  .exp-barra button{ min-height:40px; padding:0 14px; border-radius:9px; border:1.5px solid var(--verde-escuro);
+    background:#fff; color:var(--verde-escuro); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  .exp-barra button:hover{ background:#f1f4f2; }
+  .exp-barra button:disabled{ opacity:.6; cursor:wait; }
+  .exp-barra .exp-nota{ font-size:11.5px; color:#9a9a94; flex-basis:100%; }
   .alx-tab{ margin:0 20px 20px; border:1px solid #e6e5df; border-radius:12px; overflow:hidden; background:#fff; }
   .alx-linha{ display:grid; grid-template-columns: minmax(180px,2.3fr) 70px minmax(110px,1.3fr) minmax(80px,1fr) minmax(130px,1.4fr) minmax(110px,1.1fr);
     gap:10px; align-items:center; padding:10px 14px; border-top:1px solid #eeede8; font-size:13.5px; cursor:pointer; }
@@ -3182,6 +3190,7 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
         </div>
         <div id="alxFiltros" class="alx-filtros"></div>
         <div id="alxResumo" class="alx-resumo"></div>
+        <div id="alxExportar" class="exp-barra"></div>
         <div id="alxTabela"></div>
       </div>
       <div id="consultaAluno" class="hidden">
@@ -4838,7 +4847,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.42.0';
+  return '5.43.0';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -19778,6 +19787,8 @@ function desenharListaAlunos(){
       + '</div>';
   }).join('') + '</div>';
   tab.innerHTML = h;
+  montarBarraExportar('alxExportar', _alxParaExportar,
+    'Sai exatamente o que está na tela: mesmo filtro, busca e ordem (' + lista.length + ' aluno(s)).');
 
   Array.prototype.forEach.call(tab.querySelectorAll('.alx-linha.cab span[data-ord]'), function(sp){
     sp.onclick = function(){
@@ -19789,6 +19800,182 @@ function desenharListaAlunos(){
   Array.prototype.forEach.call(tab.querySelectorAll('.alx-linha[data-i]'), function(row){
     row.onclick = function(){ var a = _ALX.visiveis[Number(this.dataset.i)]; if(a) _alAbrirFicha(a.nome); };
   });
+}
+
+/* ==========================================================================
+ * 5.43.0 - EXPORTAR LISTAS: Excel (.xlsx), CSV e PDF
+ * Exporta exatamente o que a pessoa ve (mesmo filtro, busca e ordem, e sem
+ * colunas que o perfil dela nao pode ver). Tudo acontece no aparelho: nada
+ * vai para o Drive. Serve para qualquer lista: montarBarraExportar(id, fn),
+ * onde fn() devolve { arquivo, titulo, filtro, colunas:[{rot, larg, moeda}], linhas:[[...]] }.
+ * ========================================================================== */
+var _SHEETJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function _carregarSheetJS(){
+  if(window.XLSX) return Promise.resolve();
+  return new Promise(function(ok, falha){
+    var sc = document.createElement('script');
+    sc.src = _SHEETJS_URL; sc.onload = function(){ ok(); };
+    sc.onerror = function(){ falha(new Error('Não consegui carregar o gerador de Excel. Confira a internet.')); };
+    document.head.appendChild(sc);
+  });
+}
+function _expNomeArquivo(base){
+  var d = new Date(), p = function(n){ return ('0' + n).slice(-2); };
+  return String(base || 'Lista').replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_')
+    + '_' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function _expBaixar(blob, nome){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = nome; document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+function _expCarimbo(){
+  var d = new Date(), p = function(n){ return ('0' + n).slice(-2); };
+  return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+async function exportarTabela(formato, cfg){
+  if(!cfg || !cfg.linhas){ mostrarToast('Nada para exportar'); return; }
+  if(!cfg.linhas.length){ mostrarToast('A lista está vazia neste filtro'); return; }
+  var nome = _expNomeArquivo(cfg.arquivo || cfg.titulo);
+  var cab = cfg.colunas.map(function(c){ return c.rot; });
+
+  if(formato === 'csv'){
+    var q = function(v){
+      if(v === null || v === undefined) return '';
+      if(typeof v === 'number') return String(v).replace('.', ',');
+      var t = String(v);
+      return /[;"\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+    };
+    var txt = [cab].concat(cfg.linhas).map(function(l){ return l.map(q).join(';'); }).join('\r\n');
+    // BOM: o Excel em portugues abre com acentos certos e separado por ;
+    _expBaixar(new Blob(['﻿' + txt], { type:'text/csv;charset=utf-8' }), nome + '.csv');
+    return;
+  }
+
+  if(formato === 'xlsx'){
+    await _carregarSheetJS();
+    var ws = XLSX.utils.aoa_to_sheet([cab].concat(cfg.linhas));
+    ws['!cols'] = cfg.colunas.map(function(c){ return { wch: c.larg || 14 }; });
+    var ref = XLSX.utils.decode_range(ws['!ref']);
+    ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{ r:0, c:0 }, e:{ r:ref.e.r, c:ref.e.c } }) };
+    cfg.colunas.forEach(function(c, ci){
+      if(!c.moeda) return;
+      for(var r = 1; r <= ref.e.r; r++){
+        var cel = ws[XLSX.utils.encode_cell({ r:r, c:ci })];
+        if(cel && cel.t === 'n') cel.z = '"R$" #,##0.00';
+      }
+    });
+    var info = XLSX.utils.aoa_to_sheet([
+      ['Lista', cfg.titulo],
+      ['Filtro', cfg.filtro || 'Todos'],
+      ['Linhas', cfg.linhas.length],
+      ['Exportado em', _expCarimbo()],
+      ['Exportado por', professorLogado || ''],
+      ['Origem', 'AttendancePlus · Espresso English']
+    ]);
+    info['!cols'] = [{ wch:16 }, { wch:60 }];
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, String(cfg.titulo).slice(0, 31));
+    XLSX.utils.book_append_sheet(wb, info, 'Sobre');
+    XLSX.writeFile(wb, nome + '.xlsx');
+    return;
+  }
+
+  if(formato === 'pdf'){
+    var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+    var logo = (document.querySelector('img.login-logo') || {}).src || '';
+    var fmt = function(v, c){ return (c.moeda && typeof v === 'number') ? 'R$ ' + _brl(v) : esc(v); };
+    var palco = document.createElement('div');
+    palco.style.cssText = 'position:fixed;left:-10000px;top:0;width:1060px;background:#fff;';
+    palco.innerHTML = '<div style="font-family:Poppins,Arial,sans-serif;color:#2B2E2C;width:1060px;">'
+      + '<div style="display:flex;align-items:center;gap:14px;background:#5A7568;color:#fff;padding:12px 16px;border-radius:8px;">'
+      + (logo ? '<img src="' + logo + '" style="height:46px;width:auto;">' : '')
+      + '<div><div style="font-size:18px;font-weight:700;">' + esc(cfg.titulo) + '</div>'
+      + '<div style="font-size:11px;opacity:.9;">' + esc(cfg.filtro || 'Todos') + ' · ' + cfg.linhas.length + ' linha(s) · exportado em '
+      + _expCarimbo() + (professorLogado ? ' por ' + esc(professorLogado) : '') + '</div></div></div>'
+      + '<table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:9.5px;">'
+      + '<thead><tr>' + cfg.colunas.map(function(c){
+          return '<th style="text-align:left;background:#EEF2F0;color:#3F5A4D;padding:6px 5px;border-bottom:2px solid #5A7568;'
+            + (c.moeda ? 'text-align:right;' : '') + '">' + esc(c.rot) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + cfg.linhas.map(function(l, i){
+          return '<tr style="background:' + (i % 2 ? '#FAF9F6' : '#fff') + ';">' + l.map(function(v, ci){
+            var c = cfg.colunas[ci];
+            return '<td style="padding:5px;border-bottom:1px solid #E4E1DA;vertical-align:top;' + (c.moeda ? 'text-align:right;white-space:nowrap;' : '') + '">' + fmt(v, c) + '</td>';
+          }).join('') + '</tr>'; }).join('')
+      + '</tbody></table>'
+      + '<div style="font-size:9px;color:#9a9a94;margin-top:8px;">AttendancePlus · Espresso English</div></div>';
+    document.body.appendChild(palco);
+    try{
+      var blob = await html2pdf().set({
+        margin: [8, 8, 8, 8], filename: nome + '.pdf',
+        image: { type:'jpeg', quality:0.96 },
+        html2canvas: { scale:2, useCORS:true, backgroundColor:'#ffffff', scrollY:0 },
+        jsPDF: { unit:'mm', format:'a4', orientation:'landscape' },
+        pagebreak: { mode:['css', 'legacy'], avoid:'tr' }
+      }).from(palco.firstElementChild).outputPdf('blob');
+      _expBaixar(blob, nome + '.pdf');
+    } finally { palco.remove(); }
+  }
+}
+
+/** Botoes Excel / CSV / PDF dentro de um elemento. fn monta o conteudo na hora do clique. */
+function montarBarraExportar(id, fn, nota){
+  var el = document.getElementById(id); if(!el) return;
+  el.innerHTML = '<span class="exp-rot">Exportar</span>'
+    + '<button data-f="xlsx" title="Planilha do Excel, com filtro em cada coluna">Excel</button>'
+    + '<button data-f="csv" title="Texto separado por ponto e vírgula">CSV</button>'
+    + '<button data-f="pdf" title="Para imprimir ou mandar por WhatsApp">PDF</button>'
+    + (nota ? '<span class="exp-nota">' + nota + '</span>' : '');
+  Array.prototype.forEach.call(el.querySelectorAll('button[data-f]'), function(b){
+    b.onclick = async function(){
+      var rot = b.textContent; b.disabled = true; b.textContent = 'Gerando...';
+      try{ await exportarTabela(b.dataset.f, fn()); }
+      catch(e){ mostrarToast((e && e.message) || 'Não consegui exportar'); }
+      finally{ b.disabled = false; b.textContent = rot; }
+    };
+  });
+}
+
+/** O que a lista de alunos exporta: o mesmo filtro, busca e ordem da tela, com mais detalhe. */
+function _alxParaExportar(){
+  var d = _ALX.dados || {};
+  var comValor = !!d.mostraValor;
+  var SIT = { ativo:'Ativo', afastado:'Afastado', semTurma:'Contrato sem turma', inativo:'Saiu (nome ainda na turma)' };
+  var EST = { vigente:'Vigente', vencendo:'Vencendo', vencido:'Vencido', baixa:'Com baixa', semData:'Sem data' };
+  var filtro = (_ALX_FILTROS.find(function(f){ return f.k === _ALX.filtro; }) || {}).rot || 'Todos';
+  var termo = document.getElementById('alBusca').value.trim();
+  var colunas = [
+    { rot:'Aluno', larg:34 }, { rot:'Situação', larg:16 }, { rot:'Turma(s)', larg:10 }, { rot:'Nível', larg:10 },
+    { rot:'Dias e horário', larg:20 }, { rot:'Professor', larg:14 }, { rot:'Nº contrato', larg:11 },
+    { rot:'Matrícula', larg:10 }, { rot:'Fim do contrato', larg:14 }, { rot:'Contrato', larg:12 },
+    { rot:'Telefone', larg:17 }, { rot:'E-mail', larg:30 }
+  ];
+  if(comValor) colunas.push({ rot:'Mensalidade', larg:13, moeda:true });
+  colunas.push({ rot:'Avisos', larg:40 });
+  var linhas = (_ALX.visiveis || []).map(function(a){
+    var ts = (a.turmas || []).filter(function(t){ return t.ativo; });
+    if(!ts.length) ts = (a.turmas || []).slice(0, 1);
+    var ct = a.contrato;
+    var l = [
+      a.nome,
+      (SIT[a.situacao] || a.situacao) + (a.situacao === 'afastado' && a.afastadoAte ? ' até ' + a.afastadoAte : ''),
+      ts.map(function(t){ return t.turma; }).join(', '),
+      ts.map(function(t){ return t.nivel; }).filter(Boolean).join(', '),
+      ts.map(function(t){ return [t.dias, t.horario].filter(Boolean).join(' '); }).join(' | '),
+      ts.map(function(t){ return t.professor; }).join(', '),
+      ct ? ct.numero : '', ct ? ct.matricula : '', ct ? ct.fim : '',
+      ct ? (EST[ct.estado] || ct.estado) : 'Sem contrato',
+      a.telefone || '', a.email || ''
+    ];
+    if(comValor) l.push(ct && ct.mensalidade ? Number(ct.mensalidade) : '');
+    l.push((a.avisos || []).join('; '));
+    return l;
+  });
+  return { arquivo:'Alunos ' + filtro, titulo:'Alunos', filtro: filtro + (termo ? ' · busca "' + termo + '"' : ''),
+           colunas: colunas, linhas: linhas };
 }
 
 /** Buscar/Enter: um resultado so na lista abre direto; nada na lista procura no servidor. */
