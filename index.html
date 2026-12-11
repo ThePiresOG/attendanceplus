@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.43.0">
+<meta name="app-versao" content="5.43.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -4847,7 +4847,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.43.0';
+  return '5.43.1';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -10302,7 +10302,7 @@ document.getElementById('btnNR1Acao').addEventListener('click', async function(e
   try{
     var r = await chamarAPI({ acao:'nr1SalvarAcao',
       tratado: document.getElementById('nr1aTratado').value.trim(),
-      acao: acao, responsavel: resp,
+      descricao: acao, responsavel: resp,   // 5.43.1: 'acao' repetido sobrescrevia a rota
       prazo: (document.getElementById('nr1aPrazo').value||'').split('-').reverse().join('/'),
       origem: 'Inventário e conversas' });
     if(!r.sucesso){ box.innerHTML = '<div class="assess-aviso">' + (r.erro||'Erro') + '</div>'; return; }
