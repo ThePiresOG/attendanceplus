@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.43.1">
+<meta name="app-versao" content="5.44.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -898,6 +898,28 @@
   .lote-st.falta1, .lote-st.falta2{ background:#FDF6E3; color:#7a5c14; }
   .lote-st.sem, .lote-st.erro{ background:#FBECE9; color:#8a3b2d; }
   .lote-st.carregando{ background:var(--perola); color:#9a9a94; }
+  /* 5.44.0 */
+  .lote-st.emitido{ background:#E3ECF1; color:#3F5F73; }
+  .lote-st.refazer{ background:#FBECE9; color:#8a3b2d; }
+  .lote-chip.alerta:not(.on){ border-color:#EBAF9F; color:#8a3b2d; }
+  .lote-motivo{ display:block; font-style:normal; font-size:11px; color:#8a3b2d; margin-top:2px; }
+  .lote-motivo.ok{ color:#7d8a82; font-weight:400; }
+  .lote-ver{ font-family:'Poppins',sans-serif; font-size:11px; font-weight:600; border:1px solid var(--linha); background:#fff;
+    color:var(--verde-escuro); border-radius:6px; padding:3px 10px; cursor:pointer; white-space:nowrap; }
+  .lote-ver:hover{ background:var(--perola); }
+  .lote-filtros3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 8px; }
+  .lote-filtros3 select{ min-width:0; }
+  @media (max-width:560px){ .lote-filtros3{ grid-template-columns:1fr; } }
+  .lote-aviso{ font-size:12px; color:#7a5c14; background:#FDF6E3; border-radius:8px; padding:7px 10px; margin:6px 0; }
+  .anual-acoes{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .anual-acoes .per-btn{ flex:1 1 220px; }
+  .anual-previa{ margin-top:12px; overflow:auto; max-height:75vh; background:#E9E7E1; border-radius:10px; }
+  .anual-previa:empty{ display:none; }
+  .anual-folha{ width:794px; margin:0 auto; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  .visor-acoes{ display:flex; gap:8px; margin-top:6px; }
+  .visor-acoes a{ font-size:12px; font-weight:600; color:#fff; background:rgba(255,255,255,.16); border-radius:8px;
+    padding:5px 12px; text-decoration:none; }
+  .visor-acoes a:hover{ background:rgba(255,255,255,.28); }
   .lote-baixar{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--carvao); margin:14px 0 10px; }
   .lote-barra{ height:8px; background:var(--perola); border-radius:5px; overflow:hidden; margin:14px 0 8px; }
   .lote-barra i{ display:block; height:100%; background:var(--verde-escuro); transition:width .3s; }
@@ -2212,17 +2234,49 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
       <button class="per-btn" id="btnLoteCarregar" style="width:100%;">Carregar alunos</button>
       <div id="loteFiltros" class="hidden">
         <select id="loteTurma" class="lote-turma"></select>
+        <!-- 5.44.0: filtros por nivel, documento emitido e ano de emissao -->
+        <div class="lote-filtros3">
+          <select id="loteNivel" aria-label="Nível"></select>
+          <select id="loteDoc" aria-label="Documento emitido">
+            <option value="">Qualquer situação</option>
+            <option value="algum">Com algum relatório</option>
+            <option value="semestral">Com relatório do semestre</option>
+            <option value="final">Com relatório final</option>
+            <option value="avulso">Com relatório da recepção</option>
+            <option value="nenhum">Sem nenhum relatório</option>
+          </select>
+          <select id="loteAnoEmi" aria-label="Ano de emissão"></select>
+        </div>
         <div id="loteChips" class="lote-chips"></div>
         <div class="lote-marcar"><a onclick="_loteMarcarTodos(true)">Marcar todos os prontos</a> · <a onclick="_loteMarcarTodos(false)">Desmarcar</a>
-          · <a onclick="copiarPendenciasLote()">Copiar pendências</a></div>
+          · <a onclick="copiarPendenciasLote()">Copiar pendências</a>
+          <span id="loteOrganizar" class="hidden"> · <a onclick="organizarPastaReportsUI()">Organizar pasta Reports</a></span></div>
       </div>
       <div id="loteLista"></div>
       <div id="loteAcoes" class="hidden">
         <label class="lote-baixar"><input type="checkbox" id="loteBaixar"> Baixar também neste computador</label>
+        <div id="loteAvisoRepete" class="lote-aviso hidden"></div>
         <button class="per-btn final" id="btnLoteGerar" onclick="gerarLote()" disabled>Selecione os alunos</button>
         <button class="per-btn hidden" id="btnLoteParar" onclick="_LOTE.parar=true;this.textContent='Parando depois deste...';" style="width:100%;margin-top:8px;background:#9a9a94;">Parar</button>
       </div>
       <div id="loteProgresso"></div>
+    </div>
+
+    <!-- 5.44.0: relatorio anual da Espresso (admin e socia) -->
+    <div class="lote-box hidden" id="anualBox">
+      <div class="lote-cab"><b>Relatório anual da Espresso</b><span>Alunos, desempenho, retenção e financeiro do ano, em PDF</span></div>
+      <div class="lote-ctrl">
+        <div class="field"><label for="anualAno">Ano</label><select id="anualAno"></select></div>
+        <div class="field"><label for="anualVersao">Versão</label>
+          <select id="anualVersao"><option value="gestao">Gestão (completo, com financeiro)</option><option value="marketing">Marketing (destaques, sem nomes e valores)</option></select></div>
+      </div>
+      <button class="per-btn" id="btnAnualMontar" style="width:100%;">Montar relatório</button>
+      <div id="anualAcoes" class="hidden anual-acoes">
+        <button class="per-btn final" id="btnAnualPdf" onclick="salvarRelatorioAnualPdf()">Salvar PDF no Drive</button>
+        <button class="per-btn hidden" id="btnAnualImagem" onclick="baixarImagemAnual()">Baixar imagem para o Instagram</button>
+      </div>
+      <div id="anualSalvo"></div>
+      <div id="anualPrevia" class="anual-previa"></div>
     </div>
   </div>
 
@@ -2236,6 +2290,10 @@ button, .stamp, .menu-card, .slot-vazio, a{ touch-action:manipulation; }   /* se
           <button class="sair" id="btnFecharVisor">Fechar</button>
         </div>
         <p class="sub" id="visorSub">Aberto dentro do app</p>
+        <div id="visorAcoes" class="visor-acoes hidden">
+          <a id="visorDrive" data-fora target="_blank" rel="noopener">Abrir no Drive</a>
+          <a id="visorBaixar" data-fora target="_blank" rel="noopener">Baixar</a>
+        </div>
       </div>
     </header>
     <div class="visor-caixa">
@@ -4847,7 +4905,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.43.1';
+  return '5.44.0';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -5838,9 +5896,7 @@ document.getElementById('cardNotas').addEventListener('click', ()=>{
   carregarAlunosNotas();
 });
 
-document.getElementById('cardBoletim').addEventListener('click', ()=>{
-  mostrarToast('Boletim chega na próxima etapa 😉');
-});
+/* 5.44.0: o aviso "Boletim chega na proxima etapa" saiu. O cartao abre o Assessment (abaixo). */
 
 /* 3.9.2: sair sem querer no meio de um lançamento dá retrabalho.
    A pergunta muda a cada vez, para não virar clique automático. */
@@ -6333,6 +6389,7 @@ document.getElementById('cardBoletim').addEventListener('click', ()=>{
   $telaMenu.classList.add('hidden');
   $telaAssessment.classList.remove('hidden');
   popularTurmasAssess();
+  anualAjustarVisibilidade();
 });
 
 document.getElementById('btnVoltarAssess').addEventListener('click', ()=>{
@@ -11409,7 +11466,7 @@ async function _produzirRelatorio(tipo, aluno, ano, semestre, op){
     var g = await chamarAPI({ acao:'arquivarRelatorio', aluno: aluno, tipo: tipo,
                               periodo: per, base64: b64, nomeArquivo: opt.filename });
     palco.innerHTML = '';
-    return { ok:true, arquivou: !!(g && g.sucesso), erroDrive: g && g.erro };
+    return { ok:true, arquivou: !!(g && g.sucesso), erroDrive: g && g.erro, pasta: g && g.pasta, url: g && g.url };
   }catch(e){
     document.getElementById('relPalco').innerHTML = '';
     return { ok:false, erro: 'Erro ao gerar o PDF' };
@@ -11499,7 +11556,8 @@ async function buscarAlunoAssessment(nomeExato){
    (linhaDoTempoAluno) e mostra quem esta pronto e quem falta checkpoint.
    Gera um por vez (o html2pdf e pesado) e arquiva cada PDF no Drive.
    ====================================================================== */
-var _LOTE = { alunos:[], hist:{}, filtro:'pronto', turma:'', parar:false, rodando:false };
+var _LOTE = { alunos:[], hist:{}, emit:{}, emitLista:[], filtro:'pronto', turma:'', nivel:'', doc:'', anoEmi:'',
+              parar:false, rodando:false };
 
 function _loteSemestres(){
   var h = new Date(), ano = h.getFullYear(), sem = h.getMonth() < 6 ? 1 : 2, out = [];
@@ -11517,8 +11575,18 @@ function _loteSemestres(){
     return '<option value="'+x.ano+'-'+x.sem+'">'+x.rot+'</option>';
   }).join('');
   document.getElementById('btnLoteCarregar').addEventListener('click', carregarLote);
-  s.addEventListener('change', function(){ if(_LOTE.alunos.length) desenharLote(); });
-  document.getElementById('loteTipo').addEventListener('change', function(){ if(_LOTE.alunos.length) desenharLote(); });
+  /* 5.44.0: trocou semestre ou tipo, a selecao recomeca (antes os marcados do
+     semestre viravam relatorio final sem ninguem perceber) */
+  var trocou = function(){
+    _LOTE.alunos.forEach(function(a){ a._marcado = false; a._visto = false; });
+    if(_LOTE.alunos.length) desenharLote();
+  };
+  s.addEventListener('change', trocou);
+  document.getElementById('loteTipo').addEventListener('change', trocou);
+  [['loteNivel','nivel'],['loteDoc','doc'],['loteAnoEmi','anoEmi']].forEach(function(p){
+    var el = document.getElementById(p[0]);
+    if(el) el.addEventListener('change', function(){ _LOTE[p[1]] = this.value; desenharLote(); });
+  });
 })();
 
 function _loteSel(){
@@ -11526,29 +11594,79 @@ function _loteSel(){
   return { ano:Number(v[0]), sem:Number(v[1]), tipo:document.getElementById('loteTipo').value };
 }
 
+/* 5.44.0: o que ja foi emitido, lido da aba Relatorios */
+function _nomeChave(n){
+  return String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+}
+async function _loteCarregarEmitidos(){
+  try{
+    var r = await chamarAPI({ acao:'relatoriosEmitidos' });
+    if(!r || !r.sucesso) return false;
+    _LOTE.emitLista = r.relatorios || [];
+    _LOTE.emit = {};
+    _LOTE.emitLista.forEach(function(x){
+      var k = _nomeChave(x.aluno);
+      (_LOTE.emit[k] = _LOTE.emit[k] || []).push(x);
+    });
+    Object.keys(_LOTE.emit).forEach(function(k){
+      _LOTE.emit[k].sort(function(a,b){ return a.quandoISO < b.quandoISO ? 1 : (a.quandoISO > b.quandoISO ? -1 : 0); });
+    });
+    return true;
+  }catch(e){ return false; }
+}
+function _loteDocsDoAluno(a){ return _LOTE.emit[_nomeChave(a.nome)] || []; }
+
+/** o relatorio mais novo que vale para o semestre e tipo escolhidos */
+function _loteEmissao(a){
+  var s = _loteSel(), l = _loteDocsDoAluno(a);
+  for(var i=0;i<l.length;i++){
+    var x = l[i];
+    if(s.tipo === 'final' ? x.tipo === 'final'
+       : (x.tipo === 'semestral' && Number(x.ano) === s.ano && Number(x.sem) === s.sem)) return x;
+  }
+  return null;
+}
+
 /** status do aluno no semestre escolhido */
 function _loteStatus(a){
-  var r = _LOTE.hist[a.nome], s = _loteSel();
+  var r = _LOTE.hist[a.nome], s = _loteSel(), base;
   if(!r) return { k:'carregando', rot:'Lendo...' };
   if(r.erro) return { k:'erro', rot:'Não consegui ler' };
   if(s.tipo === 'final'){
-    return r.podeFinal ? { k:'pronto', rot:'Pronto' }
-                       : { k:'sem', rot:'Sem semestre completo' };
+    base = r.podeFinal ? { k:'pronto', rot:'Pronto' } : { k:'sem', rot:'Sem semestre completo' };
+  }else{
+    var p = (r.periodos || []).filter(function(x){ return Number(x.ano) === s.ano && Number(x.semestre) === s.sem; })[0];
+    if(!p) base = { k:'sem', rot:'Sem checkpoint' };
+    else if(p.completo) base = { k:'pronto', rot:'Pronto', per:p };
+    else base = p.temCP1 ? { k:'falta2', rot:'Falta CP2' } : { k:'falta1', rot:'Falta CP1' };
   }
-  var p = (r.periodos || []).filter(function(x){ return Number(x.ano) === s.ano && Number(x.semestre) === s.sem; })[0];
-  if(!p) return { k:'sem', rot:'Sem checkpoint' };
-  if(p.completo) return { k:'pronto', rot:'Pronto', per:p };
-  return p.temCP1 ? { k:'falta2', rot:'Falta CP2' } : { k:'falta1', rot:'Falta CP1' };
+  var em = _loteEmissao(a);
+  base.em = em;
+  if(base.k !== 'pronto' || !em) return base;
+
+  // ja tem. Vale gerar de novo so se o arquivo veio quebrado ou se entrou nota depois.
+  var dia = String(em.quandoISO || '').slice(0, 10);
+  var ultima = '';
+  if(s.tipo === 'final') (r.periodos || []).forEach(function(x){ if((x.ultimaNota||'') > ultima) ultima = x.ultimaNota; });
+  else ultima = (base.per && base.per.ultimaNota) || '';
+  if(em.problema) return { k:'refazer', rot:'Gerar de novo', em:em, per:base.per,
+    motivo:'O PDF de ' + em.quando + ' saiu com ' + em.kb + ' KB (em branco)' };
+  if(dia && ultima && ultima > dia) return { k:'refazer', rot:'Gerar de novo', em:em, per:base.per,
+    motivo:'Entrou nota em ' + ultima.split('-').reverse().join('/') + ', depois do relatório de ' + em.quando };
+  return { k:'emitido', rot:'Emitido ' + String(em.quando || '').slice(0, 5), em:em, per:base.per,
+    motivo:'Emitido em ' + em.quando + (em.por ? ' por ' + em.por : '') };
 }
+function _lotePodeGerar(k){ return k === 'pronto' || k === 'refazer' || k === 'emitido'; }
 
 async function carregarLote(){
   if(_LOTE.rodando) return;
   var btn = document.getElementById('btnLoteCarregar');
   var box = document.getElementById('loteLista');
   btn.disabled = true; btn.textContent = 'Carregando...';
-  box.innerHTML = '<p style="color:#9a9a94;font-size:13px;">Buscando as turmas...</p>';
+  box.innerHTML = '<p style="color:#9a9a94;font-size:13px;">Buscando as turmas e os relatórios já emitidos...</p>';
   try{
-    var r = await chamarAPI({ acao:'listarTurmas' });
+    var res = await Promise.all([ chamarAPI({ acao:'listarTurmas' }), _loteCarregarEmitidos() ]);
+    var r = res[0];
     if(!r.sucesso) throw new Error(r.erro || 'Não consegui ler as turmas');
     var mapa = {};
     (r.turmas || []).forEach(function(t){
@@ -11563,13 +11681,18 @@ async function carregarLote(){
       .map(function(k){ return mapa[k]; });
     _LOTE.hist = {};
     _LOTE.filtro = 'pronto';
-    var turmas = {};
-    _LOTE.alunos.forEach(function(a){ a.turmas.forEach(function(t){ turmas[t.id] = t; }); });
+    var turmas = {}, niveis = {};
+    _LOTE.alunos.forEach(function(a){ a.turmas.forEach(function(t){ turmas[t.id] = t; if(t.nivel) niveis[t.nivel] = true; }); });
     document.getElementById('loteTurma').innerHTML = '<option value="">Todas as turmas</option>'
       + Object.keys(turmas).sort(function(a,b){ return Number(a)-Number(b) || a.localeCompare(b); })
         .map(function(id){ var t = turmas[id];
           return '<option value="'+id+'">Turma '+id+(t.nivel?' · '+t.nivel:'')+(t.prof?' · '+t.prof:'')+'</option>'; }).join('');
     document.getElementById('loteTurma').onchange = function(){ _LOTE.turma = this.value; desenharLote(); };
+    document.getElementById('loteNivel').innerHTML = '<option value="">Todos os níveis</option>'
+      + Object.keys(niveis).sort().map(function(n){ return '<option value="'+_escH(n)+'">'+_escH(n)+'</option>'; }).join('');
+    _loteMontarAnos();
+    _LOTE.turma = _LOTE.nivel = _LOTE.doc = _LOTE.anoEmi = '';
+    document.getElementById('loteDoc').value = '';
     document.getElementById('loteFiltros').classList.remove('hidden');
     desenharLote();
 
@@ -11596,22 +11719,48 @@ async function carregarLote(){
   btn.disabled = false; btn.textContent = 'Atualizar lista';
 }
 
+function _loteMontarAnos(){
+  var anos = {};
+  _LOTE.emitLista.forEach(function(x){ if(x.anoEmissao) anos[x.anoEmissao] = true; });
+  var sel = document.getElementById('loteAnoEmi'), atual = sel.value;
+  sel.innerHTML = '<option value="">Emitido em qualquer ano</option>'
+    + Object.keys(anos).sort().reverse().map(function(a){ return '<option value="'+a+'">Emitido em '+a+'</option>'; }).join('');
+  if(atual && anos[atual]) sel.value = atual; else { sel.value = ''; _LOTE.anoEmi = ''; }
+}
+
+/** documentos do aluno que passam no filtro de documento e ano */
+function _loteDocsFiltrados(a){
+  return _loteDocsDoAluno(a).filter(function(x){
+    if(_LOTE.anoEmi && String(x.anoEmissao) !== String(_LOTE.anoEmi)) return false;
+    if(_LOTE.doc && _LOTE.doc !== 'algum' && _LOTE.doc !== 'nenhum' && x.tipo !== _LOTE.doc) return false;
+    return true;
+  });
+}
+
 function _loteVisiveis(){
   return _LOTE.alunos.filter(function(a){
-    return !_LOTE.turma || a.turmas.some(function(t){ return t.id === _LOTE.turma; });
+    if(_LOTE.turma && !a.turmas.some(function(t){ return t.id === _LOTE.turma; })) return false;
+    if(_LOTE.nivel && !a.turmas.some(function(t){ return t.nivel === _LOTE.nivel; })) return false;
+    if(_LOTE.doc || _LOTE.anoEmi){
+      var n = _loteDocsFiltrados(a).length;
+      if(_LOTE.doc === 'nenhum') return n === 0;
+      return n > 0;
+    }
+    return true;
   });
 }
 
 function desenharLote(){
-  var vis = _loteVisiveis(), cont = { pronto:0, falta1:0, falta2:0, sem:0, carregando:0, erro:0 };
+  var vis = _loteVisiveis(), cont = { pronto:0, refazer:0, emitido:0, falta1:0, falta2:0, sem:0, carregando:0, erro:0 };
   vis.forEach(function(a){ a._st = _loteStatus(a); cont[a._st.k] = (cont[a._st.k]||0) + 1; });
-  var chips = [
-    ['pronto','Prontos',cont.pronto], ['pend','Falta checkpoint',cont.falta1+cont.falta2],
-    ['sem','Sem checkpoint',cont.sem], ['todos','Todos',vis.length]
-  ];
+  var chips = [ ['pronto','Prontos',cont.pronto] ];
+  if(cont.refazer) chips.push(['refazer','Gerar de novo',cont.refazer]);
+  chips.push(['emitido','Já emitidos',cont.emitido], ['pend','Falta checkpoint',cont.falta1+cont.falta2],
+             ['sem','Sem checkpoint',cont.sem], ['todos','Todos',vis.length]);
+  if(_LOTE.filtro === 'refazer' && !cont.refazer) _LOTE.filtro = 'pronto';
   document.getElementById('loteChips').innerHTML = chips.map(function(c){
-    return '<button class="lote-chip'+(_LOTE.filtro===c[0]?' on':'')+'" onclick="_LOTE.filtro=\''+c[0]
-      +'\';desenharLote();">'+c[1]+' <b>'+c[2]+'</b></button>';
+    return '<button class="lote-chip'+(_LOTE.filtro===c[0]?' on':'')+(c[0]==='refazer'?' alerta':'')
+      +'" onclick="_LOTE.filtro=\''+c[0]+'\';desenharLote();">'+c[1]+' <b>'+c[2]+'</b></button>';
   }).join('') + (cont.carregando ? '<span class="lote-lendo">Lendo '+cont.carregando+'...</span>' : '');
 
   var lista = vis.filter(function(a){
@@ -11619,6 +11768,8 @@ function desenharLote(){
     if(f === 'todos') return true;
     if(f === 'pend') return k === 'falta1' || k === 'falta2';
     if(f === 'sem') return k === 'sem' || k === 'erro';
+    if(f === 'emitido') return k === 'emitido';
+    if(f === 'refazer') return k === 'refazer';
     return k === 'pronto' || k === 'carregando';
   });
 
@@ -11627,15 +11778,27 @@ function desenharLote(){
     box.innerHTML = '<div class="busca-vazia">Ninguém nesta lista.</div>';
   }else{
     box.innerHTML = lista.map(function(a){
-      var pode = a._st.k === 'pronto';
-      if(pode && !a._visto){ a._marcado = true; a._visto = true; }   // pronto entra marcado uma vez
-      if(!pode && a._st.k !== 'carregando') a._marcado = false;
+      var k = a._st.k, pode = _lotePodeGerar(k);
+      if((k === 'pronto' || k === 'refazer') && !a._visto){ a._marcado = true; a._visto = true; }   // entra marcado uma vez
+      if(!pode && k !== 'carregando') a._marcado = false;
       var tur = a.turmas.map(function(t){ return t.id + (t.nivel?' · '+t.nivel:'') + ' · ' + t.prof; }).join(' / ');
+      var nota = a._st.motivo ? '<em class="lote-motivo' + (k === 'emitido' ? ' ok' : '') + '">' + _escH(a._st.motivo) + '</em>' : '';
+      var docs = _loteDocsDoAluno(a);
+      var ver = '';
+      if(a._st.em && a._st.em.url){
+        ver = '<button type="button" class="lote-ver" data-url="'+_escH(a._st.em.url)+'" data-titulo="'+_escH(a.nome)+'"'
+          + ' onclick="event.preventDefault();event.stopPropagation();abrirDocumento(this.dataset.url,this.dataset.titulo,\''
+          + _escH(a._st.em.rotuloTipo + ' · ' + (a._st.em.periodo || '')) + '\')">Ver</button>';
+      }else if(docs.length && (_LOTE.doc || _LOTE.anoEmi)){
+        var d0 = _loteDocsFiltrados(a)[0];
+        if(d0 && d0.url) ver = '<button type="button" class="lote-ver" data-url="'+_escH(d0.url)+'" data-titulo="'+_escH(a.nome)+'"'
+          + ' onclick="event.preventDefault();event.stopPropagation();abrirDocumento(this.dataset.url,this.dataset.titulo)">Ver</button>';
+      }
       return '<label class="lote-item'+(pode?'':' off')+'">'
         + '<input type="checkbox" '+(pode?'':'disabled ')+(a._marcado?'checked ':'')
         + 'onchange="_loteMarcar(\''+encodeURIComponent(a.nome)+'\', this.checked)">'
-        + '<span class="lote-nome">'+_escH(a.nome)+'<small>'+_escH(tur)+'</small></span>'
-        + '<span class="lote-st '+a._st.k+'">'+a._st.rot+'</span></label>';
+        + '<span class="lote-nome">'+_escH(a.nome)+'<small>'+_escH(tur)+'</small>'+nota+'</span>'
+        + ver + '<span class="lote-st '+k+'">'+a._st.rot+'</span></label>';
     }).join('');
   }
   _loteRodape();
@@ -11646,16 +11809,28 @@ function _loteMarcar(nomeCod, v){
   _LOTE.alunos.forEach(function(a){ if(a.nome === n) a._marcado = v; });
   _loteRodape();
 }
+/* "Marcar todos os prontos" pula quem ja tem relatorio valido */
 function _loteMarcarTodos(v){
-  _loteVisiveis().forEach(function(a){ if(a._st && a._st.k === 'pronto') a._marcado = v; });
+  _loteVisiveis().forEach(function(a){
+    if(!a._st) return;
+    if(v) a._marcado = (a._st.k === 'pronto' || a._st.k === 'refazer') ? true : (a._st.k === 'emitido' ? false : a._marcado);
+    else if(_lotePodeGerar(a._st.k)) a._marcado = false;
+  });
   desenharLote();
 }
 function _loteSelecionados(){
-  return _loteVisiveis().filter(function(a){ return a._marcado && a._st && a._st.k === 'pronto'; });
+  return _loteVisiveis().filter(function(a){ return a._marcado && a._st && _lotePodeGerar(a._st.k); });
 }
 function _loteRodape(){
-  var n = _loteSelecionados().length, b = document.getElementById('btnLoteGerar');
+  var sel = _loteSelecionados(), n = sel.length, b = document.getElementById('btnLoteGerar');
+  var repetidos = sel.filter(function(a){ return a._st.k === 'emitido'; }).length;
   document.getElementById('loteAcoes').classList.toggle('hidden', !_LOTE.alunos.length);
+  var aviso = document.getElementById('loteAvisoRepete');
+  if(aviso){
+    aviso.textContent = repetidos ? (repetidos + (repetidos > 1 ? ' deles já têm' : ' deles já tem')
+      + ' relatório deste semestre. Vai sair uma versão nova; a antiga continua no Drive.') : '';
+    aviso.classList.toggle('hidden', !repetidos);
+  }
   if(!_LOTE.rodando){
     b.disabled = !n;
     b.textContent = n ? ('Gerar ' + n + ' relatório' + (n>1?'s':'')) : 'Selecione os alunos';
@@ -11697,7 +11872,7 @@ async function gerarLote(){
   _LOTE.rodando = true; _LOTE.parar = false;
   b.disabled = true; parar.classList.remove('hidden');
   document.getElementById('btnLoteCarregar').disabled = true;
-  var ok = 0, falhas = [], linhas = [];
+  var ok = 0, falhas = [], linhas = [], pasta = '';
   for(var i=0;i<sel.length;i++){
     if(_LOTE.parar) break;
     var a = sel[i];
@@ -11705,19 +11880,49 @@ async function gerarLote(){
     prog.innerHTML = '<div class="lote-barra"><i style="width:'+Math.round(i/sel.length*100)+'%"></i></div>'
       + '<div class="lote-log">' + linhas.slice(-6).join('') + '<div>⏳ ' + _escH(a.nome) + '</div></div>';
     var r = await _produzirRelatorio(s.tipo, a.nome, s.tipo === 'final' ? 0 : s.ano, s.tipo === 'final' ? 0 : s.sem, { baixar:baixar });
-    if(r.ok){ ok++; a._marcado = false; linhas.push('<div class="ok">✓ ' + _escH(a.nome) + (r.arquivou ? '' : ' (não arquivou no Drive)') + '</div>'); }
+    if(r.ok){
+      ok++; a._marcado = false; a._visto = true;
+      if(r.pasta) pasta = r.pasta;
+      linhas.push('<div class="ok">✓ ' + _escH(a.nome) + (r.arquivou ? '' : ' (não arquivou no Drive)') + '</div>');
+    }
     else{ falhas.push(a.nome + ': ' + r.erro); linhas.push('<div class="ruim">✗ ' + _escH(a.nome) + ' · ' + _escH(r.erro) + '</div>'); }
   }
   prog.innerHTML = '<div class="lote-barra"><i style="width:100%"></i></div>'
     + '<div class="msg-ok"><b>' + ok + ' relatório' + (ok===1?'':'s') + ' gerado' + (ok===1?'':'s')
-    + ' e guardado' + (ok===1?'':'s') + ' na pasta Reports do Drive.</b>'
+    + ' e guardado' + (ok===1?'':'s') + ' em ' + _escH(pasta || 'Reports') + '.</b>'
     + (_LOTE.parar ? '<br>Parado a seu pedido.' : '')
     + (falhas.length ? '<br><br>Não deu certo com ' + falhas.length + ':<br>' + falhas.map(_escH).join('<br>') : '')
     + '</div>';
   _LOTE.rodando = false;
   parar.classList.add('hidden');
   document.getElementById('btnLoteCarregar').disabled = false;
+  await _loteCarregarEmitidos();
+  _loteMontarAnos();
   desenharLote();
+}
+
+/* 5.44.0: so o admin ve. Move os PDFs para Reports > Tipo > Ano > Semestre. */
+async function organizarPastaReportsUI(){
+  var ok = await apSimNao('Organizar a pasta Reports?',
+    'Os PDFs vão para Semestrais, Finais, Anual e Avulsos, cada um no seu ano (e semestre). Nada é apagado e os links continuam valendo.',
+    'Organizar', 'Agora não');
+  if(!ok) return;
+  var box = document.getElementById('loteProgresso');
+  box.innerHTML = '<p style="color:#9a9a94;font-size:13px;">Organizando a pasta... pode levar até 1 minuto.</p>';
+  var r = await chamarAPI({ acao:'organizarPastaReports' });
+  if(!r.sucesso){ box.innerHTML = '<div class="assess-aviso">' + _escH(r.erro || 'Não deu certo') + '</div>'; return; }
+  var x = r.resultado;
+  box.innerHTML = '<div class="msg-ok"><b>Pasta organizada.</b><br>'
+    + x.movidos + ' arquivo(s) mudaram de pasta, ' + x.jaCertos + ' já estavam no lugar'
+    + (x.soltosMovidos ? ', e ' + x.soltosMovidos + ' solto(s) na raiz foram reconhecidos pelo nome' : '') + '.'
+    + '<br><small>' + r.estrutura.map(_escH).join('<br>') + '</small>'
+    + (x.pequenos.length ? '<br><br><b>Atenção:</b> estes PDFs têm menos de 20 KB e provavelmente saíram em branco:<br>'
+        + x.pequenos.map(_escH).join('<br>') : '')
+    + (x.ficaramNaRaiz.length ? '<br><br>Ficaram na raiz (não reconheci o nome): ' + x.ficaramNaRaiz.map(_escH).join(', ') : '')
+    + (x.erros.length ? '<br><br>Com erro: ' + x.erros.map(_escH).join('<br>') : '')
+    + '</div>';
+  await _loteCarregarEmitidos();
+  if(_LOTE.alunos.length) desenharLote();
 }
 
 document.getElementById('btnTrocarSenha').addEventListener('click', async function(){
@@ -15374,12 +15579,22 @@ async function _lvEnviar(arq, livro){
 }
 
 /** Abre o PDF dentro do app. Conforto de uso, nao protecao. */
-function abrirVisor(titulo, idDrive, sub){
+function abrirVisor(titulo, idDrive, sub, op){
   if(!idDrive) return;
+  op = op || {};
   document.getElementById('visorTitulo').textContent = titulo || 'Documento';
   document.getElementById('visorSub').textContent = sub || 'Aberto dentro do app';
-  document.getElementById('visorFrame').src =
-    'https://drive.google.com/file/d/' + encodeURIComponent(idDrive) + '/preview';
+  document.getElementById('visorFrame').src = op.src ||
+    ('https://drive.google.com/file/d/' + encodeURIComponent(idDrive) + '/preview');
+  /* 5.44.0: documento (nao livro) ganha "Abrir no Drive" e "Baixar" */
+  var acoes = document.getElementById('visorAcoes');
+  if(acoes){
+    acoes.classList.toggle('hidden', !op.url);
+    if(op.url){
+      document.getElementById('visorDrive').href = op.url;
+      document.getElementById('visorBaixar').href = op.baixar || op.url;
+    }
+  }
   document.querySelectorAll('[id^=tela]').forEach(function(t){
     if(t.id !== 'telaVisor' && !t.classList.contains('hidden')){
       t.dataset.visorVoltar = '1';
@@ -15387,6 +15602,424 @@ function abrirVisor(titulo, idDrive, sub){
     }
   });
   document.getElementById('telaVisor').classList.remove('hidden');
+}
+
+
+/* ==================== 5.44.0: DOCUMENTO ABRE DENTRO DO APP ====================
+   Pedido do Felipe: ver o PDF pelo proprio sistema, "inclusive para o sistema
+   inteiro". Em vez de trocar link por link (sao mais de 20 lugares que geram
+   documento: relatorio, contrato, recibo, baixa, fechamento, faltas...), uma
+   regra so: todo link para arquivo do Drive ou documento do Google abre no
+   visualizador que ja existia para os livros (5.21.0). O visualizador ganhou
+   os botoes "Abrir no Drive" e "Baixar".
+     - Ctrl/Cmd + clique continua abrindo em outra aba, como sempre.
+     - Pasta do Drive e planilha NAO entram: essas precisam da tela do Google.
+     - Livro continua sem botao de baixar (abrirVisor sem op.url).
+   O Drive so mostra a previa para quem esta logado numa conta Google com
+   acesso ao arquivo. Se nao estiver, o proprio quadro avisa, e o "Abrir no
+   Drive" resolve.
+=============================================================================== */
+function _linkDeDocumento(href){
+  var s = String(href || '');
+  var m = s.match(/docs\.google\.com\/(document|presentation)\/d\/([\w-]{20,})/);
+  if(m) return { tipo:m[1], id:m[2] };
+  if(/drive\.google\.com\//.test(s) && !/\/folders\//.test(s)){
+    var f = s.match(/\/file\/d\/([\w-]{20,})/) || s.match(/[?&]id=([\w-]{20,})/);
+    if(f) return { tipo:'file', id:f[1] };
+  }
+  return null;
+}
+
+function abrirDocumento(url, titulo, sub){
+  var doc = _linkDeDocumento(url);
+  if(!doc){ (window._abrirJanelaOriginal || window.open).call(window, url, '_blank'); return; }
+  var src, baixar;
+  if(doc.tipo === 'file'){
+    src = 'https://drive.google.com/file/d/' + doc.id + '/preview';
+    baixar = 'https://drive.google.com/uc?export=download&id=' + doc.id;
+  }else{
+    src = 'https://docs.google.com/' + doc.tipo + '/d/' + doc.id + '/preview';
+    baixar = 'https://docs.google.com/' + doc.tipo + '/d/' + doc.id + '/export?format=pdf';
+  }
+  var t = String(titulo || '').trim();
+  if(!t || /^(abrir|abrir pdf|ver|pdf|link)$/i.test(t)) t = 'Documento';
+  abrirVisor(t, doc.id, sub || 'Aberto dentro do app', { src:src, url:url, baixar:baixar });
+}
+
+(function(){
+  // clique em qualquer link de documento (inclusive os que forem criados depois)
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a || a.hasAttribute('data-fora') || a.hasAttribute('download')) return;
+    if(!_linkDeDocumento(a.href)) return;
+    e.preventDefault();
+    abrirDocumento(a.href, a.getAttribute('data-titulo') || a.textContent);
+  }, true);
+
+  // e os lugares que abrem com window.open(url) depois de gerar o PDF
+  if(!window._abrirJanelaOriginal){
+    window._abrirJanelaOriginal = window.open;
+    window.open = function(u){
+      if(typeof u === 'string' && _linkDeDocumento(u)){ abrirDocumento(u); return null; }
+      return window._abrirJanelaOriginal.apply(window, arguments);
+    };
+  }
+})();
+
+
+/* ==================== 5.44.0: RELATORIO ANUAL DA ESPRESSO ====================
+   Duas versoes do mesmo numero (a conta e uma so, no relatorioAnual do Code):
+     - Gestao: completo, com nomes de destaque, retencao e financeiro. Para o
+       Felipe e a Thais.
+     - Marketing: destaques do ano, sem nome de aluno e sem valor em reais.
+       Sai em PDF e tambem como imagem 1080x1350 para Instagram.
+   O periodo e o que o AttendancePlus tem de dado (em 2026, de julho em diante),
+   e a capa diz isso. Nada e inventado: numero que nao existe vira "sem dado".
+=============================================================================== */
+var _ANUAL = { dados:null, versao:'gestao' };
+
+var CSS_ANUAL = '<style>'
+ + '.ra{font-family:Poppins,sans-serif;color:#2B2E2C;width:794px;background:#fff;font-size:9.5pt;box-sizing:border-box;}'
+ + '.ra *{box-sizing:border-box;}'
+ + '.ra .pg{padding:9mm 13mm 6mm;}'
+ + '.ra .topo{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #5A7568;padding-bottom:8px;margin-bottom:14px;}'
+ + '.ra .topo img{width:92px;}.ra .topo .tt{text-align:right;}'
+ + '.ra .topo h1{margin:0;font-size:17pt;color:#5A7568;font-weight:700;}'
+ + '.ra .topo p{margin:2px 0 0;font-size:8.5pt;color:#8a8a84;}'
+ + '.ra h2{font-size:9pt;text-transform:uppercase;letter-spacing:.09em;color:#5A7568;margin:13px 0 7px;font-weight:700;}'
+ + '.ra .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}'
+ + '.ra .kpis.q4{grid-template-columns:repeat(4,1fr);}'
+ + '.ra .kpi{background:#F5F4F0;border-radius:10px;padding:10px 12px;}'
+ + '.ra .kpi b{display:block;font-size:18pt;color:#2B2E2C;line-height:1.1;font-weight:700;}'
+ + '.ra .kpi span{font-size:8pt;color:#6b6b64;line-height:1.3;display:block;margin-top:2px;}'
+ + '.ra .kpi.dest{background:#5A7568;}.ra .kpi.dest b,.ra .kpi.dest span{color:#fff;}'
+ + '.ra .kpi.din b{font-size:13.5pt;white-space:nowrap;}'
+ + '.ra .kpi.sal{background:#FBECE9;}.ra .kpi.sal b{color:#B0503F;}'
+ + '.ra table{width:100%;border-collapse:collapse;font-size:8.5pt;}'
+ + '.ra th{background:#5A7568;color:#fff;text-align:left;padding:5px 7px;font-weight:600;font-size:7.5pt;text-transform:uppercase;}'
+ + '.ra td{padding:3px 7px;border-bottom:1px solid #E4E1DA;}'
+ + '.ra td.n,.ra th.n{text-align:right;}'
+ + '.ra .duas{display:flex;gap:16px;align-items:flex-start;}.ra .duas>div{flex:1;min-width:0;}'
+ + '.ra .barras .lin{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:8.5pt;}'
+ + '.ra .barras .rot{width:150px;flex:0 0 150px;color:#4a4a44;font-size:8pt;line-height:1.2;}'
+ + '.ra .barras .trilho{flex:1;background:#EEECE6;border-radius:5px;height:12px;position:relative;}'
+ + '.ra .barras .enche{background:#6E9180;border-radius:5px;height:12px;}'
+ + '.ra .barras .enche.s{background:#DB776B;}'
+ + '.ra .barras .val{width:52px;flex:0 0 52px;text-align:right;font-weight:600;}'
+ + '.ra .colunas{display:flex;align-items:flex-end;gap:10px;height:120px;padding:0 4px;border-bottom:1px solid #D8D4CB;}'
+ + '.ra .colunas .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;}'
+ + '.ra .colunas .c i{display:block;width:70%;background:#6E9180;border-radius:4px 4px 0 0;}'
+ + '.ra .colunas .c i.s{background:#DB776B;}'
+ + '.ra .colunas .c em{font-style:normal;font-size:7.5pt;font-weight:600;color:#4a4a44;margin-bottom:2px;}'
+ + '.ra .eixo{display:flex;gap:10px;padding:3px 4px 0;}.ra .eixo span{flex:1;text-align:center;font-size:7.5pt;color:#8a8a84;}'
+ + '.ra .nota{font-size:7.5pt;color:#8a8a84;line-height:1.45;margin-top:6px;}'
+ + '.ra .alerta{border:1px solid #EBAF9F;background:#FDF6F4;border-radius:8px;padding:8px 11px;margin-top:9px;page-break-inside:avoid;font-size:8.3pt;line-height:1.45;}'
+ + '.ra .alerta b{color:#B0503F;}'
+ + '.ra .como{background:#F5F4F0;border-radius:8px;padding:9px 12px;font-size:7.5pt;color:#6b6b64;line-height:1.5;margin-top:12px;}'
+ + '.ra .como b{color:#4a4a44;}'
+ + '.ra .rod{margin-top:14px;font-size:7pt;color:#a5a09a;text-align:center;}'
+ /* versao marketing */
+ + '.ra.mkt .capa{background:linear-gradient(135deg,#4D6B5A,#6E9180);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:14px;}'
+ + '.ra.mkt .capa h1{font-size:26pt;margin:0;line-height:1.1;font-weight:700;}'
+ + '.ra.mkt .capa p{margin:8px 0 0;font-size:10.5pt;opacity:.92;line-height:1.5;font-family:Lora,serif;font-style:italic;}'
+ + '.ra.mkt .grande{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}'
+ + '.ra.mkt .grande .kpi{padding:16px 18px;}'
+ + '.ra.mkt .grande .kpi b{font-size:30pt;}'
+ + '.ra.mkt .grande .kpi span{font-size:9.5pt;}'
+ + '.ra.mkt .frase{font-family:Lora,serif;font-style:italic;font-size:11pt;color:#4a4a44;text-align:center;margin:16px 20px 4px;line-height:1.5;}'
+ + '.ra .quebra{page-break-before:always;}'
+ + '</style>';
+
+/* ---- formatos ---- */
+function _raN(n, casas){
+  if(n === null || n === undefined || isNaN(n)) return '–';
+  return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 });
+}
+function _raR(n){ return (n === null || n === undefined) ? '–' : 'R$ ' + _raN(n, 2); }
+function _raP(n){ return (n === null || n === undefined) ? '–' : _raN(n, n % 1 ? 1 : 0) + '%'; }
+function _raD(n){ return (n === null || n === undefined) ? '–' : (n > 0 ? '+' : '') + _raN(n, 1).replace('.', ','); }
+
+function _raBarras(itens, max, cor){
+  max = max || Math.max.apply(null, itens.map(function(x){ return x.v || 0; }).concat([1]));
+  return '<div class="barras">' + itens.map(function(x){
+    var w = Math.max(0, Math.min(100, (x.v || 0) / max * 100));
+    return '<div class="lin"><span class="rot">' + _escH(x.r) + '</span><span class="trilho"><i class="enche'
+      + (cor === 's' ? ' s' : '') + '" style="display:block;width:' + w.toFixed(1) + '%"></i></span>'
+      + '<span class="val">' + (x.t !== undefined ? x.t : _raN(x.v)) + '</span></div>';
+  }).join('') + '</div>';
+}
+function _raColunas(meses, campo, fmt, cor){
+  var vals = meses.map(function(m){ return Number(m[campo]) || 0; });
+  var max = Math.max.apply(null, vals.concat([1]));
+  return '<div class="colunas">' + meses.map(function(m, i){
+    var h = Math.round(vals[i] / max * 100);
+    return '<div class="c"><em>' + (m[campo] === null ? '–' : fmt(m[campo])) + '</em><i class="' + (cor || '')
+      + '" style="height:' + Math.max(h, 2) + '%"></i></div>';
+  }).join('') + '</div><div class="eixo">' + meses.map(function(m){ return '<span>' + m.rotulo + '</span>'; }).join('') + '</div>';
+}
+function _raTopo(d, titulo){
+  return '<div class="topo"><img src="' + LOGO_REL_COR + '" alt="Espresso English"><div class="tt"><h1>' + titulo + '</h1>'
+    + '<p>Período com dados no sistema: ' + _escH(d.periodo.rotulo)
+    + (d.periodo.fechado ? '' : ' · parcial, até ' + d.periodo.ate.split('-').reverse().join('/')) + '</p></div></div>';
+}
+
+/* ---------------- versao de gestao ---------------- */
+function htmlAnualGestao(d){
+  var al = d.alunos, pe = d.pedagogico, re = d.retencao, fi = d.financeiro, ev = pe.evolucao;
+  var h = CSS_ANUAL + '<div class="ra"><div class="pg">' + _raTopo(d, 'Relatório anual ' + d.ano);
+
+  h += '<div class="kpis">'
+    + '<div class="kpi dest"><b>' + _raN(al.ativos) + '</b><span>alunos ativos hoje<br>' + _raN(al.atendidos) + ' atendidos no período</span></div>'
+    + '<div class="kpi"><b>' + _raN(pe.aulas) + '</b><span>aulas dadas · ' + _raN(pe.horas) + ' horas de inglês</span></div>'
+    + '<div class="kpi"><b>' + _raP(pe.frequencia) + '</b><span>frequência média (presenças ÷ presenças + faltas)</span></div>'
+    + '<div class="kpi"><b>' + _raD(ev.mediaDelta) + '</b><span>evolução média do CP1 para o CP2 (' + _raN(ev.alunos) + ' alunos)</span></div>'
+    + '<div class="kpi"><b>' + _raP(re.permanencia) + '</b><span>permanência (ativos ÷ ativos + saídas)</span></div>'
+    + '<div class="kpi din"><b>' + _raR(fi.receitaMediaMes) + '</b><span>receita estimada por mês</span></div>'
+    + '</div>';
+
+  /* alunos e niveis */
+  h += '<h2>Alunos e níveis</h2><div class="kpis q4">'
+    + '<div class="kpi"><b>' + _raN(al.novasMatriculas) + '</b><span>novas matrículas</span></div>'
+    + '<div class="kpi"><b>' + _raN(al.renovacoes) + '</b><span>renovações de contrato</span></div>'
+    + '<div class="kpi sal"><b>' + _raN(al.saidas) + '</b><span>saídas no período</span></div>'
+    + '<div class="kpi"><b>' + _raN(al.turmasAtivas) + '</b><span>turmas ativas · ' + al.vip + ' VIP, ' + al.grupo + ' em grupo</span></div>'
+    + '</div>';
+  h += '<div class="duas" style="margin-top:10px;"><div>'
+    + _raBarras(al.niveis.map(function(n){ return { r: n.nivel, v: n.alunos }; }))
+    + '<div class="nota">Alunos ativos por nível. ' + _raN(al.transferencias) + ' troca(s) de turma no período, '
+    + _raN(al.subiramDeNivel) + ' delas para um nível acima.</div></div><div>'
+    + '<table><tr><th>Nível</th><th class="n">Alunos</th><th class="n">Frequência</th><th class="n">Média notas</th></tr>'
+    + al.niveis.map(function(n){ return '<tr><td>' + n.nivel + '</td><td class="n">' + _raN(n.alunos) + '</td><td class="n">'
+        + _raP(n.frequencia) + '</td><td class="n">' + (n.mediaNotas === null ? '–' : _raN(n.mediaNotas, 1)) + '</td></tr>'; }).join('')
+    + '</table><div class="nota">Teachers: ' + al.teachers.map(_escH).join(', ') + '.</div></div></div>';
+
+  /* pedagogico */
+  h += '<h2>Desempenho pedagógico</h2><div class="duas"><div>'
+    + '<div class="nota" style="margin:0 0 4px;">Aulas dadas por mês</div>' + _raColunas(d.meses, 'aulas', function(v){ return _raN(v); })
+    + '</div><div><div class="nota" style="margin:0 0 4px;">Frequência por mês</div>'
+    + _raColunas(d.meses, 'frequencia', function(v){ return _raN(v) + '%'; }, 's') + '</div></div>';
+  h += '<div class="duas" style="margin-top:12px;"><div>'
+    + '<div class="nota" style="margin:0 0 4px;">Média por habilidade (' + _raN(pe.checkpoints) + ' checkpoints, de 0 a 10)</div>'
+    + _raBarras(pe.habilidades.map(function(x){ return { r:x.nome, v:x.media || 0, t: x.media === null ? '–' : _raN(x.media, 1) }; }), 10)
+    + '</div><div>'
+    + '<table><tr><th>Maiores evoluções</th><th class="n">CP1</th><th class="n">CP2</th><th class="n">+</th></tr>'
+    + (ev.destaques.length ? ev.destaques.map(function(x){ return '<tr><td>' + _escH(x.nome) + '</td><td class="n">' + _raN(x.de, 1)
+        + '</td><td class="n">' + _raN(x.para, 1) + '</td><td class="n">' + _raD(x.delta) + '</td></tr>'; }).join('')
+        : '<tr><td colspan="4">Ninguém com os dois checkpoints ainda.</td></tr>')
+    + '</table><div class="nota">' + _raN(ev.melhoraram) + ' de ' + _raN(ev.alunos) + ' alunos (' + _raP(ev.pctMelhoraram)
+    + ') subiram a média do CP1 para o CP2. Relatórios entregues: ' + _raN(pe.relatoriosEntregues.semestrais)
+    + ' do semestre e ' + _raN(pe.relatoriosEntregues.finais) + ' finais. Conversação: ' + _raN(pe.conversacao.encontros)
+    + ' encontros, ' + _raN(pe.conversacao.participacoes) + ' presenças.</div></div></div>';
+  h += '<div class="rod">Espresso English · relatório gerado em ' + _escH(d.geradoEm) + ' pelo AttendancePlus · uso interno</div></div>';
+
+  /* pagina 2: retencao e financeiro */
+  h += '<div class="pg quebra">' + _raTopo(d, 'Retenção e financeiro');
+  h += '<h2>Retenção e renovações</h2><div class="kpis q4">'
+    + '<div class="kpi"><b>' + _raP(re.permanencia) + '</b><span>permanência no período</span></div>'
+    + '<div class="kpi"><b>' + _raP(re.taxaRenovacao) + '</b><span>renovaram ' + _raN(re.renovaram) + ' de ' + _raN(re.contratosVencidos)
+      + ' contratos que venceram</span></div>'
+    + '<div class="kpi sal"><b>' + _raN(re.pendentesRenovacao) + '</b><span>venceram e seguem sem contrato novo</span></div>'
+    + '<div class="kpi"><b>' + (re.tempoMedioSaida === null ? '–' : _raN(re.tempoMedioSaida, 1)) + '</b><span>meses de casa, em média, de quem saiu</span></div>'
+    + '</div>';
+  h += '<div class="duas" style="margin-top:10px;"><div><div class="nota" style="margin:0 0 4px;">Por que saíram</div>'
+    + _raBarras(re.motivos.map(function(m){ return { r:m.motivo, v:m.alunos }; }), null, 's')
+    + '</div><div><div class="nota" style="margin:0 0 4px;">Funil de entrada</div>'
+    + _raBarras([{ r:'Prospectos', v:re.prospectos }, { r:'Nivelamentos', v:re.nivelamentos },
+                 { r:'Fecharam no nivelamento', v:re.nivelamentosFechados }, { r:'Prospecto virou aluno', v:re.prospectosViraramAluno }])
+    + '<div class="nota">Origem dos prospectos: ' + (re.origens.length ? re.origens.map(function(o){ return _escH(o.origem) + ' ' + o.total; }).join(' · ') : 'sem dado')
+    + '. O funil só conta quem foi registrado no app.</div></div></div>';
+
+  h += '<h2>Financeiro</h2><div class="kpis q4">'
+    + '<div class="kpi dest din"><b>' + _raR(fi.receitaContratada) + '</b><span>receita estimada no período</span></div>'
+    + '<div class="kpi din"><b>' + _raR(fi.ticketMedio) + '</b><span>ticket médio (mensalidade)</span></div>'
+    + '<div class="kpi din"><b>' + _raR(fi.custoTeachers) + '</b><span>pago aos teachers · ' + _raN(fi.horasPagas) + ' h</span></div>'
+    + '<div class="kpi din"><b>' + _raR(fi.margemBruta) + '</b><span>receita menos teachers</span></div>'
+    + '</div>';
+  h += '<table style="margin-top:10px;"><tr><th>Mês</th><th class="n">Aulas</th><th class="n">Horas</th><th class="n">Pagantes</th>'
+    + '<th class="n">Receita estimada</th><th class="n">Teachers</th><th class="n">Diferença</th></tr>'
+    + d.meses.map(function(m){
+        return '<tr><td>' + m.rotulo + '</td><td class="n">' + _raN(m.aulas) + '</td><td class="n">' + _raN(m.horas, m.horas % 1 ? 1 : 0)
+          + '</td><td class="n">' + _raN(m.pagantes) + '</td><td class="n">' + _raR(m.receita) + '</td><td class="n">' + _raR(m.custoTeachers)
+          + '</td><td class="n">' + (m.custoTeachers === null ? '–' : _raR(m.receita - m.custoTeachers)) + '</td></tr>';
+      }).join('') + '</table>'
+    + '<div class="nota">Também no período: ' + _raN(fi.recibos) + ' recibo(s) de matrícula e material (' + _raR(fi.recibosValor)
+    + ') e ' + _raN(fi.baixasQuitadas) + ' rescisão(ões) quitada(s) (' + _raR(fi.baixasValor) + ').</div>';
+
+  if(fi.contratosSemTurma && fi.contratosSemTurma.length){
+    h += '<div class="alerta"><b>' + fi.contratosSemTurma.length + ' contrato(s) vigente(s) de quem não está em nenhuma turma.</b> '
+      + 'Ou a pessoa saiu e o contrato precisa de baixa, ou ela está pagando sem aula. Não entram na receita acima.<br>'
+      + fi.contratosSemTurma.map(function(c){ return _escH(c.aluno) + ' (nº ' + _escH(c.contrato) + ', até ' + _escH(c.fim)
+          + (c.saiuEm ? ', saiu em ' + _escH(c.saiuEm) : '') + ')'; }).join(' · ') + '</div>';
+  }
+  h += '<div class="como"><b>Como cada número foi calculado.</b> '
+    + 'Receita estimada: soma da mensalidade do contrato vigente de cada aluno que teve ao menos uma presença no mês (no mês corrente, de quem está ativo). Não é o caixa: atraso e desconto fora do contrato não aparecem. '
+    + 'Teachers: a mesma conta do Fechamento, com as regras de pagamento de hoje aplicadas a todos os meses; de julho a outubro o valor pago na época pode ter sido diferente. '
+    + 'Permanência: ativos hoje ÷ (ativos hoje + quem saiu no período). '
+    + 'Renovação: contrato que venceu no período e ganhou um novo em até 60 dias; quem venceu e continua estudando sem contrato novo aparece à parte. '
+    + 'Frequência: falta lançada depois da saída do aluno não conta. '
+    + 'Gerado em ' + _escH(d.geradoEm) + ' pelo AttendancePlus · uso interno.</div></div></div>';
+  return h;
+}
+
+/* ---------------- versao de marketing ---------------- */
+function _raDestaques(d){
+  var pe = d.pedagogico, al = d.alunos, ev = pe.evolucao;
+  var melhorHab = pe.habilidades.filter(function(x){ return x.media !== null; })
+    .sort(function(a,b){ return b.media - a.media; })[0];
+  var out = [
+    { b:_raN(al.atendidos), s:'alunos estudaram inglês com a gente' },
+    { b:_raN(pe.horas), s:'horas de aula em ' + _raN(pe.aulas) + ' encontros' }
+  ];
+  if(ev.alunos) out.push({ b:_raP(ev.pctMelhoraram), s:'dos alunos avaliados nos dois checkpoints subiram a nota' });
+  if(pe.frequencia !== null) out.push({ b:_raP(pe.frequencia), s:'de frequência média nas aulas' });
+  if(pe.conversacao.encontros) out.push({ b:_raN(pe.conversacao.encontros), s:'encontros de conversação' });
+  if(pe.relatoriosEntregues.semestrais + pe.relatoriosEntregues.finais)
+    out.push({ b:_raN(pe.relatoriosEntregues.semestrais + pe.relatoriosEntregues.finais), s:'relatórios individuais de evolução entregues' });
+  if(melhorHab) out.push({ b:_raN(melhorHab.media, 1), s:'de média em ' + melhorHab.nome + ', a habilidade mais forte da turma' });
+  out.push({ b:_raN(al.turmasAtivas), s:'turmas ativas, do A1 ao ' + (al.niveis.length ? al.niveis.filter(function(n){ return n.nivel !== 'Outro'; }).slice(-1)[0].nivel : 'B2') });
+  return out;
+}
+
+function htmlAnualMarketing(d){
+  var al = d.alunos, ds = _raDestaques(d);
+  var h = CSS_ANUAL + '<div class="ra mkt"><div class="pg">' + _raTopo(d, d.ano + ' na Espresso');
+  h += '<div class="capa"><h1>Nosso ano em números.</h1><p>Turmas em grupo e VIP, conversação toda semana e relatório '
+    + 'individual de evolução. Estes são os números de ' + _escH(d.periodo.rotulo) + '.</p></div>';
+  h += '<div class="grande">' + ds.slice(0, 6).map(function(x, i){
+    return '<div class="kpi' + (i === 0 ? ' dest' : '') + '"><b>' + x.b + '</b><span>' + _escH(x.s) + '</span></div>';
+  }).join('') + '</div>';
+  h += '<h2>Alunos por nível</h2>'
+    + _raBarras(al.niveis.filter(function(n){ return n.alunos; }).map(function(n){ return { r:n.nivel, v:n.alunos }; }));
+  h += '<h2>Onde a turma mais cresceu</h2>'
+    + _raBarras(d.pedagogico.habilidades.map(function(x){ return { r:x.nome, v:x.media || 0, t: x.media === null ? '–' : _raN(x.media, 1) }; }), 10);
+  h += '<div class="frase">“Obrigado a cada aluno e família que escolheu a Espresso English em ' + d.ano + '.”</div>';
+  h += '<div class="rod">Espresso English · Sorocaba · números do AttendancePlus, ' + _escH(d.periodo.rotulo) + '</div></div></div>';
+  return h;
+}
+
+/* imagem 1080x1350 para o feed (4 destaques) */
+function htmlAnualPost(d){
+  var ds = _raDestaques(d).slice(0, 4);
+  return '<div id="raPost" style="width:1080px;height:1350px;box-sizing:border-box;padding:80px 84px;font-family:Poppins,sans-serif;'
+    + 'background:linear-gradient(150deg,#4D6B5A 0%,#6E9180 100%);color:#fff;display:flex;flex-direction:column;">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;">'
+    + '<div style="background:#fff;border-radius:22px;padding:14px 20px;"><img src="' + LOGO_REL_COR + '" style="width:170px;display:block;"></div>'
+    + '<div style="font-size:30px;opacity:.85;text-align:right;">' + _escH(d.periodo.rotulo) + '</div></div>'
+    + '<div style="font-size:86px;font-weight:700;line-height:1.02;margin:70px 0 50px;">' + d.ano + '<br>na Espresso</div>'
+    + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;">'
+    + ds.map(function(x){ return '<div style="background:rgba(255,255,255,.12);border-radius:28px;padding:34px 34px;">'
+        + '<div style="font-size:84px;font-weight:700;line-height:1;">' + x.b + '</div>'
+        + '<div style="font-size:30px;line-height:1.3;margin-top:14px;opacity:.95;">' + _escH(x.s) + '</div></div>'; }).join('')
+    + '</div><div style="font-size:30px;margin-top:40px;opacity:.92;">espressoenglish.com.br</div></div>';
+}
+
+/* ---------------- tela ---------------- */
+(function(){
+  var sel = document.getElementById('anualAno');
+  if(!sel) return;
+  var a = new Date().getFullYear();
+  sel.innerHTML = [a, a - 1].map(function(x){ return '<option value="' + x + '">' + x + '</option>'; }).join('');
+  document.getElementById('btnAnualMontar').addEventListener('click', montarRelatorioAnual);
+  document.getElementById('anualVersao').addEventListener('change', function(){
+    _ANUAL.versao = this.value;
+    if(_ANUAL.dados && String(_ANUAL.dados.ano) === sel.value) _anualDesenhar();
+  });
+})();
+
+/* mostra a caixa so para quem ve o Painel do dono (admin e socia) */
+function anualAjustarVisibilidade(){
+  var box = document.getElementById('anualBox');
+  if(box) box.classList.toggle('hidden', !(typeof podeVer === 'function' && podeVer('cardDashboard')));
+  var org = document.getElementById('loteOrganizar');
+  if(org) org.classList.toggle('hidden', !(typeof podeVer === 'function' && podeVer('recepCardUsuarios')));
+}
+
+async function montarRelatorioAnual(){
+  var b = document.getElementById('btnAnualMontar'), prev = document.getElementById('anualPrevia');
+  b.disabled = true; b.textContent = 'Somando o ano...';
+  prev.innerHTML = '<p style="color:#9a9a94;font-size:13px;">Lendo aulas, presenças, notas, contratos e fechamentos. Leva uns 20 segundos.</p>';
+  try{
+    var r = await chamarAPI({ acao:'relatorioAnual', ano: Number(document.getElementById('anualAno').value) });
+    if(!r.sucesso) throw new Error(r.erro || 'Não consegui montar');
+    _ANUAL.dados = r;
+    _ANUAL.versao = document.getElementById('anualVersao').value;
+    _anualDesenhar();
+  }catch(e){
+    prev.innerHTML = '<div class="assess-aviso">' + _escH(e.message || 'Falha de conexão') + '</div>';
+    document.getElementById('anualAcoes').classList.add('hidden');
+  }
+  b.disabled = false; b.textContent = 'Montar de novo';
+}
+
+function _anualDesenhar(){
+  var d = _ANUAL.dados, prev = document.getElementById('anualPrevia');
+  prev.innerHTML = '<div class="anual-folha">' + (_ANUAL.versao === 'marketing' ? htmlAnualMarketing(d) : htmlAnualGestao(d)) + '</div>';
+  var folha = prev.querySelector('.anual-folha');
+  var z = Math.min(1, (prev.clientWidth - 4) / 794);
+  if(z > 0 && z < 1) folha.style.zoom = z;
+  document.getElementById('anualAcoes').classList.remove('hidden');
+  document.getElementById('btnAnualImagem').classList.toggle('hidden', _ANUAL.versao !== 'marketing');
+}
+
+async function salvarRelatorioAnualPdf(){
+  var d = _ANUAL.dados;
+  if(!d) return;
+  var b = document.getElementById('btnAnualPdf');
+  b.disabled = true; b.textContent = 'Gerando o PDF...';
+  var palco = document.getElementById('relPalco');
+  try{
+    var mkt = _ANUAL.versao === 'marketing';
+    palco.innerHTML = mkt ? htmlAnualMarketing(d) : htmlAnualGestao(d);
+    var alvo = palco.querySelector('.ra');
+    if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(_e){} }
+    await new Promise(function(r){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(r, 80); }); }); });
+    var nome = 'Relatorio_Anual_Espresso_' + d.ano + (mkt ? '_Marketing' : '_Gestao');
+    var blob = await html2pdf().set({
+      margin:[6, 0, 6, 0], filename: nome + '.pdf',
+      image:{ type:'jpeg', quality:0.96 },
+      html2canvas:{ scale:2, useCORS:true, backgroundColor:'#ffffff', scrollY:0 },
+      jsPDF:{ unit:'mm', format:'a4', orientation:'portrait' },
+      pagebreak:{ mode:['css','legacy'], before:'.quebra', avoid:['tr','.kpi','.alerta','.barras .lin'] }
+    }).from(alvo).outputPdf('blob');
+    palco.innerHTML = '';
+    var b64 = await new Promise(function(res){
+      var fr = new FileReader(); fr.onloadend = function(){ res(String(fr.result).split(',')[1]); }; fr.readAsDataURL(blob);
+    });
+    var g = await chamarAPI({ acao:'arquivarRelatorio', tipo:'anual', aluno:'Espresso English', ano:d.ano,
+      periodo:'Ano de ' + d.ano + ' · ' + (mkt ? 'Marketing' : 'Gestão'), base64:b64, nomeArquivo: nome + '.pdf' });
+    if(!g || !g.sucesso) throw new Error((g && g.erro) || 'O PDF saiu, mas não consegui guardar no Drive');
+    mostrarToast('Salvo em ' + (g.pasta || 'Reports'));
+    document.getElementById('anualSalvo').innerHTML = '<div class="msg-ok"><b>' + _escH(g.arquivo) + '</b><br>Salvo em '
+      + _escH(g.pasta || 'Reports') + '<div class="doc-acoes"><a class="doc-link" href="' + _escH(g.url) + '" data-titulo="Relatório anual '
+      + d.ano + '">Abrir PDF</a></div></div>';
+    abrirDocumento(g.url, 'Relatório anual ' + d.ano + (mkt ? ' · Marketing' : ' · Gestão'), g.pasta);
+  }catch(e){
+    palco.innerHTML = '';
+    mostrarToast(e.message || 'Erro ao gerar o PDF');
+  }
+  b.disabled = false; b.textContent = 'Salvar PDF no Drive';
+}
+
+async function baixarImagemAnual(){
+  var d = _ANUAL.dados;
+  if(!d) return;
+  var b = document.getElementById('btnAnualImagem');
+  b.disabled = true; b.textContent = 'Gerando a imagem...';
+  var palco = document.getElementById('relPalco');
+  try{
+    palco.innerHTML = htmlAnualPost(d);
+    if(document.fonts && document.fonts.ready){ try{ await document.fonts.ready; }catch(_e){} }
+    await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r, 80); }); });
+    var url = await html2pdf().set({ html2canvas:{ scale:1, useCORS:true, backgroundColor:null, width:1080, height:1350 },
+      image:{ type:'png' } }).from(palco.querySelector('#raPost')).outputImg('datauristring');
+    var a = document.createElement('a');
+    a.href = url; a.download = 'Espresso_' + d.ano + '_em_numeros.png';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    mostrarToast('Imagem baixada (1080 × 1350, formato do feed)');
+  }catch(e){ mostrarToast('Não consegui gerar a imagem'); }
+  palco.innerHTML = '';
+  b.disabled = false; b.textContent = 'Baixar imagem para o Instagram';
 }
 
 function fecharVisor(){
