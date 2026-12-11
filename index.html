@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.45.0">
+<meta name="app-versao" content="5.45.1">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -4911,7 +4911,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.45.0';
+  return '5.45.1';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -11769,7 +11769,7 @@ function _loteVisiveis(){
 ==================================================================================== */
 async function _loteCarregarContatos(){
   _LOTE.contatos = null;
-  if(!(typeof podeVer === 'function' && podeVer('recepCardFaltas'))) return false;
+  if(!(typeof podeVer === 'function' && podeVer('recepcao'))) return false;   // PERM e por capacidade, nao por cartao
   try{
     var r = await chamarAPI({ acao:'contatosAlunos' });
     if(r && r.sucesso){
@@ -16035,9 +16035,9 @@ function htmlAnualPost(d){
 /* mostra a caixa so para quem ve o Painel do dono (admin e socia) */
 function anualAjustarVisibilidade(){
   var box = document.getElementById('anualBox');
-  if(box) box.classList.toggle('hidden', !(typeof podeVer === 'function' && podeVer('cardDashboard')));
+  if(box) box.classList.toggle('hidden', !(typeof podeVer === 'function' && podeVer('dashboard')));
   var org = document.getElementById('loteOrganizar');
-  if(org) org.classList.toggle('hidden', !(typeof podeVer === 'function' && podeVer('recepCardUsuarios')));
+  if(org) org.classList.toggle('hidden', !(typeof podeVer === 'function' && podeVer('admin')));
 }
 
 async function montarRelatorioAnual(){
