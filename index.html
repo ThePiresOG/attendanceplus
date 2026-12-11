@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- 5.26.0: versao deste HTML. Unico lugar para mudar ao publicar. -->
-<meta name="app-versao" content="5.44.0">
+<meta name="app-versao" content="5.45.0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Presença · Espresso English</title>
 <link rel="manifest" href="manifest.json">
@@ -907,6 +907,12 @@
   .lote-ver{ font-family:'Poppins',sans-serif; font-size:11px; font-weight:600; border:1px solid var(--linha); background:#fff;
     color:var(--verde-escuro); border-radius:6px; padding:3px 10px; cursor:pointer; white-space:nowrap; }
   .lote-ver:hover{ background:var(--perola); }
+  /* 5.45.0 */
+  .lote-whats{ font-family:'Poppins',sans-serif; font-size:11px; font-weight:600; border:1px solid #25D366; background:#25D366;
+    color:#fff; border-radius:6px; padding:3px 10px; cursor:pointer; white-space:nowrap; }
+  .lote-whats:hover{ background:#1EBE5A; }
+  .lote-whats.foi{ background:#fff; color:#128C4A; border-color:#9FDDB8; }
+  .lote-whats.sem{ background:transparent; border-color:var(--linha); color:#a5a09a; cursor:default; font-weight:500; }
   .lote-filtros3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 8px; }
   .lote-filtros3 select{ min-width:0; }
   @media (max-width:560px){ .lote-filtros3{ grid-template-columns:1fr; } }
@@ -4905,7 +4911,7 @@ const APP_VERSAO = (function(){
     var m = document.querySelector('meta[name="app-versao"]');
     if(m && m.content) return m.content;
   }catch(e){}
-  return '5.44.0';
+  return '5.45.0';
 })();
 document.addEventListener('DOMContentLoaded', ()=>{
   const cr = document.getElementById('loginCredito');
@@ -11557,7 +11563,7 @@ async function buscarAlunoAssessment(nomeExato){
    Gera um por vez (o html2pdf e pesado) e arquiva cada PDF no Drive.
    ====================================================================== */
 var _LOTE = { alunos:[], hist:{}, emit:{}, emitLista:[], filtro:'pronto', turma:'', nivel:'', doc:'', anoEmi:'',
-              parar:false, rodando:false };
+              parar:false, rodando:false, contatos:null };
 
 function _loteSemestres(){
   var h = new Date(), ano = h.getFullYear(), sem = h.getMonth() < 6 ? 1 : 2, out = [];
@@ -11665,7 +11671,7 @@ async function carregarLote(){
   btn.disabled = true; btn.textContent = 'Carregando...';
   box.innerHTML = '<p style="color:#9a9a94;font-size:13px;">Buscando as turmas e os relatórios já emitidos...</p>';
   try{
-    var res = await Promise.all([ chamarAPI({ acao:'listarTurmas' }), _loteCarregarEmitidos() ]);
+    var res = await Promise.all([ chamarAPI({ acao:'listarTurmas' }), _loteCarregarEmitidos(), _loteCarregarContatos() ]);
     var r = res[0];
     if(!r.sucesso) throw new Error(r.erro || 'Não consegui ler as turmas');
     var mapa = {};
@@ -11750,6 +11756,104 @@ function _loteVisiveis(){
   });
 }
 
+/* ==================== 5.45.0: ENVIAR O RELATORIO PELO WHATSAPP ====================
+   Pedido do Felipe (11/12): ao lado do "Ver", o telefone do aluno com a mensagem
+   pronta, para mandar do WhatsApp do pedagogico (conectado no WhatsApp Web).
+   - Link do WhatsApp so leva texto. Felipe escolheu anexar o PDF a mao (o arquivo
+     continua fechado no Drive), entao o botao baixa o PDF e abre a conversa.
+   - Aluno menor: a mensagem vai para o responsavel (o telefone da ficha e o dele).
+   - No computador abre direto no WhatsApp Web, sempre na mesma aba (nao enche de
+     abas). No celular usa o wa.me, que abre o aplicativo.
+   - "Enviado" fica guardado neste aparelho, por arquivo.
+   - Telefone e so para admin, socia e recepcao: teacher nao ve o botao.
+==================================================================================== */
+async function _loteCarregarContatos(){
+  _LOTE.contatos = null;
+  if(!(typeof podeVer === 'function' && podeVer('recepCardFaltas'))) return false;
+  try{
+    var r = await chamarAPI({ acao:'contatosAlunos' });
+    if(r && r.sucesso){
+      _LOTE.contatos = {};
+      Object.keys(r.contatos || {}).forEach(function(k){ var c = r.contatos[k]; _LOTE.contatos[_nomeChave(c.aluno)] = c; });
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+function _relEnviados(){
+  try{ return JSON.parse(localStorage.getItem('apRelEnviados') || '{}'); }catch(e){ return {}; }
+}
+/* _primeiroNome(n) ja existe (mesma funcao). */
+
+function _loteBotaoWhats(a){
+  if(!_LOTE.contatos || !a._st || !a._st.em || !a._st.em.url) return '';
+  var c = _LOTE.contatos[_nomeChave(a.nome)];
+  if(!c || !c.telefone){
+    return '<span class="lote-whats sem" title="Sem telefone na ficha do Cadastro">Sem telefone</span>';
+  }
+  var env = _relEnviados()[a._st.em.id || a._st.em.url];
+  return '<button type="button" class="lote-whats' + (env ? ' foi' : '') + '" title="'
+    + _escH((c.menor ? 'Para ' + c.responsavel + ' (responsável) · ' : '') + c.telefoneOriginal) + '"'
+    + ' onclick="event.preventDefault();event.stopPropagation();enviarRelatorioWhats(\'' + encodeURIComponent(a.nome) + '\')">'
+    + (env ? 'Enviado ' + env : 'WhatsApp') + '</button>';
+}
+
+function _msgRelatorio(a, c, em){
+  var s = _loteSel();
+  var periodo = em.tipo === 'final' ? '' : ((em.sem || s.sem) + 'º semestre de ' + (em.ano || s.ano));
+  var prof = (a.turmas[0] && a.turmas[0].prof) ? _nomeBonitoJs(a.turmas[0].prof) : '';
+  var doRel = em.tipo === 'final' ? 'o relatório final' : 'o relatório avaliativo do ' + periodo;
+  /* "do teacher Felipe" / "da teacher Lídia" */
+  var feminino = /^(L[ií]dia|Amanda|Mariana|Tha[ií]s)$/i.test(_primeiroNome(prof));
+  var comentarios = prof ? 'os comentários ' + (feminino ? 'da' : 'do') + ' teacher ' + prof : 'os comentários do teacher';
+  var aluno = _primeiroNome(a.nome);
+  if(c.menor){
+    return 'Olá, ' + _primeiroNome(c.responsavel) + '! Tudo bem? 😊\n\n'
+      + 'Estou enviando ' + doRel + ' de ' + aluno + ' na Espresso English. '
+      + 'Nele estão os resultados dos checkpoints, a evolução em cada habilidade e ' + comentarios + '.\n\n'
+      + 'Ficamos muito felizes em acompanhar o desenvolvimento de ' + aluno + '! Qualquer dúvida, é só responder por aqui.\n\n'
+      + 'Equipe Pedagógica · Espresso English';
+  }
+  return 'Olá, ' + aluno + '! Tudo bem? 😊\n\n'
+    + 'Estou enviando o seu ' + doRel.replace(/^o /, '') + ' na Espresso English. '
+    + 'Nele você encontra os resultados dos checkpoints, a sua evolução em cada habilidade e ' + comentarios + '.\n\n'
+    + 'Parabéns pela dedicação! Qualquer dúvida, é só responder por aqui.\n\n'
+    + 'Equipe Pedagógica · Espresso English';
+}
+function _nomeBonitoJs(n){
+  return String(n || '').toLowerCase().replace(/(^|\s)(\S)/g, function(m, e, l){ return e + l.toUpperCase(); });
+}
+
+function enviarRelatorioWhats(nomeCod){
+  var nome = decodeURIComponent(nomeCod);
+  var a = _LOTE.alunos.filter(function(x){ return x.nome === nome; })[0];
+  if(!a || !a._st || !a._st.em) return;
+  var em = a._st.em, c = _LOTE.contatos && _LOTE.contatos[_nomeChave(a.nome)];
+  if(!c || !c.telefone){ mostrarToast('Sem telefone na ficha de ' + a.nome); return; }
+  var txt = _msgRelatorio(a, c, em);
+
+  // 1. baixa o PDF (o Drive manda como anexo; vai para a pasta Downloads)
+  if(em.id){
+    var f = document.getElementById('loteBaixaFrame');
+    if(!f){ f = document.createElement('iframe'); f.id = 'loteBaixaFrame'; f.style.display = 'none'; document.body.appendChild(f); }
+    f.src = 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(em.id);
+  }
+  // 2. abre a conversa com a mensagem pronta
+  var computador = window.matchMedia && window.matchMedia('(pointer:fine)').matches && window.innerWidth > 900;
+  var url = computador
+    ? 'https://web.whatsapp.com/send?phone=' + c.telefone + '&text=' + encodeURIComponent(txt)
+    : 'https://wa.me/' + c.telefone + '?text=' + encodeURIComponent(txt);
+  var w = (window._abrirJanelaOriginal || window.open).call(window, url, 'espresso_whats');
+  if(!w && computador){ mostrarToast('O navegador bloqueou a janela. Permita pop-ups para este site.'); }
+
+  // 3. marca como enviado neste aparelho
+  var m = _relEnviados(), h = new Date();
+  m[em.id || em.url] = ('0' + h.getDate()).slice(-2) + '/' + ('0' + (h.getMonth() + 1)).slice(-2);
+  try{ localStorage.setItem('apRelEnviados', JSON.stringify(m)); }catch(e){}
+  mostrarToast('PDF baixando. Na conversa, anexe o arquivo e envie.');
+  desenharLote();
+}
+
 function desenharLote(){
   var vis = _loteVisiveis(), cont = { pronto:0, refazer:0, emitido:0, falta1:0, falta2:0, sem:0, carregando:0, erro:0 };
   vis.forEach(function(a){ a._st = _loteStatus(a); cont[a._st.k] = (cont[a._st.k]||0) + 1; });
@@ -11794,6 +11898,7 @@ function desenharLote(){
         if(d0 && d0.url) ver = '<button type="button" class="lote-ver" data-url="'+_escH(d0.url)+'" data-titulo="'+_escH(a.nome)+'"'
           + ' onclick="event.preventDefault();event.stopPropagation();abrirDocumento(this.dataset.url,this.dataset.titulo)">Ver</button>';
       }
+      ver += _loteBotaoWhats(a);
       return '<label class="lote-item'+(pode?'':' off')+'">'
         + '<input type="checkbox" '+(pode?'':'disabled ')+(a._marcado?'checked ':'')
         + 'onchange="_loteMarcar(\''+encodeURIComponent(a.nome)+'\', this.checked)">'
