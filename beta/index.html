@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.3">
+<meta name="app-versao" content="6.0.0-beta.4">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -194,6 +194,79 @@ details.historico summary{cursor:pointer;font-weight:500;color:var(--verde-escur
 .vitrine h2{font-family:'Lora',serif;font-weight:500;font-size:34px;line-height:1.25;margin:0 0 12px}
 .vitrine p{opacity:.9;font-size:16px;line-height:1.6;margin:0;max-width:420px}
 @media (min-width:900px){ #telaLogin .login-caixa{margin-left:42%} }
+
+/* ---------- INICIO E CARTOES (6.0.0-beta.4) ---------- */
+.voltar-inicio{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;color:var(--verde-escuro);font-weight:600;font-size:15px;cursor:pointer;padding:0 4px 0 0;margin:-6px 0 6px max(0px,calc((100% - 1100px) / 2))}
+.painel{max-width:1100px;margin:0 auto}
+.progresso{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;margin-bottom:6px;box-shadow:var(--sombra)}
+.progresso .tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.progresso .tt b{font-size:15px}
+.progresso .tt span{font-size:13px;color:var(--cinza)}
+.progresso .barra{height:10px;border-radius:6px;background:#EEF0EC;overflow:hidden;display:flex;margin:10px 0 8px}
+.progresso .barra i{display:block;height:100%}
+.progresso .barra .b-pronto{background:#3F7A56}.progresso .barra .b-teste{background:#D9A93B}
+.progresso .fases{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px;font-size:12.5px;color:var(--cinza)}
+.progresso .fases b{color:var(--carvao);font-weight:600}
+.grupo-titulo{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--cinza);margin:20px 0 8px}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card-f{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:14px;box-shadow:var(--sombra);cursor:pointer;min-height:104px}
+.card-f:hover{border-color:#C9D5CE}
+.card-f b{font-size:15px}
+.card-f p{margin:0;font-size:13px;color:var(--cinza);line-height:1.4;flex:1}
+.card-f.fila{background:#FBFAF7;box-shadow:none}
+.card-f.fila b{color:#50555B}
+.st{align-self:flex-start;font-size:11px;font-weight:600;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.st.pronto{background:#E8F1EA;color:#2F5E41}.st.teste{background:#FFF3D6;color:#7A5B0E}.st.fila{background:#EEF0F2;color:#55606B}
+/* listas */
+.busca{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.busca input,.busca select{height:44px;border:1px solid #CFCBC2;border-radius:10px;padding:0 12px;font-size:16px;background:var(--branco)}
+.busca input{flex:1;min-width:190px}
+.busca select{flex:0 1 240px;min-width:150px}
+.chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.chips button{min-height:38px;border-radius:19px;border:1px solid #CFCBC2;background:var(--branco);padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--cinza)}
+.chips button.on{background:var(--verde-escuro);border-color:var(--verde-escuro);color:#fff}
+.contagem{font-size:13px;color:var(--cinza);margin:0 0 8px}
+.lista-2{display:grid;gap:8px}
+@media (min-width:900px){ .lista-2{grid-template-columns:1fr 1fr} }
+.linha-aluno{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:66px}
+.linha-aluno:hover{border-color:#C9D5CE}
+.linha-aluno .meio{flex:1;min-width:0}
+.linha-aluno .meio b{display:block;font-size:15px;line-height:1.3}
+.linha-aluno .meio span{display:block;font-size:13px;color:var(--cinza);line-height:1.35}
+.linha-aluno .fim{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.avatar.saiu{filter:grayscale(1);opacity:.7}
+/* turmas */
+details.turma-d{background:var(--branco);border:1px solid var(--linha);border-radius:12px;margin-bottom:8px}
+details.turma-d summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:66px}
+details.turma-d summary::-webkit-details-marker{display:none}
+details.turma-d .cod{font-size:17px;font-weight:700;color:var(--verde-escuro);min-width:46px}
+details.turma-d .meio{flex:1;min-width:0}
+details.turma-d .meio b{display:block;font-size:15px}
+details.turma-d .meio span{font-size:13px;color:var(--cinza)}
+details.turma-d .ocup{font-size:12px;font-weight:600;border-radius:8px;padding:4px 9px;background:#EEF2F0;color:var(--verde-escuro);white-space:nowrap}
+details.turma-d .ocup.cheia{background:#FCEFEA;color:#8E3A2C}
+details.turma-d .dentro{padding:0 12px 12px;display:grid;gap:6px}
+/* ficha */
+.ficha-cabeca{display:flex;gap:16px;align-items:center;margin:4px 0 12px}
+.foto-grande{width:104px;height:104px;border-radius:50%;background:var(--azul-claro);color:var(--verde-escuro);display:grid;place-items:center;font-size:34px;font-weight:700;flex-shrink:0;overflow:hidden;border:3px solid var(--branco);box-shadow:var(--sombra)}
+.foto-grande img{width:100%;height:100%;object-fit:cover}
+.ficha-cabeca h2{margin:0 0 2px;font-size:20px;line-height:1.25}
+.ficha-cabeca p{margin:0;color:var(--cinza);font-size:14px}
+dl.dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:14px;margin:0}
+dl.dl dt{color:var(--cinza)}
+dl.dl dd{margin:0;word-break:break-word}
+@media (max-width:520px){ dl.dl{grid-template-columns:1fr;gap:2px} dl.dl dd{margin-bottom:8px} }
+.acoes-foto{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acoes-foto .btn{width:auto}
+label.btn input[type=file]{display:none}
+.item-l{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--linha);font-size:14px}
+.item-l:first-of-type{border-top:0}
+.item-l span{color:var(--cinza);font-size:13px}
+.item-l a{color:var(--verde-escuro);font-weight:500}
+.nota-rodape{font-size:12.5px;color:var(--cinza);margin:14px 2px 0;line-height:1.5}
+.aluno-linha .avatar{width:40px;height:40px;font-size:13px}
+.saude-ok{color:#2F5E41;font-weight:600}.saude-alerta{color:#8E3A2C;font-weight:600}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:8px;background:#E8F1EA;color:#2F5E41;font-weight:600;font-size:13px;text-decoration:none;border:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -283,10 +356,48 @@ details.historico summary{cursor:pointer;font-weight:500;color:var(--verde-escur
       <span><b id="avisoTexto">Novo acesso aguardando perfil</b><span>Toque para escolher o perfil</span></span>
     </button>
 
-    <nav class="abas" id="abas" hidden>
-      <button data-aba="presenca" class="on">Presença</button>
-      <button data-aba="equipe">Equipe</button>
-    </nav>
+    <button class="voltar-inicio" id="voltarInicio" hidden>‹ <span id="voltarRotulo">Início</span></button>
+
+    <!-- 6.0.0-beta.4: inicio com os cartoes do app -->
+    <div id="painelInicio" class="painel" hidden>
+      <div id="progressoMig"></div>
+      <div id="menuCards"></div>
+    </div>
+
+    <div id="painelAlunos" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0">Alunos</h2>
+      <div class="busca">
+        <input type="search" id="alBusca" placeholder="Buscar por nome ou matrícula" autocomplete="off">
+        <select id="alTurma" aria-label="Turma"><option value="">Todas as turmas</option></select>
+      </div>
+      <div class="chips" id="alChips">
+        <button data-f="ativo" class="on">Ativos</button><button data-f="saiu">Saíram</button><button data-f="menor">Menores</button><button data-f="semfoto">Sem foto</button><button data-f="todos">Todos</button>
+      </div>
+      <div class="contagem" id="alContagem"></div>
+      <div class="lista-2" id="alLista"></div>
+    </div>
+
+    <div id="painelTurmas" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0">Turmas</h2>
+      <div class="busca">
+        <input type="search" id="tuBusca" placeholder="Buscar por código, nível ou aluno" autocomplete="off">
+        <select id="tuProf" aria-label="Teacher"><option value="">Todos os teachers</option></select>
+      </div>
+      <div class="contagem" id="tuContagem"></div>
+      <div id="tuLista"></div>
+    </div>
+
+    <div id="painelNiver" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0">Aniversariantes</h2>
+      <div class="busca"><select id="nvMes" aria-label="Mês"></select></div>
+      <div class="contagem" id="nvContagem"></div>
+      <div class="lista-2" id="nvLista"></div>
+    </div>
+
+    <div id="painelSaude" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0">Saúde do sistema</h2>
+      <div class="bloco" id="saudeCorpo"></div>
+    </div>
 
     <div class="boas-vindas" id="boasVindas">
       <h2 id="bvTitulo">Olá!</h2>
@@ -350,6 +461,15 @@ details.historico summary{cursor:pointer;font-weight:500;color:var(--verde-escur
     <div class="resumo" id="folhaResumo"></div>
     <button class="btn btn-principal" id="folhaSalvar">Salvar presença</button>
   </div></div>
+</div>
+
+<!-- ficha do aluno -->
+<div class="folha" id="ficha" hidden>
+  <header class="folha-topo">
+    <button class="voltar" id="fichaVoltar" aria-label="Voltar">‹</button>
+    <div class="tt"><b id="fichaTitulo">Ficha do aluno</b><span id="fichaSub"></span></div>
+  </header>
+  <div class="folha-corpo" id="fichaCorpo" style="padding-bottom:40px"></div>
 </div>
 
 <!-- pergunta (aviso de falta, escolher turma) -->
@@ -507,41 +627,22 @@ function mostrarEspera(a){
   mostrarTela('telaAguardando');
 }
 $('btnVerificar').addEventListener('click', decidirTela);
-async function sair(){ await sb.auth.signOut(); acesso = null; setModo('entrar'); }
+async function sair(){ await sb.auth.signOut(); acesso = null; BASE = null; FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
 $('btnSairEspera').addEventListener('click', sair);
 $('btnSair').addEventListener('click', sair);
 
-function abrirApp(){
+async function abrirApp(){
   $('appNome').textContent = acesso.nome;
   $('appPerfil').textContent = PERFIS[acesso.perfil] || acesso.perfil;
-  $('bvTitulo').textContent = 'Olá, ' + acesso.nome + '!';
-  $('bvTexto').textContent = acesso.perfil === 'admin'
-    ? 'Esta é a versão de teste do novo AttendancePlus. Aqui você libera quem cria conta e define o perfil de cada um.'
-    : 'Seu acesso está liberado como ' + (PERFIS[acesso.perfil] || acesso.perfil) + '. Esta é a versão de teste: as telas de presença e alunos chegam nas próximas atualizações. Por enquanto, continue usando o app de sempre.';
-  mostrarTela('telaApp');
-  var lanca = acesso.perfil === 'admin' || acesso.perfil === 'socio' || acesso.perfil === 'professor';
-  $('abas').hidden = acesso.perfil !== 'admin';
+  $('boasVindas').hidden = true;
   $('avisoAdmin').hidden = true;
-  $('boxTodas').hidden = !(acesso.perfil === 'admin' || acesso.perfil === 'socio');
+  mostrarTela('telaApp');
+  $('boxTodas').hidden = !eGestao();
   if (acesso.perfil === 'socio') $('chkTodas').checked = true;
-  if (lanca) {
-    $('boasVindas').hidden = true;
-    irAba('presenca');
-  } else {
-    $('boasVindas').hidden = false;
-    $('bvTexto').textContent = 'Seu acesso está liberado como ' + (PERFIS[acesso.perfil] || acesso.perfil) + '. As telas da recepção chegam durante o recesso. Por enquanto, continue usando o app de sempre.';
-    $('painelPresenca').hidden = true; $('painelAcessos').hidden = true;
-  }
+  await carregarCaps();
   if (acesso.perfil === 'admin') carregarAcessos();
+  rotear();
 }
-
-function irAba(a){
-  document.querySelectorAll('#abas button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-aba') === a); });
-  $('painelPresenca').hidden = a !== 'presenca';
-  $('painelAcessos').hidden = a !== 'equipe';
-  if (a === 'presenca') carregarDia();
-}
-document.querySelectorAll('#abas button').forEach(function(b){ b.addEventListener('click', function(){ irAba(b.getAttribute('data-aba')); }); });
 
 /* ---------- PAINEL DO ADMIN ---------- */
 var equipe = [];
@@ -675,7 +776,7 @@ function ligarMembro(m){
     salvar(m.perfil, !m.ativo, m.ativo ? 'Acesso de ' + m.nome + ' retirado.' : 'Acesso de ' + m.nome + ' devolvido.');
   });
 }
-$('avisoAdmin').addEventListener('click', function(){ $('tituloPedidos').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('avisoAdmin').addEventListener('click', function(){ irPara('equipe'); setTimeout(function(){ $('tituloPedidos').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150); });
 
 // O aviso se atualiza sozinho: ao voltar para a aba e a cada 2 minutos
 async function conferirAviso(){
@@ -801,10 +902,15 @@ function abrirFolha(t, data){
   $('folhaPagamento').innerHTML = gest && aula && aula.pagamento ? caixaPagamento(aula.pagamento, true) : '';
   $('folhaSalvar').textContent = aula ? 'Salvar alterações' : 'Salvar presença';
   desenharAlunos();
+  fotosDaFolha(t.alunos);
+  if (!(history.state && history.state.folha)) history.pushState({ folha: 1 }, '', location.href);
   $('folha').hidden = false; $('folha').scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
-function fecharFolha(){ $('folha').hidden = true; document.body.style.overflow = ''; folhaAtual = null; }
+/* A folha entra no historico: o voltar do celular fecha a folha em vez de sair da tela. */
+function fecharFolha(){ if (history.state && history.state.folha) { history.back(); return; } fecharFolhaDireto(); }
+function fecharFolhaDireto(){ $('folha').hidden = true; document.body.style.overflow = ''; folhaAtual = null; }
+window.addEventListener('popstate', function(){ if (!$('folha').hidden && !(history.state && history.state.folha)) fecharFolhaDireto(); });
 $('folhaVoltar').addEventListener('click', fecharFolha);
 
 function desenharAlunos(){
@@ -812,7 +918,7 @@ function desenharAlunos(){
   var al = t.alunos || [];
   $('folhaAlunos').innerHTML = al.length ? al.map(function(a){
     var m = folhaAtual.marcas[a.id] || {};
-    return '<div class="aluno-linha" data-a="' + a.id + '"><div class="nm">' + esc(a.nome) +
+    return '<div class="aluno-linha" data-a="' + a.id + '">' + avatarHtml(a) + '<div class="nm">' + esc(a.nome) +
       (m.status === 'F' && m.avisou ? '<small>Avisou (menos de 12h)</small>' : '') +
       (m.status === 'R' ? '<small style="color:#8A6A12">Remarcou · tem reposição</small>' : '') + '</div>' +
       '<div class="pfr">' + ['P','F','R'].map(function(s){
@@ -888,6 +994,580 @@ $('folhaSalvar').addEventListener('click', async function(){
   toast('Presença salva' + (p ? (p.paga ? ': conta ' + horasTxt(p.horas) + ' na folha.' : ': não conta na folha.') : '.'));
   setTimeout(function(){ fecharFolha(); carregarDia(); }, 900);
 });
+
+
+/* ======================= INICIO E CARTOES (6.0.0-beta.4) =======================
+   Os mesmos cartoes do app de sempre, com o status de cada um no sistema novo.
+   pronto = ja funciona aqui · teste = funciona, ainda em teste · fila = continua
+   no app de sempre ate a fase dele. Cada cartao respeita a tabela permissoes.
+=============================================================================== */
+var APP_ANTIGO = 'https://thepiresog.github.io/attendanceplus/';
+var FASES = { 1: 'Cadastro e dia a dia', 2: 'Pedagógico', 3: 'Financeiro', 4: 'Resto e planilha só de consulta' };
+var STATUS_TXT = { pronto: 'No sistema novo', teste: 'Em teste' };
+var GRUPOS = ['Minhas aulas', 'Gestão', 'Recepção', 'Administração', 'Minha conta'];
+var SUBS = ['Novo aluno', 'Cadastro', 'Acompanhamento', 'Renovar e desligar', 'No dia a dia', 'Documentos', 'Gestão'];
+
+/* t: titulo · d: o que faz · g: grupo · s: subgrupo da Recepcao · cap: capacidade
+   fase · st: pronto | teste | fila · tela: para onde vai · acao: funcao · espelho: mesmo painel de outro cartao */
+var CATALOGO = [
+  { id: 'presenca', t: 'Lançar presença', d: 'Quem veio, quem faltou e quem remarcou, aula por aula.', g: 'Minhas aulas', cap: 'presenca', fase: 1, st: 'teste', tela: 'presenca' },
+  { id: 'conversa', t: 'Conversação', d: 'Check-in das aulas avulsas de conversação.', g: 'Minhas aulas', cap: 'presenca', fase: 1, st: 'fila' },
+  { id: 'notas', t: 'Lançar notas', d: 'As 8 habilidades do aluno em cada checkpoint.', g: 'Minhas aulas', cap: 'notas', fase: 2, st: 'fila' },
+  { id: 'assessment', t: 'Assessment', d: 'Relatório de progresso em PDF e a geração em lote.', g: 'Minhas aulas', cap: 'assessment', fase: 2, st: 'fila' },
+  { id: 'materiais', t: 'Materiais', d: 'Áudios, livros e lições da turma.', g: 'Minhas aulas', cap: 'materiais', fase: 2, st: 'fila' },
+
+  { id: 'dashboard', t: 'Painel do dono', d: 'Alunos ativos, ocupação, receita do mês e vagas.', g: 'Gestão', cap: 'dashboard', fase: 3, st: 'fila' },
+  { id: 'fechamento', t: 'Fechamento Teachers', d: 'Quanto cada teacher recebe no mês e o PDF que comprova.', g: 'Gestão', cap: 'financeiro', fase: 3, st: 'fila' },
+  { id: 'nivelamento', t: 'Nivelamento', d: 'Teste de nível do prospecto e a conversão em matrícula.', g: 'Gestão', cap: 'nivelamento|recepcao', fase: 4, st: 'fila' },
+  { id: 'faltas', t: 'Faltas e frequência', d: 'Frequência de cada aluno, com quem está abaixo de 75%.', g: 'Gestão', cap: 'dashboard', fase: 1, st: 'fila' },
+  { id: 'freela', t: 'Check-in de freelancer', d: 'Dias trabalhados e o comprovante em PDF.', g: 'Gestão', cap: 'financeiro', fase: 4, st: 'fila' },
+  { id: 'nr1', t: 'NR-1', d: 'Riscos psicossociais e conversas individuais da equipe.', g: 'Gestão', cap: 'nr1', fase: 4, st: 'fila' },
+
+  { id: 'config', t: 'Configurações', d: 'Tempo de sessão, anos das listas e organização dos botões.', g: 'Administração', cap: 'config', fase: 4, st: 'fila' },
+  { id: 'usuarios', t: 'Equipe e acessos', d: 'Libera quem cria conta e define o perfil de cada um.', g: 'Administração', so: 'admin', fase: 1, st: 'pronto', tela: 'equipe' },
+  { id: 'senha', t: 'Trocar minha senha', d: 'Define uma senha nova para a sua entrada.', g: 'Minha conta', fase: 1, st: 'pronto', acao: 'trocarSenha' },
+  { id: 'novidades', t: 'Novidades do app', d: 'O que mudou no sistema novo, versão por versão.', g: 'Minha conta', fase: 1, st: 'pronto', acao: 'verNovidades' },
+
+  { id: 'prospectos', t: 'Prospectos', d: 'Quem procurou a escola e ainda não fechou.', g: 'Recepção', s: 'Novo aluno', cap: 'recepcao', fase: 4, st: 'fila' },
+  { id: 'nivelamentoR', t: 'Nivelamento', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'Novo aluno', cap: 'nivelamento|recepcao', espelho: 'nivelamento' },
+  { id: 'contratos', t: 'Contratos', d: 'Gera o contrato e guarda o assinado na pasta certa.', g: 'Recepção', s: 'Novo aluno', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'aluno', t: 'Aluno', d: 'Ficha completa: dados, foto, turma, contratos e família.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'teste', tela: 'alunos' },
+  { id: 'ficha', t: 'Completar ficha', d: 'O que falta no cadastro, para completar na hora.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'fila' },
+  { id: 'turmas', t: 'Turmas', d: 'Turmas ativas, horário, teacher, ocupação e quem está em cada uma.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'teste', tela: 'turmas' },
+  { id: 'relAluno', t: 'Relatório do aluno', d: 'PDF com presença, notas e comentários.', g: 'Recepção', s: 'Acompanhamento', cap: 'recepcao', fase: 2, st: 'fila' },
+  { id: 'niver', t: 'Aniversariantes', d: 'Quem faz aniversário no mês, com a mensagem pronta.', g: 'Recepção', s: 'Acompanhamento', cap: 'recepcao', fase: 1, st: 'teste', tela: 'niver' },
+  { id: 'renovacoes', t: 'Renovações', d: 'Contratos perto do fim, para falar antes de vencer.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'desligar', t: 'Alunos para desligar', d: 'Contrato baixado ou vencido que precisa sair das turmas.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'exalunos', t: 'Ex-alunos', d: 'Quem já passou pela escola e o motivo de ter parado.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 4, st: 'fila' },
+  { id: 'presencaDia', t: 'Presença do dia', d: 'O que já foi lançado hoje e correção de lançamento.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'fila' },
+  { id: 'reposicoes', t: 'Reposição de aulas', d: 'Pedidos de reposição, do pedido até a aula.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'fila' },
+  { id: 'conversaR', t: 'Conversação', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao|presenca', espelho: 'conversa' },
+  { id: 'calendario', t: 'Calendário', d: 'Feriados, recessos e reposições.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'fila' },
+  { id: 'panorama', t: 'Panorama da escola', d: 'O dia inteiro: turmas, teachers e o que falta lançar.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'fila' },
+  { id: 'afastamento', t: 'Afastamento', d: 'Pausa do aluno e o adendo do contrato.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'baixa', t: 'Baixa de contrato', d: 'Encerra o contrato antes do fim e gera o recibo de baixa.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'recibo', t: 'Recibo de matrícula e material', d: 'Recibo da matrícula e do material didático.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'mensalidade', t: 'Recibo de mensalidade', d: 'Recibo das mensalidades, conferindo parcelas e valor.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'relAulas', t: 'Relatório de aulas', d: 'PDF mensal por teacher, com o que falta lançar.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'faltasR', t: 'Faltas e frequência', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', espelho: 'faltas' },
+  { id: 'faltasSeguidas', t: 'Faltas seguidas', d: 'Quem faltou 3 vezes seguidas ou mais.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 1, st: 'fila' },
+  { id: 'valores', t: 'Valores x contratos', d: 'Valor do contrato comparado com o da turma.', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 3, st: 'fila' },
+  { id: 'avisar', t: 'Avisar a equipe', d: 'O aviso que a equipe vê ao entrar no app.', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 4, st: 'fila' },
+  { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
+];
+var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.4', d: '15/12', itens: ['Início com os mesmos cartões do app de sempre, cada um com o seu status no sistema novo.', 'Aluno: lista com busca e filtros e a ficha completa, com foto.', 'Turmas, Aniversariantes, Saúde do sistema, Trocar minha senha e esta lista de novidades.', 'Na presença, a foto do aluno aparece ao lado do nome.'] },
+  { v: '6.0.0-beta.3', d: '15/12', itens: ['Pagamento e aula cancelada ficam só com a gestão.'] },
+  { v: '6.0.0-beta.2', d: '15/12', itens: ['Presença: turmas do dia, P/F/R com a pergunta do aviso, conteúdo e homework.'] },
+  { v: '6.0.0-beta.1', d: '13/12', itens: ['Login de cada pessoa e liberação de acessos.'] }
+];
+
+var CAPS = {};
+var PADRAO_CAPS = {
+  admin: ['admin','assessment','dashboard','financeiro','materiais','notas','presenca','recepcao'],
+  socio: ['admin','assessment','dashboard','financeiro','materiais','recepcao'],
+  recepcao: ['assessment','materiais','recepcao'],
+  professor: ['assessment','materiais','notas','presenca']
+};
+async function carregarCaps(){
+  CAPS = {};
+  var r = await sb.from('permissoes').select('capacidade,liberado').eq('perfil', acesso.perfil);
+  var lista = (!r.error && r.data && r.data.length) ? r.data.filter(function(x){ return x.liberado; }).map(function(x){ return x.capacidade; })
+                                                   : (PADRAO_CAPS[acesso.perfil] || []);
+  lista.forEach(function(c){ CAPS[c] = true; });
+  if (eGestao()) CAPS.presenca = true;   // admin e socia veem e lancam em todas as turmas
+}
+function podeCartao(c){
+  if (c.so) return acesso.perfil === c.so;
+  if (acesso.perfil === 'admin') return true;   // o dono enxerga o mapa inteiro
+  if (!c.cap) return true;
+  return c.cap.split('|').some(function(k){ return CAPS[k]; });
+}
+function cartaoPorTela(tela){ return CATALOGO.find(function(c){ return c.tela === tela; }); }
+function podeTela(tela){
+  if (tela === 'inicio') return true;
+  if (tela === 'recepcao') return acesso.perfil === 'admin' || !!CAPS.recepcao;
+  var c = cartaoPorTela(tela); return !!c && podeCartao(c);
+}
+function infoCartao(c){ return c.espelho ? CATALOGO.find(function(x){ return x.id === c.espelho; }) : c; }
+
+function seloStatus(c){
+  var i = infoCartao(c);
+  if (i.st === 'fila') return '<span class="st fila">App de sempre · Fase ' + i.fase + '</span>';
+  return '<span class="st ' + i.st + '">' + STATUS_TXT[i.st] + '</span>';
+}
+function htmlCartao(c){
+  var i = infoCartao(c);
+  return '<button class="card-f ' + i.st + '" data-c="' + c.id + '"><b>' + esc(c.t) + '</b><p>' + esc(c.d) + '</p>' + seloStatus(c) + '</button>';
+}
+
+function desenharProgresso(){
+  if (!eGestao()) { $('progressoMig').innerHTML = ''; return; }
+  var unicos = CATALOGO.filter(function(c){ return !c.espelho; });
+  var n = { pronto: 0, teste: 0, fila: 0 };
+  unicos.forEach(function(c){ n[c.st]++; });
+  var tot = unicos.length, pc = function(x){ return (100 * x / tot).toFixed(1) + '%'; };
+  var porFase = [1, 2, 3, 4].map(function(f){
+    var da = unicos.filter(function(c){ return c.fase === f; });
+    var ok = da.filter(function(c){ return c.st !== 'fila'; }).length;
+    return '<div><b>Fase ' + f + '</b> · ' + FASES[f] + ': ' + ok + ' de ' + da.length + '</div>';
+  }).join('');
+  $('progressoMig').innerHTML = '<div class="progresso"><div class="tt"><b>Migração: ' + (n.pronto + n.teste) + ' de ' + tot + ' funções no sistema novo</b>' +
+    '<span>' + n.pronto + ' prontas · ' + n.teste + ' em teste · ' + n.fila + ' no app de sempre</span></div>' +
+    '<div class="barra"><i class="b-pronto" style="width:' + pc(n.pronto) + '"></i><i class="b-teste" style="width:' + pc(n.teste) + '"></i></div>' +
+    '<div class="fases">' + porFase + '</div></div>';
+}
+
+function desenharMenu(qual){
+  var html = '';
+  if (qual === 'recepcao') {
+    $('progressoMig').innerHTML = '';
+    SUBS.forEach(function(s){
+      var cs = CATALOGO.filter(function(c){ return c.g === 'Recepção' && c.s === s && podeCartao(c); });
+      if (cs.length) html += '<div class="grupo-titulo">' + esc(s) + '</div><div class="cards">' + cs.map(htmlCartao).join('') + '</div>';
+    });
+  } else {
+    desenharProgresso();
+    GRUPOS.forEach(function(g){
+      var cs;
+      if (g === 'Recepção') {
+        if (!podeTela('recepcao')) return;
+        var daRec = CATALOGO.filter(function(c){ return c.g === 'Recepção' && !c.espelho && podeCartao(c); });
+        var ok = daRec.filter(function(c){ return c.st !== 'fila'; }).length;
+        html += '<div class="grupo-titulo">Recepção</div><div class="cards"><button class="card-f" data-c="__recepcao"><b>Recepção</b>' +
+          '<p>Contratos, alunos, turmas, documentos e o dia a dia da recepção.</p><span class="st ' + (ok ? 'teste' : 'fila') + '">' +
+          ok + ' de ' + daRec.length + ' no sistema novo</span></button></div>';
+        return;
+      }
+      cs = CATALOGO.filter(function(c){ return c.g === g && podeCartao(c); });
+      if (cs.length) html += '<div class="grupo-titulo">' + esc(g) + '</div><div class="cards">' + cs.map(htmlCartao).join('') + '</div>';
+    });
+  }
+  $('menuCards').innerHTML = html;
+  document.querySelectorAll('#menuCards .card-f').forEach(function(b){
+    b.addEventListener('click', function(){ abrirCartao(b.getAttribute('data-c')); });
+  });
+}
+
+async function abrirCartao(id){
+  if (id === '__recepcao') return irPara('recepcao');
+  var c = CATALOGO.find(function(x){ return x.id === id; }); if (!c) return;
+  var i = infoCartao(c);
+  if (i.tela) return irPara(i.tela);
+  if (i.acao === 'trocarSenha') return trocarSenha();
+  if (i.acao === 'verNovidades') return verNovidades();
+  var abrir = await perguntar(c.t + ' ainda fica no app de sempre',
+    'Chega ao sistema novo na Fase ' + i.fase + ' (' + FASES[i.fase] + '). Até lá, continue usando o app de sempre, que segue funcionando normalmente.',
+    '', 'Abrir o app de sempre', 'Fechar');
+  if (abrir) window.open(APP_ANTIGO, '_blank', 'noopener');
+}
+
+/* ---------- navegacao (o botao voltar do celular funciona) ---------- */
+var PAINEIS = { inicio: 'painelInicio', recepcao: 'painelInicio', presenca: 'painelPresenca', equipe: 'painelAcessos',
+                alunos: 'painelAlunos', turmas: 'painelTurmas', niver: 'painelNiver', saude: 'painelSaude' };
+var telaAtual = 'inicio';
+function irPara(t){ if (location.hash === '#/' + t) rotear(); else location.hash = '#/' + t; }
+function rotear(){
+  if (!acesso || $('telaApp').hidden) return;
+  var partes = location.hash.replace(/^#\/?/, '').split('/');
+  if (partes[0] === 'aluno' && partes[1] && podeTela('alunos')) { abrirFicha(Number(partes[1])); return; }
+  if (!$('ficha').hidden) $('ficha').hidden = true, document.body.style.overflow = '';
+  var t = PAINEIS[partes[0]] && podeTela(partes[0]) ? partes[0] : 'inicio';
+  if (partes[0] && partes[0] !== t) history.replaceState(history.state, '', '#/' + t);
+  mostrarPainel(t);
+}
+window.addEventListener('hashchange', rotear);
+
+function mostrarPainel(t){
+  telaAtual = t;
+  Object.keys(PAINEIS).forEach(function(k){ $(PAINEIS[k]).hidden = true; });
+  $(PAINEIS[t]).hidden = false;
+  var naRecepcao = ['alunos', 'turmas', 'niver', 'saude'].indexOf(t) >= 0 && podeTela('recepcao');
+  $('voltarInicio').hidden = t === 'inicio';
+  $('voltarRotulo').textContent = naRecepcao ? 'Recepção' : 'Início';
+  $('voltarInicio').setAttribute('data-vai', naRecepcao ? 'recepcao' : 'inicio');
+  window.scrollTo(0, 0);
+  if (t === 'inicio' || t === 'recepcao') desenharMenu(t);
+  else if (t === 'presenca') carregarDia();
+  else if (t === 'equipe') carregarAcessos();
+  else if (t === 'alunos') carregarAlunos();
+  else if (t === 'turmas') carregarTurmas();
+  else if (t === 'niver') carregarNiver();
+  else if (t === 'saude') carregarSaude();
+}
+$('voltarInicio').addEventListener('click', function(){ irPara(this.getAttribute('data-vai') || 'inicio'); });
+
+/* ---------- minha conta ---------- */
+async function trocarSenha(){
+  var v = await perguntar('Trocar minha senha', 'Use pelo menos 8 caracteres, misturando letras e números.',
+    '<div class="campo"><label for="ns1">Senha nova</label><input type="password" id="ns1" autocomplete="new-password"></div>' +
+    '<div class="campo"><label for="ns2">Repita a senha nova</label><input type="password" id="ns2" autocomplete="new-password"></div>',
+    'Salvar senha', null, function(){ return { a: $('ns1').value, b: $('ns2').value }; });
+  if (!v) return;
+  if (v.a.length < 8) return toast('A senha precisa de pelo menos 8 caracteres.', true);
+  if (v.a !== v.b) return toast('As duas senhas não são iguais. Tente de novo.', true);
+  var r = await sb.auth.updateUser({ password: v.a });
+  if (r.error) return toast(traduzErro(r.error), true);
+  toast('Senha trocada. Use a nova na próxima entrada.');
+}
+function verNovidades(){
+  perguntar('Novidades do sistema novo', '', '<div style="max-height:55vh;overflow:auto">' + NOVIDADES_BETA.map(function(n){
+    return '<div style="margin-bottom:12px"><b>' + esc(n.v) + '</b> <span style="color:var(--cinza);font-size:13px">' + esc(n.d) + '</span>' +
+      '<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5">' + n.itens.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+  }).join('') + '</div>', 'Fechar', null);
+}
+
+/* ======================= DADOS DA RECEPCAO ======================= */
+var BASE = null;   // { alunos, dados{}, vinc[], turmas{}, equipe{}, livros{}, fotos{} }
+async function carregarBase(forcar){
+  if (BASE && !forcar) return BASE;
+  var q = await Promise.all([
+    sb.from('alunos').select('id,matricula,nome,situacao,foto_caminho,foto_autorizada_em,foto_autorizada_por').order('nome'),
+    sb.from('alunos_dados').select('aluno_id,nascimento,tipo,telefone,email,cpf,rg,responsavel,responsavel_cpf,endereco,cep,cidade,uf,profissao'),
+    sb.from('vinculos').select('id,aluno_id,turma_id,inicio,saida,motivo_saida'),
+    sb.from('turmas').select('id,codigo,nivel,dias,horario,professor_id,status,capacidade,modalidade,tipo,livro_id,duracao_padrao'),
+    sb.from('equipe').select('id,nome'),
+    sb.from('livros').select('id,nome,nivel')
+  ]);
+  var erro = q.find(function(r){ return r.error; });
+  if (erro) { toast(traduzErro(erro.error), true); return null; }
+  var b = { alunos: q[0].data || [], dados: {}, vinc: q[2].data || [], turmas: {}, equipe: {}, livros: {}, fotos: {} };
+  (q[1].data || []).forEach(function(x){ b.dados[x.aluno_id] = x; });
+  (q[3].data || []).forEach(function(x){ b.turmas[x.id] = x; });
+  (q[4].data || []).forEach(function(x){ b.equipe[x.id] = x.nome; });
+  (q[5].data || []).forEach(function(x){ b.livros[x.id] = x; });
+  BASE = b;
+  await carregarFotos(b.alunos.filter(function(a){ return a.foto_caminho; }));
+  return b;
+}
+async function carregarFotos(lista){
+  if (!lista.length) return;
+  var r = await sb.storage.from('fotos-alunos').createSignedUrls(lista.map(function(a){ return a.foto_caminho; }), 3600);
+  if (r.error || !r.data) return;
+  r.data.forEach(function(x, i){ if (x.signedUrl) FOTOS[lista[i].id] = x.signedUrl; });
+}
+var FOTOS = {};
+function avatarHtml(a, cls){
+  var u = FOTOS[a.id];
+  return '<span class="avatar' + (cls ? ' ' + cls : '') + '">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy">' : esc(iniciais(a.nome))) + '</span>';
+}
+function turmaRotulo(t){ return t ? 'Turma ' + t.codigo + ' · ' + t.nivel : ''; }
+function diasHora(t){ return t ? (t.dias || []).join('/') + ' ' + String(t.horario || '').slice(0, 5) : ''; }
+function turmasAtuais(alunoId){
+  return BASE.vinc.filter(function(v){ return v.aluno_id === alunoId && !v.saida && BASE.turmas[v.turma_id] && BASE.turmas[v.turma_id].status === 'ativa'; })
+                  .map(function(v){ return BASE.turmas[v.turma_id]; });
+}
+function idade(nasc, ref){
+  if (!nasc) return null; var n = new Date(nasc + 'T12:00:00'), h = ref || new Date();
+  var i = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) i--;
+  return i;
+}
+function dBr(iso){ return iso ? new Date(String(iso).slice(0, 10) + 'T12:00:00').toLocaleDateString('pt-BR') : ''; }
+function linkWhats(fone, texto){
+  var n = String(fone || '').replace(/\D/g, ''); if (!n) return '';
+  if (n.length <= 11 && n.indexOf('55') !== 0) n = '55' + n;
+  var t = encodeURIComponent(texto || '');
+  return /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'https://wa.me/' + n + (t ? '?text=' + t : '')
+                                                                : 'https://web.whatsapp.com/send?phone=' + n + (t ? '&text=' + t : '');
+}
+
+/* ---------- lista de alunos ---------- */
+var filtroAl = 'ativo';
+async function carregarAlunos(){
+  $('alLista').innerHTML = '<div class="vazio">Carregando os alunos...</div>';
+  if (!await carregarBase()) return;
+  var ts = Object.keys(BASE.turmas).map(function(k){ return BASE.turmas[k]; }).filter(function(t){ return t.status === 'ativa'; })
+             .sort(function(a, b){ return a.codigo - b.codigo; });
+  var atual = $('alTurma').value;
+  $('alTurma').innerHTML = '<option value="">Todas as turmas</option>' + ts.map(function(t){
+    return '<option value="' + t.id + '">' + esc(turmaRotulo(t)) + ' · ' + esc(BASE.equipe[t.professor_id] || '') + '</option>'; }).join('');
+  $('alTurma').value = atual;
+  desenharAlunosLista();
+}
+function desenharAlunosLista(){
+  if (!BASE) return;
+  var termo = $('alBusca').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  var turma = Number($('alTurma').value) || 0;
+  var lista = BASE.alunos.filter(function(a){
+    var d = BASE.dados[a.id] || {};
+    if (filtroAl === 'ativo' && a.situacao !== 'ativo') return false;
+    if (filtroAl === 'saiu' && a.situacao !== 'saiu') return false;
+    if (filtroAl === 'menor' && !(a.situacao === 'ativo' && d.tipo === 'menor')) return false;
+    if (filtroAl === 'semfoto' && !(a.situacao === 'ativo' && !a.foto_caminho)) return false;
+    if (turma && !BASE.vinc.some(function(v){ return v.aluno_id === a.id && v.turma_id === turma && !v.saida; })) return false;
+    if (termo) {
+      var alvo = (a.nome + ' ' + (a.matricula || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      if (alvo.indexOf(termo) < 0) return false;
+    }
+    return true;
+  });
+  $('alContagem').textContent = lista.length + ' aluno' + (lista.length === 1 ? '' : 's');
+  $('alLista').innerHTML = lista.length ? lista.map(function(a){
+    var d = BASE.dados[a.id] || {}, ts = turmasAtuais(a.id), id_ = idade(d.nascimento);
+    var sub = ts.length ? ts.map(function(t){ return turmaRotulo(t) + ' · ' + (BASE.equipe[t.professor_id] || ''); }).join(' | ')
+                        : (a.situacao === 'saiu' ? 'Saiu da escola' : 'Sem turma ativa');
+    return '<button class="linha-aluno" data-id="' + a.id + '">' + avatarHtml(a, a.situacao === 'saiu' ? 'saiu' : '') +
+      '<span class="meio"><b>' + esc(a.nome) + '</b><span>' + (a.matricula ? 'Mat. ' + a.matricula + ' · ' : '') + esc(sub) + '</span></span>' +
+      '<span class="fim">' + (d.tipo === 'menor' ? '<span class="selo">menor' + (id_ != null ? ', ' + id_ + ' anos' : '') + '</span>' : '') +
+      (a.situacao === 'ativo' && !ts.length ? '<span class="selo alerta">sem turma</span>' : '') + '</span></button>';
+  }).join('') : '<div class="vazio">Nenhum aluno com esse filtro.</div>';
+  document.querySelectorAll('#alLista .linha-aluno').forEach(function(b){
+    b.addEventListener('click', function(){ entrouNaFicha = true; location.hash = '#/aluno/' + b.getAttribute('data-id'); });
+  });
+}
+$('alBusca').addEventListener('input', desenharAlunosLista);
+$('alTurma').addEventListener('change', desenharAlunosLista);
+document.querySelectorAll('#alChips button').forEach(function(b){
+  b.addEventListener('click', function(){
+    filtroAl = b.getAttribute('data-f');
+    document.querySelectorAll('#alChips button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    desenharAlunosLista();
+  });
+});
+
+/* ---------- ficha do aluno ---------- */
+var entrouNaFicha = false, fichaId = null;
+$('fichaVoltar').addEventListener('click', function(){
+  if (entrouNaFicha) { entrouNaFicha = false; history.back(); } else irPara('alunos');
+});
+async function abrirFicha(id){
+  fichaId = id;
+  $('ficha').hidden = false; document.body.style.overflow = 'hidden'; $('ficha').scrollTop = 0;
+  $('fichaCorpo').innerHTML = '<div class="vazio">Carregando a ficha...</div>';
+  if (!await carregarBase()) return;
+  var a = BASE.alunos.find(function(x){ return x.id === id; });
+  if (!a) { $('fichaCorpo').innerHTML = '<div class="vazio">Aluno não encontrado.</div>'; return; }
+  $('fichaTitulo').textContent = a.nome; $('fichaSub').textContent = a.matricula ? 'Matrícula ' + a.matricula : 'Ficha do aluno';
+  var q = await Promise.all([
+    sb.from('contratos').select('numero,tipo,inicio,fim,fim_ajustado,link_pdf,link_assinado,mensalidade,parcelas,dia_vencimento,responsavel').eq('aluno_id', id).order('inicio', { ascending: false }),
+    sb.from('parentescos').select('aluno_id,parente_id,relacao').or('aluno_id.eq.' + id + ',parente_id.eq.' + id),
+    sb.from('presencas').select('status,avisou,aula_id').eq('aluno_id', id)
+  ]);
+  if (fichaId !== id) return;
+  desenharFicha(a, q[0].data || [], q[1].data || [], q[2].data || []);
+}
+function desenharFicha(a, contratos, parentes, pres){
+  var d = BASE.dados[a.id] || {}, id_ = idade(d.nascimento), hoje = new Date().toLocaleDateString('sv-SE');
+  var vincs = BASE.vinc.filter(function(v){ return v.aluno_id === a.id; }).sort(function(x, y){ return String(y.inicio).localeCompare(String(x.inicio)); });
+  var h = '';
+  h += '<div class="ficha-cabeca"><div class="foto-grande" id="fichaFoto">' + (FOTOS[a.id] ? '<img src="' + esc(FOTOS[a.id]) + '" alt="Foto de ' + esc(a.nome) + '">' : esc(iniciais(a.nome))) + '</div>' +
+       '<div><h2>' + esc(a.nome) + '</h2><p>' + (a.situacao === 'ativo' ? 'Aluno ativo' : 'Saiu da escola') + (id_ != null ? ' · ' + id_ + ' anos' : '') + '</p>' +
+       (d.tipo === 'menor' ? '<span class="selo">menor de idade</span>' : '') + '</div></div>';
+
+  // foto
+  h += '<div class="bloco"><h3>Foto</h3>';
+  if (!a.foto_autorizada_em) {
+    var opc = ['O próprio aluno'].concat(d.responsavel ? ['Responsável: ' + d.responsavel] : (d.tipo === 'menor' ? ['O responsável'] : []));
+    h += '<p style="margin:0 0 10px;font-size:14px;color:var(--cinza)">Antes da foto, registre quem autorizou o uso da imagem' + (d.tipo === 'menor' ? ' (para menor, o responsável)' : '') + '.</p>' +
+      '<div class="campo"><label for="fAutPor">Quem autorizou</label><select id="fAutPor">' + opc.map(function(o){ return '<option>' + esc(o) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="campo"><label for="fAutEm">Quando</label><input type="date" id="fAutEm" value="' + hoje + '" max="' + hoje + '"></div>' +
+      '<button class="btn btn-principal" id="fAutSalvar" style="width:auto">Registrar autorização</button>';
+  } else {
+    h += '<p style="margin:0;font-size:14px;color:var(--cinza)">Uso da imagem autorizado por ' + esc(a.foto_autorizada_por || '?') + ' em ' + dBr(a.foto_autorizada_em) + '.</p>' +
+      '<div class="acoes-foto"><label class="btn btn-principal" id="fFotoRot">' + (a.foto_caminho ? 'Trocar a foto' : 'Tirar ou escolher a foto') +
+      '<input type="file" id="fFotoArq" accept="image/*"></label>' + (a.foto_caminho ? '<button class="btn btn-claro" id="fFotoTirar">Remover a foto</button>' : '') + '</div>';
+  }
+  h += '</div>';
+
+  // turmas
+  h += '<div class="bloco"><h3>Turmas</h3>' + (vincs.length ? vincs.map(function(v){
+    var t = BASE.turmas[v.turma_id] || {};
+    return '<div class="item-l"><div><b>' + esc(turmaRotulo(t)) + '</b><br><span>' + esc(diasHora(t)) + ' · ' + esc(BASE.equipe[t.professor_id] || '') + (t.modalidade ? ' · ' + esc(t.modalidade) : '') + '</span></div>' +
+      '<span style="text-align:right">' + (v.saida ? 'de ' + dBr(v.inicio) + '<br>até ' + dBr(v.saida) + (v.motivo_saida ? ' · ' + esc(v.motivo_saida) : '') : 'desde ' + dBr(v.inicio)) + '</span></div>';
+  }).join('') : '<p style="margin:0;color:var(--cinza)">Nenhuma turma registrada.</p>') + '</div>';
+
+  // presenca no sistema novo
+  var c = { P: 0, F: 0, R: 0, C: 0 }; pres.forEach(function(p){ c[p.status] = (c[p.status] || 0) + 1; });
+  var tot = pres.length, freq = tot ? Math.round(100 * c.P / Math.max(1, c.P + c.F)) : null;
+  h += '<div class="bloco"><h3>Presença no sistema novo</h3>' + (tot
+    ? '<p style="margin:0;font-size:14px">' + tot + ' aula' + (tot === 1 ? '' : 's') + ' lançada' + (tot === 1 ? '' : 's') + ': ' + c.P + ' presença' + (c.P === 1 ? '' : 's') + ', ' + c.F + ' falta' + (c.F === 1 ? '' : 's') + ', ' + c.R + ' remarcada' + (c.R === 1 ? '' : 's') + (freq != null ? ' · frequência ' + freq + '%' : '') + '.</p>'
+    : '<p style="margin:0;font-size:14px;color:var(--cinza)">Nenhuma aula lançada no sistema novo.</p>') +
+    '<p class="nota-rodape" style="margin-top:6px">Até a carga final (07/01) aqui aparecem só os lançamentos de teste. O histórico de 2026 chega com a carga.</p></div>';
+
+  // dados pessoais
+  var linhas = [
+    ['Nascimento', d.nascimento ? dBr(d.nascimento) + (id_ != null ? ' (' + id_ + ' anos)' : '') : ''],
+    ['CPF', d.cpf], ['RG', d.rg],
+    ['Telefone', d.telefone ? esc(d.telefone) + ' <a class="wa" style="margin-left:8px" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(d.telefone, '')) + '">WhatsApp</a>' : '', true],
+    ['E-mail', d.email], ['Profissão', d.profissao],
+    ['Endereço', [d.endereco, d.cidade && d.uf ? d.cidade + '/' + d.uf : d.cidade, d.cep ? 'CEP ' + d.cep : ''].filter(Boolean).join(' · ')],
+    ['Responsável', d.responsavel ? d.responsavel + (d.responsavel_cpf ? ' · CPF ' + d.responsavel_cpf : '') : '']
+  ].filter(function(l){ return l[1]; });
+  h += '<div class="bloco"><h3>Dados pessoais</h3>' + (linhas.length ? '<dl class="dl">' + linhas.map(function(l){
+    return '<dt>' + l[0] + '</dt><dd>' + (l[2] ? l[1] : esc(l[1])) + '</dd>'; }).join('') + '</dl>' : '<p style="margin:0;color:var(--cinza)">Ficha sem dados pessoais. Complete no app de sempre por enquanto.</p>') + '</div>';
+
+  // contratos
+  h += '<div class="bloco"><h3>Contratos</h3>' + (contratos.length ? contratos.map(function(k){
+    var fim = k.fim_ajustado || k.fim, sit = !fim ? '' : (fim < hoje ? '<span class="selo alerta">vencido</span>' : (k.inicio > hoje ? '<span class="selo">começa ' + dBr(k.inicio) + '</span>' : '<span class="selo">vigente</span>'));
+    var links = [k.link_assinado ? '<a href="' + esc(k.link_assinado) + '" target="_blank" rel="noopener">assinado</a>' : '', k.link_pdf ? '<a href="' + esc(k.link_pdf) + '" target="_blank" rel="noopener">PDF</a>' : ''].filter(Boolean).join(' · ');
+    return '<div class="item-l"><div><b>Nº ' + esc(k.numero) + '</b> ' + sit + '<br><span>' + dBr(k.inicio) + ' a ' + dBr(fim) + (k.parcelas ? ' · ' + k.parcelas + 'x' : '') +
+      (eGestao() && k.mensalidade ? ' · R$ ' + Number(k.mensalidade).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '') + '</span></div><span>' + links + '</span></div>';
+  }).join('') : '<p style="margin:0;color:var(--cinza)">Nenhum contrato no sistema novo.</p>') + '</div>';
+
+  // familia
+  if (parentes.length) {
+    h += '<div class="bloco"><h3>Família na escola</h3>' + parentes.map(function(p){
+      var outro = p.aluno_id === a.id ? p.parente_id : p.aluno_id, o = BASE.alunos.find(function(x){ return x.id === outro; });
+      return o ? '<div class="item-l"><a href="#/aluno/' + o.id + '">' + esc(o.nome) + '</a><span>' + esc(p.relacao || '') + '</span></div>' : '';
+    }).join('') + '</div>';
+  }
+  h += '<p class="nota-rodape">Para corrigir um dado, use o app de sempre por enquanto. A edição da ficha chega com as telas da recepção, ainda na Fase 1.</p>';
+  $('fichaCorpo').innerHTML = h;
+
+  if ($('fAutSalvar')) $('fAutSalvar').addEventListener('click', async function(){
+    var em = $('fAutEm').value, por = $('fAutPor').value;
+    if (!em) return toast('Escolha a data da autorização.', true);
+    this.disabled = true;
+    var r = await sb.from('alunos').update({ foto_autorizada_em: em, foto_autorizada_por: por }).eq('id', a.id);
+    this.disabled = false;
+    if (r.error) return toast(traduzErro(r.error), true);
+    a.foto_autorizada_em = em; a.foto_autorizada_por = por;
+    toast('Autorização registrada. Agora é só tirar a foto.');
+    desenharFicha(a, contratos, parentes, pres);
+  });
+  if ($('fFotoArq')) $('fFotoArq').addEventListener('change', async function(){
+    var f = this.files && this.files[0]; if (!f) return;
+    $('fFotoRot').classList.add('btn-claro'); $('fFotoRot').firstChild.textContent = 'Enviando...';
+    try {
+      var blob = await reduzirFoto(f), caminho = a.id + '/foto.jpg';
+      var up = await sb.storage.from('fotos-alunos').upload(caminho, blob, { upsert: true, contentType: 'image/jpeg', cacheControl: '60' });
+      if (up.error) throw up.error;
+      var r = await sb.from('alunos').update({ foto_caminho: caminho }).eq('id', a.id);
+      if (r.error) throw r.error;
+      a.foto_caminho = caminho;
+      var s = await sb.storage.from('fotos-alunos').createSignedUrl(caminho, 3600);
+      if (!s.error && s.data) FOTOS[a.id] = s.data.signedUrl + '&v=' + Date.now();
+      toast('Foto salva.');
+    } catch (e) { toast(traduzErro(e), true); }
+    desenharFicha(a, contratos, parentes, pres);
+  });
+  if ($('fFotoTirar')) $('fFotoTirar').addEventListener('click', async function(){
+    var ok = await perguntar('Remover a foto de ' + _primeiro(a.nome) + '?', 'A autorização de uso continua registrada.', '', 'Remover', 'Cancelar');
+    if (!ok) return;
+    var rm = await sb.storage.from('fotos-alunos').remove([a.foto_caminho]);
+    if (rm.error) return toast(traduzErro(rm.error), true);
+    var r = await sb.from('alunos').update({ foto_caminho: null }).eq('id', a.id);
+    if (r.error) return toast(traduzErro(r.error), true);
+    a.foto_caminho = null; delete FOTOS[a.id];
+    toast('Foto removida.');
+    desenharFicha(a, contratos, parentes, pres);
+  });
+}
+/* Recorta quadrado no centro e reduz para 640px em JPEG: a foto fica leve e o rosto no meio. */
+async function reduzirFoto(file){
+  var url = URL.createObjectURL(file);
+  try {
+    var img = await new Promise(function(ok, erro){ var i = new Image(); i.onload = function(){ ok(i); }; i.onerror = function(){ erro(new Error('Não consegui abrir essa imagem. Tente uma foto em JPG ou PNG.')); }; i.src = url; });
+    var w = img.naturalWidth, hh = img.naturalHeight, s = Math.min(w, hh), lado = Math.min(640, s);
+    var cv = document.createElement('canvas'); cv.width = cv.height = lado;
+    cv.getContext('2d').drawImage(img, (w - s) / 2, (hh - s) / 2, s, s, 0, 0, lado, lado);
+    return await new Promise(function(ok){ cv.toBlob(ok, 'image/jpeg', 0.85); });
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- turmas ---------- */
+async function carregarTurmas(){
+  $('tuLista').innerHTML = '<div class="vazio">Carregando as turmas...</div>';
+  if (!await carregarBase()) return;
+  var profs = {}; Object.keys(BASE.turmas).forEach(function(k){ var t = BASE.turmas[k]; if (t.status === 'ativa') profs[t.professor_id] = BASE.equipe[t.professor_id] || '?'; });
+  var atual = $('tuProf').value;
+  $('tuProf').innerHTML = '<option value="">Todos os teachers</option>' + Object.keys(profs).sort(function(a, b){ return profs[a].localeCompare(profs[b]); })
+    .map(function(k){ return '<option value="' + k + '">' + esc(profs[k]) + '</option>'; }).join('');
+  $('tuProf').value = atual;
+  desenharTurmas();
+}
+var ORDEM_DIA = { seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6, 'sáb': 6, dom: 7 };
+function desenharTurmas(){
+  if (!BASE) return;
+  var termo = $('tuBusca').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), prof = Number($('tuProf').value) || 0;
+  var lista = Object.keys(BASE.turmas).map(function(k){ return BASE.turmas[k]; }).filter(function(t){ return t.status === 'ativa' && (!prof || t.professor_id === prof); })
+    .map(function(t){
+      var al = BASE.vinc.filter(function(v){ return v.turma_id === t.id && !v.saida; }).map(function(v){ return BASE.alunos.find(function(a){ return a.id === v.aluno_id; }); }).filter(Boolean)
+        .sort(function(x, y){ return x.nome.localeCompare(y.nome); });
+      return { t: t, al: al };
+    }).filter(function(x){
+      if (!termo) return true;
+      var alvo = (x.t.codigo + ' ' + x.t.nivel + ' ' + (BASE.equipe[x.t.professor_id] || '') + ' ' + x.al.map(function(a){ return a.nome; }).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      return alvo.indexOf(termo) >= 0;
+    }).sort(function(x, y){
+      var dx = ORDEM_DIA[(x.t.dias || [])[0]] || 9, dy = ORDEM_DIA[(y.t.dias || [])[0]] || 9;
+      return dx - dy || String(x.t.horario).localeCompare(String(y.t.horario)) || x.t.codigo - y.t.codigo;
+    });
+  var nAl = lista.reduce(function(s, x){ return s + x.al.length; }, 0);
+  $('tuContagem').textContent = lista.length + ' turma' + (lista.length === 1 ? '' : 's') + ' ativa' + (lista.length === 1 ? '' : 's') + ' · ' + nAl + ' aluno' + (nAl === 1 ? '' : 's');
+  $('tuLista').innerHTML = lista.length ? lista.map(function(x){
+    var t = x.t, cap = Number(t.capacidade) || 0, livro = BASE.livros[t.livro_id];
+    return '<details class="turma-d"' + (termo ? ' open' : '') + '><summary><span class="cod">' + esc(t.codigo) + '</span><span class="meio"><b>' + esc(t.nivel) + ' · ' + esc(diasHora(t)) + '</b>' +
+      '<span>' + esc(BASE.equipe[t.professor_id] || '') + (t.modalidade ? ' · ' + esc(t.modalidade) : '') + (livro ? ' · ' + esc(livro.nome) : '') + '</span></span>' +
+      '<span class="ocup' + (cap && x.al.length >= cap ? ' cheia' : '') + '">' + x.al.length + (cap ? '/' + cap : '') + '</span></summary>' +
+      '<div class="dentro">' + (x.al.length ? x.al.map(function(a){
+        return '<button class="linha-aluno" data-id="' + a.id + '">' + avatarHtml(a) + '<span class="meio"><b>' + esc(a.nome) + '</b><span>' + (a.matricula ? 'Mat. ' + a.matricula : '') + '</span></span></button>';
+      }).join('') : '<div class="vazio">Turma sem alunos.</div>') + '</div></details>';
+  }).join('') : '<div class="vazio">Nenhuma turma com esse filtro.</div>';
+  document.querySelectorAll('#tuLista .linha-aluno').forEach(function(b){
+    b.addEventListener('click', function(){ entrouNaFicha = true; location.hash = '#/aluno/' + b.getAttribute('data-id'); });
+  });
+}
+$('tuBusca').addEventListener('input', desenharTurmas);
+$('tuProf').addEventListener('change', desenharTurmas);
+
+/* ---------- aniversariantes ---------- */
+var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+$('nvMes').innerHTML = MESES.map(function(m, i){ return '<option value="' + i + '">' + m.charAt(0).toUpperCase() + m.slice(1) + '</option>'; }).join('');
+$('nvMes').value = String(new Date().getMonth());
+$('nvMes').addEventListener('change', desenharNiver);
+async function carregarNiver(){
+  $('nvLista').innerHTML = '<div class="vazio">Carregando...</div>';
+  if (!await carregarBase()) return;
+  desenharNiver();
+}
+function desenharNiver(){
+  if (!BASE) return;
+  var mes = Number($('nvMes').value), ano = new Date().getFullYear(), hoje = new Date();
+  var lista = BASE.alunos.filter(function(a){ var d = BASE.dados[a.id]; return a.situacao === 'ativo' && d && d.nascimento && Number(d.nascimento.slice(5, 7)) - 1 === mes; })
+    .map(function(a){ var d = BASE.dados[a.id]; return { a: a, d: d, dia: Number(d.nascimento.slice(8, 10)), faz: ano - Number(d.nascimento.slice(0, 4)) }; })
+    .sort(function(x, y){ return x.dia - y.dia; });
+  var semData = BASE.alunos.filter(function(a){ var d = BASE.dados[a.id]; return a.situacao === 'ativo' && !(d && d.nascimento); }).length;
+  $('nvContagem').textContent = lista.length + ' aniversariante' + (lista.length === 1 ? '' : 's') + ' em ' + MESES[mes] + (semData ? ' · ' + semData + ' aluno' + (semData === 1 ? '' : 's') + ' ativo' + (semData === 1 ? '' : 's') + ' sem data de nascimento na ficha' : '');
+  $('nvLista').innerHTML = lista.length ? lista.map(function(x){
+    var ehHoje = mes === hoje.getMonth() && x.dia === hoje.getDate(), ts = turmasAtuais(x.a.id);
+    var msgTxt = 'Feliz aniversário, ' + _primeiro(x.a.nome) + '! Toda a equipe da Espresso English deseja um novo ano cheio de conquistas. Happy birthday! 🎉';
+    var fone = x.d.telefone, wa = fone ? '<a class="wa" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(fone, msgTxt)) + '">Parabéns</a>' : '';
+    return '<div class="linha-aluno" style="cursor:default">' + avatarHtml(x.a) + '<span class="meio"><b>' + String(x.dia).padStart(2, '0') + ' · ' + esc(x.a.nome) + '</b>' +
+      '<span>' + (ehHoje ? '<b style="display:inline;color:var(--salmao)">Hoje!</b> ' : '') + 'Faz ' + x.faz + ' anos' + (ts.length ? ' · ' + esc(turmaRotulo(ts[0])) : '') + '</span></span>' + wa + '</div>';
+  }).join('') : '<div class="vazio">Ninguém faz aniversário em ' + MESES[mes] + '.</div>';
+}
+
+/* ---------- saude do sistema ---------- */
+async function carregarSaude(){
+  $('saudeCorpo').innerHTML = 'Conferindo...';
+  var q = await Promise.all([ sb.rpc('saude_sistema'), carregarBase(true) ]);
+  var s = (q[0] && q[0].data) || {}, b = q[1];
+  var agora = Date.now(), bat = s.ultima_batida ? new Date(s.ultima_batida) : null, bk = s.ultimo_backup ? new Date(s.ultimo_backup) : null;
+  var batOk = bat && (agora - bat) < 36 * 3600e3, bkOk = bk && (agora - bk) < 8 * 86400e3;
+  var ativos = b ? b.alunos.filter(function(a){ return a.situacao === 'ativo'; }).length : '?';
+  var turmas = b ? Object.keys(b.turmas).filter(function(k){ return b.turmas[k].status === 'ativa'; }).length : '?';
+  $('saudeCorpo').innerHTML = '<dl class="dl">' +
+    '<dt>Banco novo</dt><dd><span class="saude-ok">respondendo</span></dd>' +
+    '<dt>Batida diária</dt><dd>' + (bat ? '<span class="' + (batOk ? 'saude-ok' : 'saude-alerta') + '">' + dataBr(bat) + '</span>' : '<span class="saude-alerta">ainda não rodou</span>') +
+      (batOk ? '' : '<br><span style="font-size:13px;color:var(--cinza)">No Apps Script, rode testarSupabase() e depois instalarGatilhos().</span>') + '</dd>' +
+    '<dt>Último backup</dt><dd>' + (bk ? '<span class="' + (bkOk ? 'saude-ok' : 'saude-alerta') + '">' + dataBr(bk) + '</span>' : '<span class="saude-alerta">ainda não rodou</span>') +
+      '<br><span style="font-size:13px;color:var(--cinza)">Todo domingo às 3h, na pasta Backups Supabase do Drive.</span></dd>' +
+    '<dt>Alunos ativos</dt><dd>' + ativos + '</dd><dt>Turmas ativas</dt><dd>' + turmas + '</dd>' +
+    '<dt>Versão</dt><dd>' + esc(document.querySelector('meta[name=app-versao]').content) + '</dd></dl>';
+}
+
+/* ---------- fotos na folha de presenca (teacher ve as dos alunos dele) ---------- */
+async function fotosDaFolha(alunos){
+  var ids = (alunos || []).map(function(a){ return a.id; }).filter(function(id){ return !(id in FOTOS); });
+  if (!ids.length) return;
+  var r = await sb.from('alunos').select('id,foto_caminho').in('id', ids);
+  if (r.error) return;
+  var com = (r.data || []).filter(function(a){ return a.foto_caminho; });
+  ids.forEach(function(id){ if (!com.some(function(a){ return a.id === id; })) FOTOS[id] = null; });
+  await carregarFotos(com);
+  if (folhaAtual) desenharAlunos();
+}
 
 /* ---------- INICIO ---------- */
 sb.auth.onAuthStateChange(function(evento){
