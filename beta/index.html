@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.1">
+<meta name="app-versao" content="6.0.0-beta.3">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -106,6 +106,76 @@ details.historico{margin-top:16px}
 details.historico summary{cursor:pointer;font-weight:500;color:var(--verde-escuro);padding:8px 0;min-height:44px;display:flex;align-items:center}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--carvao);color:var(--branco);padding:12px 16px;border-radius:10px;font-size:14px;z-index:50;max-width:calc(100% - 32px);box-shadow:var(--sombra)}
 .toast.erro{background:var(--erro)}
+
+/* ---------- ABAS ---------- */
+.abas{display:flex;gap:6px;margin:0 0 14px;background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:4px}
+.abas button{flex:1;min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:15px;color:var(--cinza);cursor:pointer}
+.abas button.on{background:var(--verde-escuro);color:var(--branco)}
+.faixa-teste{background:#FFF7E0;border:1px solid #F0DCA0;color:#6B5310;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;margin-bottom:12px}
+.faixa-cal{background:#EEF2F0;border:1px solid #D3DED7;color:#3E5A4B;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;margin-bottom:12px}
+
+/* ---------- PRESENCA ---------- */
+#painelPresenca{max-width:860px;margin:0 auto}
+.barra-dia{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.barra-dia .seta{width:44px;height:44px;border-radius:10px;border:1px solid #CFCBC2;background:var(--branco);font-size:18px;cursor:pointer}
+.barra-dia input[type=date]{height:44px;border:1px solid #CFCBC2;border-radius:10px;padding:0 10px;font-size:16px;background:var(--branco);flex:1;min-width:150px}
+.barra-dia .hoje{height:44px;border-radius:10px;border:1px solid #CFCBC2;background:var(--branco);padding:0 14px;font-weight:600;cursor:pointer}
+.chk-todas{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--cinza);min-height:44px}
+.chk-todas input{width:20px;height:20px}
+.titulo-dia{font-size:15px;font-weight:600;margin:4px 0 10px;color:var(--carvao)}
+.turma-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:14px;box-shadow:var(--sombra);cursor:pointer;margin-bottom:10px;min-height:72px}
+.turma-card:hover{border-color:#C9D5CE}
+.turma-card .hora{font-size:18px;font-weight:700;color:var(--verde-escuro);min-width:58px}
+.turma-card .meio{flex:1;min-width:0}
+.turma-card .meio b{display:block;font-size:15px}
+.turma-card .meio span{font-size:13px;color:var(--cinza)}
+.estado{font-size:12px;font-weight:600;border-radius:8px;padding:4px 9px;white-space:nowrap}
+.estado.pend{background:#FCEFEA;color:#8E3A2C}
+.estado.ok{background:#E8F1EA;color:#2F5E41}
+.estado.canc{background:#EEF0F2;color:#55606B}
+.btn-outra{margin-top:4px}
+
+/* folha da turma */
+.folha{position:fixed;inset:0;z-index:20;background:var(--perola);overflow:auto;-webkit-overflow-scrolling:touch}
+.folha-topo{position:sticky;top:0;z-index:2;background:var(--verde-escuro);color:var(--branco);display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.folha-topo .voltar{width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.folha-topo .tt{flex:1;min-width:0}
+.folha-topo .tt b{display:block;font-size:16px}
+.folha-topo .tt span{font-size:12px;opacity:.85}
+.folha-corpo{max-width:720px;margin:0 auto;padding:14px 14px 120px}
+.atalhos{display:flex;gap:8px;margin-bottom:10px}
+.atalhos button{flex:1;min-height:40px;border-radius:9px;border:1px solid #CFCBC2;background:var(--branco);font-size:13px;font-weight:600;cursor:pointer}
+.aluno-linha{display:flex;align-items:center;gap:10px;background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:10px 10px 10px 14px;margin-bottom:8px}
+.aluno-linha .nm{flex:1;min-width:0;font-weight:500;font-size:15px;line-height:1.3}
+.aluno-linha .nm small{display:block;font-size:12px;font-weight:500;color:#8E3A2C}
+.pfr{display:flex;gap:6px}
+.pfr button{width:52px;height:52px;border-radius:12px;border:2px solid #D6D2C9;background:var(--branco);font-size:17px;font-weight:700;color:var(--cinza);cursor:pointer}
+.pfr button.on.P{background:#3F7A56;border-color:#3F7A56;color:#fff}
+.pfr button.on.F{background:#C1503D;border-color:#C1503D;color:#fff}
+.pfr button.on.R{background:#C79A2B;border-color:#C79A2B;color:#fff}
+.legenda{font-size:12px;color:var(--cinza);margin:2px 0 14px;line-height:1.5}
+.bloco{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px;margin:12px 0}
+.bloco h3{margin:0 0 10px;font-size:14px}
+.bloco textarea{width:100%;min-height:72px;border:1px solid #CFCBC2;border-radius:8px;padding:10px 12px;font-size:16px;resize:vertical;font-family:inherit}
+.bloco .campo{margin-bottom:10px}
+.cancelada{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px}
+.cancelada input{width:22px;height:22px}
+.rodape-salvar{position:fixed;left:0;right:0;bottom:0;z-index:3;background:rgba(245,244,240,.96);border-top:1px solid var(--linha);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.rodape-salvar .dentro{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.rodape-salvar .resumo{flex:1;font-size:13px;color:var(--cinza);line-height:1.35}
+.rodape-salvar .btn{width:auto;min-width:170px}
+.pagamento{border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.pagamento.sim{background:#E8F1EA;color:#2F5E41}
+.pagamento.nao{background:#EEF0F2;color:#4C5661}
+
+/* pergunta */
+.fundo-pergunta{position:fixed;inset:0;z-index:40;background:rgba(43,46,44,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media (min-width:600px){ .fundo-pergunta{align-items:center} }
+.pergunta{background:var(--branco);border-radius:16px;padding:20px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.pergunta h3{margin:0 0 6px;font-size:18px}
+.pergunta p{margin:0 0 16px;color:var(--cinza);font-size:14px;line-height:1.45}
+.pergunta .duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pergunta .cancelar{margin-top:10px;width:100%;background:none;border:0;color:var(--cinza);min-height:40px;cursor:pointer}
 
 @media (max-width:520px){
   .membro{flex-wrap:wrap}
@@ -213,9 +283,30 @@ details.historico summary{cursor:pointer;font-weight:500;color:var(--verde-escur
       <span><b id="avisoTexto">Novo acesso aguardando perfil</b><span>Toque para escolher o perfil</span></span>
     </button>
 
+    <nav class="abas" id="abas" hidden>
+      <button data-aba="presenca" class="on">Presença</button>
+      <button data-aba="equipe">Equipe</button>
+    </nav>
+
     <div class="boas-vindas" id="boasVindas">
       <h2 id="bvTitulo">Olá!</h2>
       <p id="bvTexto"></p>
+    </div>
+
+    <!-- 6.0.0-beta.2: presenca -->
+    <div id="painelPresenca" hidden>
+      <div class="faixa-teste"><b>Versão de teste.</b> Pode lançar à vontade: tudo o que for lançado aqui antes da virada (07/01) é apagado. A presença oficial continua no app de sempre.</div>
+      <div class="barra-dia">
+        <button class="seta" id="diaAntes" aria-label="Dia anterior">‹</button>
+        <input type="date" id="diaData" aria-label="Data">
+        <button class="seta" id="diaDepois" aria-label="Próximo dia">›</button>
+        <button class="hoje" id="diaHoje">Hoje</button>
+      </div>
+      <label class="chk-todas" id="boxTodas" hidden><input type="checkbox" id="chkTodas"> Ver as turmas de todos os teachers</label>
+      <div id="faixaCal" class="faixa-cal" hidden></div>
+      <div class="titulo-dia" id="tituloDia"></div>
+      <div id="listaTurmasDia"></div>
+      <button class="btn btn-claro btn-outra" id="btnOutraTurma">Lançar outra turma neste dia</button>
     </div>
 
     <div id="painelAcessos" hidden>
@@ -232,6 +323,45 @@ details.historico summary{cursor:pointer;font-weight:500;color:var(--verde-escur
     </div>
   </main>
 </section>
+
+<!-- folha da turma -->
+<div class="folha" id="folha" hidden>
+  <header class="folha-topo">
+    <button class="voltar" id="folhaVoltar" aria-label="Voltar">‹</button>
+    <div class="tt"><b id="folhaTitulo"></b><span id="folhaSub"></span></div>
+  </header>
+  <div class="folha-corpo">
+    <div class="atalhos"><button id="todosP">Todos presentes</button><button id="limparTodos">Limpar</button></div>
+    <div id="folhaAlunos"></div>
+    <div class="legenda"><b>P</b> presente · <b>F</b> faltou · <b>R</b> remarcou (avisou com 12h ou mais, tem reposição). Toque de novo para desmarcar.</div>
+    <div class="bloco" id="blocoCancelada">
+      <label class="cancelada"><input type="checkbox" id="folhaCancelada"> Aula cancelada com aviso (não conta na folha)</label>
+    </div>
+    <div class="faixa-cal" id="folhaAvisoCanc" hidden>A gestão marcou esta aula como cancelada. Se ela aconteceu, fale com o Felipe.</div>
+    <div class="bloco" id="blocoConteudo">
+      <div class="campo"><label for="folhaDuracao">Duração</label>
+        <select id="folhaDuracao"><option value="0.5">30 min</option><option value="1">1h</option><option value="1.5">1h30</option><option value="2">2h</option><option value="2.5">2h30</option><option value="3">3h</option></select></div>
+      <div class="campo"><label for="folhaComentario">O que foi dado na aula</label><textarea id="folhaComentario" placeholder="Ex.: Unit 5, Present Perfect, listening p. 42"></textarea></div>
+      <div class="campo"><label for="folhaHomework">Homework</label><textarea id="folhaHomework" placeholder="Ex.: Workbook p. 30, ex. 1 a 4"></textarea></div>
+    </div>
+    <div id="folhaPagamento"></div>
+  </div>
+  <div class="rodape-salvar"><div class="dentro">
+    <div class="resumo" id="folhaResumo"></div>
+    <button class="btn btn-principal" id="folhaSalvar">Salvar presença</button>
+  </div></div>
+</div>
+
+<!-- pergunta (aviso de falta, escolher turma) -->
+<div class="fundo-pergunta" id="pergunta" hidden>
+  <div class="pergunta" role="dialog" aria-modal="true">
+    <h3 id="pergTitulo"></h3>
+    <p id="pergTexto"></p>
+    <div id="pergCorpo"></div>
+    <div class="duas" id="pergBotoes"><button class="btn btn-claro" id="pergNao">Não</button><button class="btn btn-principal" id="pergSim">Sim</button></div>
+    <button class="cancelar" id="pergCancelar">Cancelar</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" hidden></div>
 
@@ -271,6 +401,7 @@ function traduzErro(e){
   if (/Password should be|weak/i.test(m)) return 'Senha fraca. Use pelo menos 8 caracteres, misturando letras e números.';
   if (/provider is not enabled|Unsupported provider/i.test(m)) return 'O login com Google ainda não foi ativado. Use e-mail e senha por enquanto.';
   if (/Failed to fetch|NetworkError|network/i.test(m)) return 'Sem conexão com a internet. Confira o sinal e tente de novo.';
+  if (/Sem acesso/i.test(m)) return 'Seu acesso não está liberado para isso.';
   return m;
 }
 
@@ -388,10 +519,29 @@ function abrirApp(){
     ? 'Esta é a versão de teste do novo AttendancePlus. Aqui você libera quem cria conta e define o perfil de cada um.'
     : 'Seu acesso está liberado como ' + (PERFIS[acesso.perfil] || acesso.perfil) + '. Esta é a versão de teste: as telas de presença e alunos chegam nas próximas atualizações. Por enquanto, continue usando o app de sempre.';
   mostrarTela('telaApp');
-  $('painelAcessos').hidden = acesso.perfil !== 'admin';
+  var lanca = acesso.perfil === 'admin' || acesso.perfil === 'socio' || acesso.perfil === 'professor';
+  $('abas').hidden = acesso.perfil !== 'admin';
   $('avisoAdmin').hidden = true;
+  $('boxTodas').hidden = !(acesso.perfil === 'admin' || acesso.perfil === 'socio');
+  if (acesso.perfil === 'socio') $('chkTodas').checked = true;
+  if (lanca) {
+    $('boasVindas').hidden = true;
+    irAba('presenca');
+  } else {
+    $('boasVindas').hidden = false;
+    $('bvTexto').textContent = 'Seu acesso está liberado como ' + (PERFIS[acesso.perfil] || acesso.perfil) + '. As telas da recepção chegam durante o recesso. Por enquanto, continue usando o app de sempre.';
+    $('painelPresenca').hidden = true; $('painelAcessos').hidden = true;
+  }
   if (acesso.perfil === 'admin') carregarAcessos();
 }
+
+function irAba(a){
+  document.querySelectorAll('#abas button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-aba') === a); });
+  $('painelPresenca').hidden = a !== 'presenca';
+  $('painelAcessos').hidden = a !== 'equipe';
+  if (a === 'presenca') carregarDia();
+}
+document.querySelectorAll('#abas button').forEach(function(b){ b.addEventListener('click', function(){ irAba(b.getAttribute('data-aba')); }); });
 
 /* ---------- PAINEL DO ADMIN ---------- */
 var equipe = [];
@@ -535,6 +685,209 @@ async function conferirAviso(){
 }
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) conferirAviso(); });
 setInterval(conferirAviso, 120000);
+
+/* ======================= PRESENCA (6.0.0-beta.2) =======================
+   Regras do Felipe (03 e 04/12/2026), as mesmas do app atual:
+   - F pergunta "o aluno avisou?". Avisou com 12h ou mais vira R (reposicao);
+     com menos de 12h fica F com "avisou" (sem reposicao).
+   - O banco decide quanto a aula conta para a folha (regra_pagamento).
+   - Teacher so ve e lanca as turmas dele; admin e socia veem todas.
+========================================================================= */
+var DIAS = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+var diaAtual = hojeIso();
+var folhaAtual = null;     // { turma, data, marcas: {aluno_id: {status, avisou}} }
+/* Pagamento e cancelamento sao administrativos (Felipe, 15/12): so admin e socia veem. */
+function eGestao(){ return !!acesso && (acesso.perfil === 'admin' || acesso.perfil === 'socio'); }
+
+function hojeIso(){ return new Date().toLocaleDateString('sv-SE'); }
+function somaDia(iso, n){ var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toLocaleDateString('sv-SE'); }
+function diaBr(iso){ var d = new Date(iso + 'T12:00:00');
+  return DIAS[d.getDay()] + ', ' + d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' }); }
+function horasTxt(h){ h = Number(h) || 0; var i = Math.floor(h), m = Math.round((h - i) * 60);
+  if (!i) return m + 'min'; return i + 'h' + (m ? m : ''); }
+
+$('diaData').addEventListener('change', function(){ if (this.value) { diaAtual = this.value; carregarDia(); } });
+$('diaAntes').addEventListener('click', function(){ diaAtual = somaDia(diaAtual, -1); carregarDia(); });
+$('diaDepois').addEventListener('click', function(){ diaAtual = somaDia(diaAtual, 1); carregarDia(); });
+$('diaHoje').addEventListener('click', function(){ diaAtual = hojeIso(); carregarDia(); });
+$('chkTodas').addEventListener('change', carregarDia);
+
+var turmasDoDia = [];
+async function carregarDia(){
+  $('diaData').value = diaAtual;
+  $('diaDepois').disabled = diaAtual >= hojeIso();
+  $('tituloDia').textContent = diaBr(diaAtual) + (diaAtual === hojeIso() ? ' (hoje)' : '');
+  $('listaTurmasDia').innerHTML = '<div class="vazio">Carregando as turmas...</div>';
+  var r = await sb.rpc('aulas_do_dia', { p_data: diaAtual, p_todas: $('chkTodas').checked });
+  if (r.error) { $('listaTurmasDia').innerHTML = ''; return toast(traduzErro(r.error), true); }
+  var d = r.data || {};
+  turmasDoDia = d.turmas || [];
+  var cal = d.calendario;
+  $('faixaCal').hidden = !(cal && cal.tem_aula === false);
+  if (cal && cal.tem_aula === false) $('faixaCal').innerHTML = '<b>' + esc(cal.motivo) + '.</b> Pelo calendário não tem aula neste dia. Se lançar, a aula fica marcada como fora do calendário.';
+  $('listaTurmasDia').innerHTML = turmasDoDia.length ? turmasDoDia.map(cartaoTurma).join('')
+    : '<div class="vazio">Nenhuma turma ' + ($('chkTodas').checked ? '' : 'sua ') + 'tem aula neste dia da semana.</div>';
+  document.querySelectorAll('.turma-card').forEach(function(b){
+    b.addEventListener('click', function(){ var t = turmasDoDia.find(function(x){ return String(x.turma_id) === b.getAttribute('data-t'); }); abrirFolha(t, diaAtual); });
+  });
+}
+
+function estadoDaTurma(t){
+  if (!t.aula) return '<span class="estado pend">Pendente</span>';
+  if (t.aula.situacao === 'cancelada_com_aviso') return '<span class="estado canc">Cancelada</span>';
+  var p = t.aula.pagamento;
+  if (!p || !eGestao()) return '<span class="estado ok">Lançada</span>';
+  return '<span class="estado ok">Lançada' + (p.paga ? ' · ' + horasTxt(p.horas) : ' · não conta') + '</span>';
+}
+function cartaoTurma(t){
+  var n = (t.alunos || []).length;
+  return '<button class="turma-card" data-t="' + t.turma_id + '">' +
+    '<span class="hora">' + esc(t.horario) + '</span>' +
+    '<span class="meio"><b>Turma ' + esc(t.codigo) + ' · ' + esc(t.nivel) + '</b>' +
+    '<span>' + n + ' aluno' + (n === 1 ? '' : 's') + (t.minha ? '' : ' · ' + esc(t.professor)) + (t.fora_do_dia ? ' · fora do dia de sempre' : '') + '</span></span>' +
+    estadoDaTurma(t) + '</button>';
+}
+
+/* --- lancar turma fora do dia (remarcacao de horario) --- */
+$('btnOutraTurma').addEventListener('click', async function(){
+  var r = await sb.rpc('minhas_turmas');
+  if (r.error) return toast(traduzErro(r.error), true);
+  var lista = r.data || [];
+  if (!lista.length) return toast('Nenhuma turma ativa para você.', true);
+  var esc1 = await perguntar('Qual turma teve aula em ' + diaBr(diaAtual) + '?', 'Use quando a aula aconteceu fora do dia de sempre.',
+    '<div class="campo"><select id="pergSel">' + lista.map(function(t){
+      return '<option value="' + t.turma_id + '">Turma ' + esc(t.codigo) + ' · ' + esc(t.nivel) + ' · ' + esc((t.dias || []).join('/')) + ' ' + esc(t.horario) + (t.minha ? '' : ' · ' + esc(t.professor)) + '</option>';
+    }).join('') + '</select></div>', 'Abrir', null, function(){ return $('pergSel').value; });
+  if (!esc1) return;
+  var a = await sb.rpc('aula_da_turma', { p_turma: Number(esc1), p_data: diaAtual });
+  if (a.error) return toast(traduzErro(a.error), true);
+  abrirFolha(a.data, diaAtual);
+});
+
+/* --- pergunta (Sim / Nao / Cancelar). Devolve true, false ou null --- */
+function perguntar(titulo, texto, corpo, rotSim, rotNao, lerValor){
+  return new Promise(function(res){
+    $('pergTitulo').textContent = titulo; $('pergTexto').textContent = texto || '';
+    $('pergTexto').hidden = !texto;
+    $('pergCorpo').innerHTML = corpo || '';
+    $('pergSim').textContent = rotSim || 'Sim'; $('pergNao').textContent = rotNao || 'Não';
+    $('pergNao').hidden = rotNao === null;
+    $('pergunta').hidden = false;
+    function fim(v){ $('pergunta').hidden = true; $('pergSim').onclick = $('pergNao').onclick = $('pergCancelar').onclick = null; res(v); }
+    $('pergSim').onclick = function(){ fim(lerValor ? lerValor() : true); };
+    $('pergNao').onclick = function(){ fim(lerValor ? null : false); };
+    $('pergCancelar').onclick = function(){ fim(null); };
+    setTimeout(function(){ $('pergSim').focus(); }, 30);
+  });
+}
+
+/* --- folha da turma --- */
+function abrirFolha(t, data){
+  if (!t) return;
+  folhaAtual = { turma: t, data: data, marcas: {} };
+  (t.alunos || []).forEach(function(a){ if (a.status) folhaAtual.marcas[a.id] = { status: a.status, avisou: !!a.avisou }; });
+  $('folhaTitulo').textContent = 'Turma ' + t.codigo + ' · ' + t.nivel;
+  $('folhaSub').textContent = diaBr(data) + ' · ' + t.horario + (t.minha ? '' : ' · ' + t.professor);
+  var aula = t.aula;
+  $('folhaCancelada').checked = !!(aula && aula.situacao === 'cancelada_com_aviso');
+  $('folhaDuracao').value = String(Number(aula ? aula.duracao : t.duracao_padrao) || 1);
+  if (!$('folhaDuracao').value) $('folhaDuracao').value = '1';
+  $('folhaComentario').value = aula && aula.comentario || '';
+  $('folhaHomework').value = aula && aula.homework || '';
+  var gest = eGestao(), cancGestao = !gest && !!(aula && aula.situacao === 'cancelada_com_aviso');
+  $('blocoCancelada').hidden = !gest;
+  $('folhaAvisoCanc').hidden = !cancGestao;
+  $('folhaSalvar').hidden = cancGestao;
+  $('folhaPagamento').innerHTML = gest && aula && aula.pagamento ? caixaPagamento(aula.pagamento, true) : '';
+  $('folhaSalvar').textContent = aula ? 'Salvar alterações' : 'Salvar presença';
+  desenharAlunos();
+  $('folha').hidden = false; $('folha').scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+function fecharFolha(){ $('folha').hidden = true; document.body.style.overflow = ''; folhaAtual = null; }
+$('folhaVoltar').addEventListener('click', fecharFolha);
+
+function desenharAlunos(){
+  var t = folhaAtual.turma, canc = $('folhaCancelada').checked;
+  var al = t.alunos || [];
+  $('folhaAlunos').innerHTML = al.length ? al.map(function(a){
+    var m = folhaAtual.marcas[a.id] || {};
+    return '<div class="aluno-linha" data-a="' + a.id + '"><div class="nm">' + esc(a.nome) +
+      (m.status === 'F' && m.avisou ? '<small>Avisou (menos de 12h)</small>' : '') +
+      (m.status === 'R' ? '<small style="color:#8A6A12">Remarcou · tem reposição</small>' : '') + '</div>' +
+      '<div class="pfr">' + ['P','F','R'].map(function(s){
+        return '<button class="' + s + (m.status === s ? ' on' : '') + '" data-s="' + s + '"' + (canc ? ' disabled' : '') + ' aria-label="' + s + ' para ' + esc(a.nome) + '">' + s + '</button>';
+      }).join('') + '</div></div>';
+  }).join('') : '<div class="vazio">Esta turma não tem alunos nesta data.</div>';
+  document.querySelectorAll('.aluno-linha .pfr button').forEach(function(b){
+    b.addEventListener('click', function(){ marcar(Number(b.closest('.aluno-linha').getAttribute('data-a')), b.getAttribute('data-s')); });
+  });
+  $('folhaAlunos').style.opacity = canc ? .45 : 1;
+  $('blocoConteudo').hidden = canc;
+  atualizarResumo();
+}
+
+async function marcar(alunoId, s){
+  var atual = folhaAtual.marcas[alunoId];
+  if (atual && atual.status === s) { delete folhaAtual.marcas[alunoId]; return desenharAlunos(); }
+  if (s === 'F') {
+    var nome = (folhaAtual.turma.alunos.find(function(a){ return a.id === alunoId; }) || {}).nome || '';
+    var avisou = await perguntar('O aluno avisou que faltaria?', _primeiro(nome) + ' faltou nesta aula.', '', 'Sim, avisou', 'Não avisou');
+    if (avisou === null) return;
+    if (avisou) {
+      var cedo = await perguntar('Avisou com 12h ou mais de antecedência?', 'Com 12h ou mais vira remarcação (R) e o aluno tem direito a reposição. Com menos, fica falta avisada, sem reposição.', '', 'Sim, 12h ou mais', 'Menos de 12h');
+      if (cedo === null) return;
+      folhaAtual.marcas[alunoId] = cedo ? { status: 'R', avisou: false } : { status: 'F', avisou: true };
+    } else folhaAtual.marcas[alunoId] = { status: 'F', avisou: false };
+  } else folhaAtual.marcas[alunoId] = { status: s, avisou: false };
+  desenharAlunos();
+}
+function _primeiro(n){ return String(n || '').trim().split(/\s+/)[0]; }
+
+$('todosP').addEventListener('click', function(){
+  (folhaAtual.turma.alunos || []).forEach(function(a){ if (!folhaAtual.marcas[a.id]) folhaAtual.marcas[a.id] = { status: 'P', avisou: false }; });
+  desenharAlunos();
+});
+$('limparTodos').addEventListener('click', function(){ folhaAtual.marcas = {}; desenharAlunos(); });
+$('folhaCancelada').addEventListener('change', desenharAlunos);
+
+function atualizarResumo(){
+  var t = folhaAtual.turma, al = t.alunos || [], c = { P: 0, F: 0, R: 0 }, falta = 0;
+  al.forEach(function(a){ var m = folhaAtual.marcas[a.id]; if (m) c[m.status]++; else falta++; });
+  $('folhaResumo').innerHTML = $('folhaCancelada').checked ? 'Aula cancelada com aviso'
+    : c.P + ' presente' + (c.P === 1 ? '' : 's') + ' · ' + c.F + ' falta' + (c.F === 1 ? '' : 's') + ' · ' + c.R + ' remarc.' +
+      (falta ? '<br><b style="color:#8E3A2C">' + falta + ' sem marcar</b>' : '');
+}
+
+function caixaPagamento(p, salvo){
+  return '<div class="pagamento ' + (p.paga ? 'sim' : 'nao') + '">' + (salvo ? 'Na folha: ' : '') +
+    (p.paga ? '<b>conta ' + horasTxt(p.horas) + '</b>' : '<b>não conta</b>') + ' (' + esc(p.motivo) + ')</div>';
+}
+
+$('folhaSalvar').addEventListener('click', async function(){
+  var t = folhaAtual.turma, canc = $('folhaCancelada').checked;
+  var al = t.alunos || [];
+  var semMarca = al.filter(function(a){ return !folhaAtual.marcas[a.id]; });
+  if (!canc && semMarca.length) {
+    var seguir = await perguntar('Falta marcar ' + semMarca.length + ' aluno' + (semMarca.length > 1 ? 's' : ''),
+      semMarca.map(function(a){ return a.nome; }).join(', ') + '. Quem ficar sem marcação não entra na presença desta aula.', '', 'Salvar assim', 'Voltar e marcar');
+    if (!seguir) return;
+  }
+  var pres = Object.keys(folhaAtual.marcas).map(function(k){
+    var m = folhaAtual.marcas[k]; return { aluno_id: Number(k), status: m.status, avisou: !!m.avisou };
+  });
+  var b = this; b.disabled = true; b.textContent = 'Salvando...';
+  var r = await sb.rpc('salvar_aula', {
+    p_turma: t.turma_id, p_data: folhaAtual.data, p_duracao: Number($('folhaDuracao').value), p_presencas: pres,
+    p_situacao: canc ? 'cancelada_com_aviso' : 'dada', p_comentario: $('folhaComentario').value, p_homework: $('folhaHomework').value });
+  b.disabled = false; b.textContent = 'Salvar alterações';
+  if (r.error) return toast(traduzErro(r.error), true);
+  var p = r.data && r.data.pagamento;
+  if (!eGestao()) p = null;
+  $('folhaPagamento').innerHTML = p ? caixaPagamento(p, true) : '';
+  toast('Presença salva' + (p ? (p.paga ? ': conta ' + horasTxt(p.horas) + ' na folha.' : ': não conta na folha.') : '.'));
+  setTimeout(function(){ fecharFolha(); carregarDia(); }, 900);
+});
 
 /* ---------- INICIO ---------- */
 sb.auth.onAuthStateChange(function(evento){
