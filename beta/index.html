@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.6">
+<meta name="app-versao" content="6.0.0-beta.7">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -274,6 +274,21 @@ div.turma-card{cursor:pointer}
 .nivel-tag.A1,.nivel-tag.A2{background:#E8F1EA;color:#2F5E41}.nivel-tag.B1,.nivel-tag.B2{background:#E3ECF3;color:#2D4E66}.nivel-tag.C1,.nivel-tag.C2{background:#F1E8F3;color:#5E2F66}
 #painelAlunos .busca select{flex:1 1 140px}
 @media (max-width:700px){ #painelAlunos .busca input{flex-basis:100%} }
+/* pergunte ao sistema */
+.pergunte{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;margin-bottom:12px;box-shadow:var(--sombra)}
+.pergunte>label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.pergunte .linha{display:flex;gap:8px}
+.pergunte .linha input{flex:1;min-width:0;height:46px;border:1px solid #CFCBC2;border-radius:10px;padding:0 12px;font-size:16px}
+.pergunte .linha .btn{width:auto;min-width:110px}
+.pg-item{border-top:1px solid var(--linha);padding:12px 0 2px;margin-top:10px}
+.pg-item:first-child{margin-top:12px}
+.pg-tt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pg-item p{margin:6px 0 8px;font-size:14px;line-height:1.45;color:var(--carvao)}
+.pg-item .pg-nota{color:var(--cinza);font-size:13px}
+.pg-btn{width:auto;min-height:40px;margin-bottom:6px}
+.pg-faq{background:#F7FAF8;border:1px solid #E0EAE3;border-radius:10px;padding:10px 12px 4px}
+.pg-rodape{font-size:13px;color:var(--cinza);margin-top:10px}
+.pg-rodape .link{font-size:13px}
 </style>
 </head>
 <body>
@@ -367,6 +382,11 @@ div.turma-card{cursor:pointer}
 
     <!-- 6.0.0-beta.4: inicio com os cartoes do app -->
     <div id="painelInicio" class="painel" hidden>
+      <div class="pergunte" id="pergunteBox">
+        <label for="pgTexto">Pergunte ao sistema</label>
+        <div class="linha"><input type="search" id="pgTexto" placeholder="Ex.: como marco uma reposição?" autocomplete="off" enterkeyhint="search"><button class="btn btn-principal" id="pgIr">Perguntar</button></div>
+        <div id="pgRes"></div>
+      </div>
       <div id="progressoMig"></div>
       <div id="menuCards"></div>
     </div>
@@ -408,6 +428,16 @@ div.turma-card{cursor:pointer}
     </div>
 
     <!-- 6.0.0-beta.5: recepcao no dia a dia -->
+    <div id="painelSugestoes" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0" id="sgTitulo">Sugestões</h2>
+      <div class="busca"><button class="btn btn-principal" id="sgNova" style="width:auto">Nova sugestão</button></div>
+      <div class="chips" id="sgChips" hidden>
+        <button data-f="abertas" data-r="Abertas" class="on">Abertas</button><button data-f="feitas" data-r="Respondidas">Respondidas</button><button data-f="semresposta" data-r="Perguntas sem resposta">Perguntas sem resposta</button><button data-f="todas" data-r="Todas">Todas</button>
+      </div>
+      <div class="contagem" id="sgContagem"></div>
+      <div class="lista-2" id="sgLista"></div>
+    </div>
+
     <div id="painelPresencaDia" class="painel" hidden>
       <h2 class="secao" style="margin-top:0">Presença do dia</h2>
       <div class="barra-dia">
@@ -1111,6 +1141,7 @@ var CATALOGO = [
   { id: 'config', t: 'Configurações', d: 'Tempo de sessão, anos das listas e organização dos botões.', g: 'Administração', cap: 'config', fase: 4, st: 'fila' },
   { id: 'usuarios', t: 'Equipe e acessos', d: 'Libera quem cria conta e define o perfil de cada um.', g: 'Administração', so: 'admin', fase: 1, st: 'pronto', tela: 'equipe' },
   { id: 'senha', t: 'Trocar minha senha', d: 'Define uma senha nova para a sua entrada.', g: 'Minha conta', fase: 1, st: 'pronto', acao: 'trocarSenha' },
+  { id: 'sugestoes', t: 'Sugestões', d: 'Ideias de melhoria para o sistema e as respostas do Felipe.', g: 'Minha conta', fase: 1, st: 'pronto', tela: 'sugestoes', novo: true },
   { id: 'novidades', t: 'Novidades do app', d: 'O que mudou no sistema novo, versão por versão.', g: 'Minha conta', fase: 1, st: 'pronto', acao: 'verNovidades' },
 
   { id: 'prospectos', t: 'Prospectos', d: 'Quem procurou a escola e ainda não fechou.', g: 'Recepção', s: 'Novo aluno', cap: 'recepcao', fase: 4, st: 'fila' },
@@ -1141,6 +1172,7 @@ var CATALOGO = [
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.7', d: '16/12', itens: ['Pergunte ao sistema, no Início: escreva a dúvida e o sistema mostra o cartão que faz aquilo, quem faz ou em que fase chega.', 'Sugestões: quando o sistema não faz algo, registre como sugestão e acompanhe a resposta do Felipe.'] },
   { v: '6.0.0-beta.6', d: '16/12', itens: ['Nível do aluno ao lado do nome (na lista e na ficha) e filtro por nível na lista de alunos.'] },
   { v: '6.0.0-beta.5', d: '15/12', itens: ['Presença do dia: o que foi lançado e o que falta, por teacher, com o botão Cobrar (registra e abre o WhatsApp do teacher).', 'Reposição de aulas: pedido, encaixe em outra turma ou aula avulsa, limite de 4 remarcações no semestre e a lista de remarcadas sem reposição.', 'Na folha da turma aparecem os alunos que vêm repor, e o teacher vê as reposições avulsas dele no dia.', 'Calendário com datas da escola toda ou de algumas turmas.', 'Completar ficha e Editar dados na ficha do aluno.'] },
   { v: '6.0.0-beta.4', d: '15/12', itens: ['Início com os mesmos cartões do app de sempre, cada um com o seu status no sistema novo.', 'Aluno: lista com busca e filtros e a ficha completa, com foto.', 'Turmas, Aniversariantes, Saúde do sistema, Trocar minha senha e esta lista de novidades.', 'Na presença, a foto do aluno aparece ao lado do nome.'] },
@@ -1190,7 +1222,7 @@ function htmlCartao(c){
 
 function desenharProgresso(){
   if (!eGestao()) { $('progressoMig').innerHTML = ''; return; }
-  var unicos = CATALOGO.filter(function(c){ return !c.espelho; });
+  var unicos = CATALOGO.filter(function(c){ return !c.espelho && !c.novo; });
   var n = { pronto: 0, teste: 0, fila: 0 };
   unicos.forEach(function(c){ n[c.st]++; });
   var tot = unicos.length, pc = function(x){ return (100 * x / tot).toFixed(1) + '%'; };
@@ -1207,6 +1239,7 @@ function desenharProgresso(){
 
 function desenharMenu(qual){
   var html = '';
+  $('pergunteBox').hidden = qual === 'recepcao';
   if (qual === 'recepcao') {
     $('progressoMig').innerHTML = '';
     SUBS.forEach(function(s){
@@ -1252,7 +1285,7 @@ async function abrirCartao(id){
 /* ---------- navegacao (o botao voltar do celular funciona) ---------- */
 var PAINEIS = { inicio: 'painelInicio', recepcao: 'painelInicio', presenca: 'painelPresenca', equipe: 'painelAcessos',
                 alunos: 'painelAlunos', turmas: 'painelTurmas', niver: 'painelNiver', saude: 'painelSaude',
-                presencaDia: 'painelPresencaDia', reposicoes: 'painelReposicoes', calendario: 'painelCalendario', completar: 'painelCompletar' };
+                presencaDia: 'painelPresencaDia', reposicoes: 'painelReposicoes', calendario: 'painelCalendario', completar: 'painelCompletar', sugestoes: 'painelSugestoes' };
 var telaAtual = 'inicio';
 function irPara(t){ if (location.hash === '#/' + t) rotear(); else location.hash = '#/' + t; }
 function rotear(){
@@ -1286,6 +1319,7 @@ function mostrarPainel(t){
   else if (t === 'reposicoes') carregarReposicoes();
   else if (t === 'calendario') carregarCalendario();
   else if (t === 'completar') carregarCompletar();
+  else if (t === 'sugestoes') carregarSugestoes();
 }
 $('voltarInicio').addEventListener('click', function(){ irPara(this.getAttribute('data-vai') || 'inicio'); });
 
@@ -2067,6 +2101,206 @@ async function editarFicha(id, depois){
   BASE = null; await carregarBase();
   toast('Ficha salva.');
   if (depois) depois();
+}
+
+
+/* ======================= PERGUNTE AO SISTEMA (6.0.0-beta.7, fase 1 sem IA) =======================
+   Procura a pergunta nas palavras de cada cartao e nas respostas rapidas. Mostra o cartao que faz
+   aquilo (ou quem faz, ou em que fase chega). Sem resposta: oferece registrar como sugestao.
+   Toda pergunta enviada fica em perguntas_log (so a gestao le), para guiar a fase 2 com IA.
+================================================================================================= */
+var CHAVES = {
+  presenca: 'presenca chamada lancar lancamento marcar falta faltou faltas presente remarcou aula conteudo homework licao casa diario',
+  conversa: 'conversacao conversation conversa check-in avulsa terca quinta',
+  notas: 'nota notas checkpoint avaliar avaliacao habilidades speaking listening reading writing grammar vocabulario pronuncia fluencia',
+  assessment: 'assessment relatorio progresso boletim pdf lote semestral final enviar relatorios whatsapp mandar',
+  materiais: 'material materiais audio audios livro livros licao licoes apostila',
+  dashboard: 'painel dono receita faturamento ocupacao vagas ativos meta numeros indicadores quantos alunos',
+  fechamento: 'fechamento pagamento pagar salario horas folha valor hora recebe receber',
+  nivelamento: 'nivelamento teste nivel placement prova',
+  faltas: 'frequencia porcentagem assiduidade abaixo faltas',
+  freela: 'freelancer freela diaria cafeteria barista',
+  nr1: 'nr1 nr-1 assedio saude mental psicossocial',
+  config: 'configuracao configuracoes tempo sessao ajustes',
+  usuarios: 'usuario usuarios acesso acessos liberar conta equipe perfil permissao permissoes login funcionario funcionaria recepcionista pessoa',
+  senha: 'senha trocar mudar password',
+  novidades: 'novidades versao atualizacao mudou mudanca',
+  prospectos: 'prospecto prospectos interessado interessada lead contato procura procurou orcamento',
+  contratos: 'contrato contratos gerar assinar assinado matricula matricular documento novo aluno',
+  aluno: 'aluno alunos ficha cadastro cadastrar dados telefone cpf endereco foto fotos responsavel buscar procurar achar nivel lista',
+  ficha: 'completar ficha incompleta faltando dados nascimento editar corrigir alterar atualizar email',
+  turmas: 'turma turmas horario horarios dias ocupacao vaga vagas cheia sala',
+  relAluno: 'relatorio aluno historico',
+  niver: 'aniversario aniversarios aniversariante aniversariantes parabens',
+  renovacoes: 'renovacao renovacoes renovar vencimento vencer vence fim',
+  desligar: 'desligar desligamento saida tirar remover vencido',
+  exalunos: 'ex-aluno ex-alunos exaluno saiu sairam desistiu voltar retorno antigos',
+  presencaDia: 'presenca lancado lancou pendente pendentes cobrar cobranca hoje dia',
+  reposicoes: 'reposicao reposicoes repor remarcou remarcar remarcacao encaixe avulsa perdida viajou viagem limite',
+  calendario: 'calendario feriado feriados recesso ferias folga emenda',
+  panorama: 'panorama escola inteiro visao geral resumo',
+  afastamento: 'afastamento afastar pausa pausar trancar trancamento licenca',
+  baixa: 'baixa cancelar cancelamento encerrar rescisao desistencia multa',
+  recibo: 'recibo matricula material didatico',
+  mensalidade: 'recibo mensalidade mensalidades parcela parcelas boleto pix',
+  relAulas: 'relatorio aulas mensal dadas',
+  faltasSeguidas: 'seguidas seguido sumiu sumido ausente vezes',
+  valores: 'valores valor preco precos conferir',
+  avisar: 'aviso avisos avisar comunicado mensagem recado',
+  saude: 'saude backup banco conexao testar funcionando fora lento erro',
+  sugestoes: 'sugestao sugestoes ideia ideias melhoria melhorias pedido'
+};
+var RESPOSTAS = [
+  { q: 'Esqueci a senha', k: 'esqueci senha recuperar lembro entrar consigo', r: 'Na tela de entrada, toque em "Esqueci a senha" e informe o seu e-mail. Chega um link para criar uma senha nova. Já está dentro? Use o cartão Trocar minha senha.', ir: 'senha' },
+  { q: 'Alguém novo precisa entrar no sistema', k: 'acesso novo nova pessoa criar conta liberar entrar funcionario cadastrar login', r: 'A pessoa cria a conta na tela de entrada (Criar conta) com o e-mail dela. Depois o Felipe libera e escolhe o perfil no cartão Equipe e acessos.', ir: 'usuarios' },
+  { q: 'Aluno avisou que vai faltar', k: 'avisou faltar falta antecedencia 12h horas remarcar remarcacao aviso', r: 'Com 12h ou mais de antecedência, marque R na presença: vira remarcação e o aluno tem direito a reposição (até 4 por semestre). Com menos de 12h, marque F e responda que ele avisou: fica falta avisada, sem reposição.', ir: 'presenca' },
+  { q: 'Aluno de outra turma veio repor', k: 'outra turma repor reposicao encaixe veio aparece folha', r: 'Se a reposição foi agendada como encaixe na sua turma, o aluno aparece na folha da aula em "Vieram repor". Marque P ou F ali mesmo. Se ele não aparece, peça para a recepção registrar a reposição.', ir: 'reposicoes' },
+  { q: 'A aula não aconteceu', k: 'aula cancelada cancelar nao aconteceu teacher doente sem aula', r: 'Aula cancelada com aviso é marcada pela gestão, na folha da turma. Feriado ou recesso vai no Calendário, e a turma deixa de aparecer como pendente.', ir: 'calendario' },
+  { q: 'Colocar foto do aluno', k: 'foto fotos imagem tirar camera autorizacao', r: 'Na ficha do aluno (cartão Aluno), registre primeiro quem autorizou o uso da imagem. Depois aparece o botão para tirar ou escolher a foto.', ir: 'aluno' },
+  { q: 'Sistema novo ou app de sempre?', k: 'novo antigo sempre qual usar oficial virada migracao planilha beta', r: 'Até a virada (07/01) a presença oficial continua no app de sempre. O sistema novo está em teste: cada cartão mostra se já funciona aqui ou se ainda fica no app de sempre.' },
+  { q: 'Ver o nível do aluno', k: 'nivel niveis a1 a2 b1 b2 filtrar', r: 'Na lista de alunos (cartão Aluno), o nível aparece ao lado do nome, e dá para filtrar por nível. O nível vem da turma em que o aluno está.', ir: 'aluno' }
+];
+var PARADAS = ('a o as os e de da das do dos no na nos nas em um uma uns umas para pra pro por com sem que se como onde quando qual quais quem ' +
+  'eu meu minha meus minhas voce seu sua ele ela isso isto esse essa este esta tem ter ha fazer faco faz consigo posso pode podemos da dar ver vejo ' +
+  'sistema app aplicativo aqui la ja nao sim mais menos muito quero queria gostaria preciso saber existe tipo coisa alguma algum ao aos ou mas e e').split(' ');
+function normTxt(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9\s-]/g, ' '); }
+function raiz(w){ if (w.length > 5 && /oes$|aes$/.test(w)) return w.slice(0, -3) + 'ao'; if (w.length > 4 && /s$/.test(w)) return w.slice(0, -1); return w; }
+function tokens(t){ return normTxt(t).split(/\s+/).filter(function(w){ return w.length >= 2 && PARADAS.indexOf(w) < 0; }).map(raiz); }
+function casa(a, b){ return a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5)); }
+/* Palavras que aparecem em quase tudo valem pouco: sozinhas nao decidem a resposta. */
+var FRACAS = ['aluno', 'aula', 'turma', 'escola', 'teacher', 'professor', 'novo', 'nova', 'dia', 'mes', 'semana', 'hoje', 'lancar', 'ver', 'dado'];
+function pontuar(qt, campos){ // campos: [[tokens, peso], ...]
+  var total = 0;
+  qt.forEach(function(q){ var m = 0; campos.forEach(function(c){ if (c[1] > m && c[0].some(function(k){ return casa(q, k); })) m = c[1]; });
+    total += FRACAS.some(function(f){ return casa(q, f); }) ? m / 3 : m; });
+  return total;
+}
+var IDX_PERG = null;
+function indicePerg(){
+  if (IDX_PERG) return IDX_PERG;
+  IDX_PERG = {
+    cartoes: CATALOGO.filter(function(c){ return !c.espelho; }).map(function(c){ return { c: c, t: tokens(c.t), k: tokens(CHAVES[c.id] || ''), d: tokens(c.d) }; }),
+    resp: RESPOSTAS.map(function(r){ return { r: r, q: tokens(r.q), k: tokens(r.k) }; })
+  };
+  return IDX_PERG;
+}
+function responder(texto){
+  var qt = tokens(texto), ix = indicePerg();
+  if (!qt.length) return { cartoes: [], resp: [] };
+  var cs = ix.cartoes.map(function(x){ return { c: x.c, s: pontuar(qt, [[x.t, 3], [x.k, 2], [x.d, 1]]) }; }).filter(function(x){ return x.s >= 2; })
+    .sort(function(a, b){ return b.s - a.s; });
+  var rs = ix.resp.map(function(x){ return { r: x.r, s: pontuar(qt, [[x.q, 3], [x.k, 2]]) }; }).filter(function(x){ return x.s >= 3; })
+    .sort(function(a, b){ return b.s - a.s; });
+  var melhor = Math.max(cs.length ? cs[0].s : 0, rs.length ? rs[0].s : 0), corte = Math.max(2, melhor * 0.6);
+  cs = cs.filter(function(x){ return x.s >= corte; }).slice(0, 3);
+  rs = rs.filter(function(x){ return x.s >= Math.max(3, corte); }).slice(0, 2);
+  return { cartoes: cs.map(function(x){ return x.c; }), resp: rs.map(function(x){ return x.r; }) };
+}
+function quemFaz(c){
+  var cap = c.so || c.cap || '';
+  if (/recepcao/.test(cap)) return 'Quem faz isso é a recepção.';
+  if (/presenca|notas/.test(cap)) return 'Quem faz isso é o teacher da turma.';
+  return 'Isso é com a gestão (Felipe e Thaís).';
+}
+function blocoCartao(c){
+  var pode = podeCartao(c), acao;
+  if (!pode) acao = '<p class="pg-nota">' + quemFaz(c) + (c.st === 'fila' ? ' Por enquanto fica no app de sempre.' : '') + '</p>';
+  else if (c.st === 'fila') acao = '<p class="pg-nota">Ainda fica no app de sempre. Chega ao sistema novo na Fase ' + c.fase + ' (' + FASES[c.fase] + ').</p><button class="btn btn-claro pg-btn" data-velho="1">Abrir o app de sempre</button>';
+  else acao = '<button class="btn btn-principal pg-btn" data-abrir="' + c.id + '">Abrir ' + esc(c.t) + '</button>';
+  return '<div class="pg-item"><div class="pg-tt"><b>' + esc(c.t) + '</b>' + seloStatus(c) + '</div><p>' + esc(c.d) + '</p>' + acao + '</div>';
+}
+var ultimaPergunta = '';
+async function perguntarSistema(){
+  var texto = $('pgTexto').value.trim();
+  if (texto.length < 3) { $('pgRes').innerHTML = ''; return; }
+  ultimaPergunta = texto;
+  var r = responder(texto), achou = r.cartoes.length + r.resp.length > 0;
+  var h = r.resp.map(function(x){
+    var c = x.ir && CATALOGO.find(function(k){ return k.id === x.ir; });
+    var btn = c && podeCartao(c) && c.st !== 'fila' ? '<button class="btn btn-claro pg-btn" data-abrir="' + c.id + '">Abrir ' + esc(c.t) + '</button>' : '';
+    return '<div class="pg-item pg-faq"><div class="pg-tt"><b>' + esc(x.q) + '</b></div><p>' + esc(x.r) + '</p>' + btn + '</div>';
+  }).join('') + r.cartoes.filter(function(c){ return !r.resp.some(function(x){ return x.ir === c.id; }); }).map(blocoCartao).join('');
+  $('pgRes').innerHTML = (achou ? h : '<div class="pg-item"><b>Não encontrei isso no sistema.</b><p>Pode ser algo que ainda não existe. Registre como sugestão: o Felipe vê todas e responde.</p></div>') +
+    '<div class="pg-rodape">' + (achou ? 'Não era isso? ' : '') + '<button class="link" id="pgSugerir">' + (achou ? 'Sugerir como melhoria' : 'Registrar como sugestão') + '</button>' +
+    ' · <button class="link" id="pgLimpar">Limpar</button></div>';
+  document.querySelectorAll('#pgRes [data-abrir]').forEach(function(b){ b.addEventListener('click', function(){ abrirCartao(b.getAttribute('data-abrir')); }); });
+  document.querySelectorAll('#pgRes [data-velho]').forEach(function(b){ b.addEventListener('click', function(){ window.open(APP_ANTIGO, '_blank', 'noopener'); }); });
+  $('pgSugerir').addEventListener('click', function(){ novaSugestao(ultimaPergunta); });
+  $('pgLimpar').addEventListener('click', function(){ $('pgTexto').value = ''; $('pgRes').innerHTML = ''; $('pgTexto').focus(); });
+  try { await sb.from('perguntas_log').insert({ texto: texto.slice(0, 300), encontrou: achou, cartao: (r.cartoes[0] || {}).id || (r.resp[0] || {}).ir || null }); } catch (e) {}
+}
+$('pgIr').addEventListener('click', perguntarSistema);
+$('pgTexto').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); perguntarSistema(); } });
+
+async function novaSugestao(pergunta){
+  var v = await perguntar('Sugerir uma melhoria', 'Conte o que você queria que o sistema fizesse e em que situação isso ajudaria. O Felipe vê todas e responde aqui.',
+    '<div class="campo"><textarea id="sgTexto" rows="5" maxlength="2000" placeholder="Ex.: queria ver o nível do aluno ao lado do nome">' + esc(pergunta || '') + '</textarea></div>',
+    'Enviar sugestão', 'Cancelar', function(){ return { t: $('sgTexto').value.trim() }; });
+  if (!v) return;
+  if (v.t.length < 5) return toast('Escreva a sugestão com pelo menos 5 letras.', true);
+  var r = await sb.from('sugestoes').insert({ texto: v.t, pergunta: pergunta || null });
+  if (r.error) return toast(traduzErro(r.error), true);
+  toast('Sugestão enviada. Você acompanha a resposta no cartão Sugestões.');
+  if (telaAtual === 'sugestoes') carregarSugestoes();
+}
+
+/* ---------- tela Sugestoes ---------- */
+var SG_STATUS = { nova: 'Nova', planejada: 'Planejada', feita: 'Feita', nao_vamos: 'Não vamos fazer' };
+var SG_COR = { nova: 'pend', planejada: 'canc', feita: 'ok', nao_vamos: 'canc' };
+var filtroSg = 'abertas', SUGS = [], PLOG = [];
+document.querySelectorAll('#sgChips button').forEach(function(b){
+  b.addEventListener('click', function(){ filtroSg = b.getAttribute('data-f');
+    document.querySelectorAll('#sgChips button').forEach(function(x){ x.classList.toggle('on', x === b); }); desenharSugestoes(); });
+});
+$('sgNova').addEventListener('click', function(){ novaSugestao(''); });
+async function carregarSugestoes(){
+  $('sgTitulo').textContent = eGestao() ? 'Sugestões da equipe' : 'Minhas sugestões';
+  $('sgChips').hidden = !eGestao();
+  $('sgLista').innerHTML = '<div class="vazio">Carregando...</div>';
+  await carregarBase();
+  var q = await Promise.all([ sb.from('sugestoes').select('*').order('criado_em', { ascending: false }),
+    eGestao() ? sb.from('perguntas_log').select('*').eq('encontrou', false).order('criado_em', { ascending: false }).limit(60) : Promise.resolve({ data: [] }) ]);
+  if (q[0].error) return toast(traduzErro(q[0].error), true);
+  SUGS = q[0].data || []; PLOG = (q[1] && q[1].data) || [];
+  desenharSugestoes();
+}
+function desenharSugestoes(){
+  var nomeDe = function(id){ return (BASE && BASE.equipe[id]) || 'Alguém da equipe'; };
+  var conta = { abertas: SUGS.filter(function(s){ return s.status === 'nova' || s.status === 'planejada'; }).length,
+    feitas: SUGS.filter(function(s){ return s.status === 'feita' || s.status === 'nao_vamos'; }).length, semresposta: PLOG.length, todas: SUGS.length };
+  document.querySelectorAll('#sgChips button').forEach(function(b){ b.innerHTML = b.getAttribute('data-r') + ' <span style="opacity:.75">' + conta[b.getAttribute('data-f')] + '</span>'; });
+  if (eGestao() && filtroSg === 'semresposta') {
+    $('sgContagem').textContent = 'Perguntas feitas no "Pergunte ao sistema" que não encontraram nada (as 60 mais recentes).';
+    $('sgLista').innerHTML = PLOG.length ? PLOG.map(function(p){
+      return '<div class="linha-aluno" style="cursor:default"><span class="meio"><b>"' + esc(p.texto) + '"</b><span>' + esc(nomeDe(p.autor_id)) + ' · ' + esc(dataBr(p.criado_em)) + '</span></span></div>';
+    }).join('') : '<div class="vazio">Nenhuma pergunta sem resposta.</div>';
+    return;
+  }
+  var lista = !eGestao() ? SUGS : SUGS.filter(function(s){
+    if (filtroSg === 'abertas') return s.status === 'nova' || s.status === 'planejada';
+    if (filtroSg === 'feitas') return s.status === 'feita' || s.status === 'nao_vamos';
+    return true;
+  });
+  $('sgContagem').textContent = lista.length + ' sugest' + (lista.length === 1 ? 'ão' : 'ões');
+  $('sgLista').innerHTML = lista.length ? lista.map(function(s){
+    return '<button class="linha-aluno" data-sg="' + s.id + '" style="align-items:flex-start"><span class="meio"><b style="font-weight:600">' + esc(s.texto) + '</b>' +
+      '<span>' + (eGestao() ? esc(nomeDe(s.autor_id)) + ' · ' : '') + esc(dataBr(s.criado_em)) + '</span>' +
+      (s.resposta ? '<span style="margin-top:6px;color:var(--verde-escuro)"><b style="display:inline;font-size:13px">Resposta:</b> ' + esc(s.resposta) + '</span>' : '') + '</span>' +
+      '<span class="estado ' + SG_COR[s.status] + '">' + SG_STATUS[s.status] + '</span></button>';
+  }).join('') : '<div class="vazio">' + (eGestao() ? 'Nenhuma sugestão aqui.' : 'Você ainda não enviou sugestões. Use o botão Nova sugestão ou pergunte ao sistema no Início.') + '</div>';
+  document.querySelectorAll('[data-sg]').forEach(function(b){ b.addEventListener('click', function(){ responderSugestao(SUGS.find(function(s){ return s.id === Number(b.getAttribute('data-sg')); })); }); });
+}
+async function responderSugestao(s){
+  if (!s) return;
+  if (!eGestao()) return perguntar('Sua sugestão', s.texto, '<p style="margin:0;font-size:14px"><b>Situação:</b> ' + SG_STATUS[s.status] + (s.resposta ? '<br><b>Resposta:</b> ' + esc(s.resposta) : '') + '</p>', 'Fechar', null);
+  var v = await perguntar('Sugestão de ' + _primeiro((BASE && BASE.equipe[s.autor_id]) || 'alguém'), s.texto + (s.pergunta && s.pergunta !== s.texto ? ' (pergunta: "' + s.pergunta + '")' : ''),
+    '<div class="campo"><label for="sgStatus">Situação</label><select id="sgStatus">' + Object.keys(SG_STATUS).map(function(k){ return '<option value="' + k + '"' + (k === s.status ? ' selected' : '') + '>' + SG_STATUS[k] + '</option>'; }).join('') + '</select></div>' +
+    '<div class="campo"><label for="sgResp">Resposta para quem sugeriu (opcional)</label><textarea id="sgResp" rows="3" maxlength="1000">' + esc(s.resposta || '') + '</textarea></div>',
+    'Salvar', 'Cancelar', function(){ return { st: $('sgStatus').value, r: $('sgResp').value }; });
+  if (!v) return;
+  var r = await sb.from('sugestoes').update({ status: v.st, resposta: v.r }).eq('id', s.id);
+  if (r.error) return toast(traduzErro(r.error), true);
+  toast('Sugestão atualizada.'); carregarSugestoes();
 }
 
 /* ---------- INICIO ---------- */
