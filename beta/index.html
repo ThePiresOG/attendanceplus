@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.7">
+<meta name="app-versao" content="6.0.0-beta.8">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -428,6 +428,45 @@ div.turma-card{cursor:pointer}
     </div>
 
     <!-- 6.0.0-beta.5: recepcao no dia a dia -->
+    <!-- 6.0.0-beta.8: conversacao e faltas -->
+    <div id="painelConversa" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0">Conversação</h2>
+      <div class="barra-dia">
+        <button class="seta" id="cvAntes" aria-label="Dia anterior">‹</button>
+        <input type="date" id="cvDataIn" aria-label="Data">
+        <button class="seta" id="cvDepois" aria-label="Próximo dia">›</button>
+        <button class="hoje" id="cvHoje">Hoje</button>
+      </div>
+      <div id="cvFaixa" class="faixa-cal" hidden></div>
+      <div class="titulo-dia" id="cvTitulo"></div>
+      <div id="cvLista"></div>
+      <button class="btn btn-claro" id="cvForaAgenda" style="margin-top:10px">Registrar conversação fora da agenda</button>
+      <div id="cvResumo"></div>
+    </div>
+
+    <div id="painelFaltas" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0">Faltas e frequência</h2>
+      <div class="chips" id="ftPeriodos">
+        <button data-p="mes" class="on">Este mês</button><button data-p="passado">Mês passado</button><button data-p="semestre">Semestre</button><button data-p="outro">Escolher datas</button>
+      </div>
+      <div class="busca" id="ftDatas" hidden><input type="date" id="ftDe" aria-label="De"><input type="date" id="ftAte" aria-label="Até"></div>
+      <div id="ftResumo"></div>
+      <div class="busca"><input type="search" id="ftBusca" placeholder="Buscar aluno" autocomplete="off"></div>
+      <div class="chips" id="ftChips">
+        <button data-f="risco" class="on">Precisam de atenção</button><button data-f="falta">Com falta</button><button data-f="todos">Todos</button>
+      </div>
+      <div class="contagem" id="ftContagem"></div>
+      <div class="lista-2" id="ftLista"></div>
+      <div id="ftTurmas"></div>
+    </div>
+
+    <div id="painelSeguidas" class="painel" hidden>
+      <h2 class="secao" style="margin-top:0">Faltas seguidas</h2>
+      <p class="nota-rodape" style="margin:0 2px 12px">Alunos com 3 ou mais faltas seguidas na turma. P e R quebram a sequência. Fale com o aluno e com o teacher: se continua, confirme; se saiu, encerre as aulas no app de sempre (Alunos para desligar).</p>
+      <div class="contagem" id="fsContagem"></div>
+      <div id="fsLista"></div>
+    </div>
+
     <div id="painelSugestoes" class="painel" hidden>
       <h2 class="secao" style="margin-top:0" id="sgTitulo">Sugestões</h2>
       <div class="busca"><button class="btn btn-principal" id="sgNova" style="width:auto">Nova sugestão</button></div>
@@ -543,6 +582,25 @@ div.turma-card{cursor:pointer}
     <div class="resumo" id="folhaResumo"></div>
     <button class="btn btn-principal" id="folhaSalvar">Salvar presença</button>
   </div></div>
+</div>
+
+<!-- check-in da conversacao -->
+<div class="folha" id="cvFolha" hidden>
+  <header class="folha-topo">
+    <button class="voltar" id="cvfVoltar" aria-label="Voltar">‹</button>
+    <div class="tt"><b id="cvfTitulo">Conversação</b><span id="cvfSub"></span></div>
+  </header>
+  <div class="folha-corpo">
+    <div id="cvfMarcados"></div>
+    <div class="busca" style="margin-top:12px"><input type="search" id="cvfBusca" placeholder="Buscar aluno pelo nome" autocomplete="off"></div>
+    <div id="cvfLista"></div>
+    <div class="bloco" style="margin-top:14px">
+      <div class="campo"><label for="cvfObs">Observação (opcional)</label><input id="cvfObs" placeholder="Ex.: tema do dia"></div>
+      <div class="acoes-foto"><button class="btn btn-claro" id="cvfNinguem">Ninguém veio</button><button class="btn btn-claro" id="cvfNaoHouve">Não teve conversação</button><button class="btn btn-perigo" id="cvfApagar">Apagar encontro</button></div>
+    </div>
+    <div id="cvfPag"></div>
+  </div>
+  <div class="rodape-salvar"><div class="dentro"><div class="resumo" id="cvfResumo"></div><button class="btn btn-principal" id="cvfSalvar">Salvar check-in</button></div></div>
 </div>
 
 <!-- ficha do aluno -->
@@ -915,6 +973,7 @@ async function carregarDia(){
     : '<div class="vazio">Nenhuma turma ' + ($('chkTodas').checked ? '' : 'sua ') + 'tem aula neste dia da semana.</div>') +
     (avulsasDoDia.length ? '<div class="grupo-titulo">Reposições avulsas</div>' + avulsasDoDia.map(cartaoAvulsa).join('') : '');
   ligarAvulsas('#listaTurmasDia');
+  conversasNaPresenca(diaAtual);
   document.querySelectorAll('#listaTurmasDia .turma-card[data-t]').forEach(function(b){
     b.addEventListener('click', function(){ var t = turmasDoDia.find(function(x){ return String(x.turma_id) === b.getAttribute('data-t'); }); abrirFolha(t, diaAtual); });
   });
@@ -1126,7 +1185,7 @@ var SUBS = ['Novo aluno', 'Cadastro', 'Acompanhamento', 'Renovar e desligar', 'N
    fase · st: pronto | teste | fila · tela: para onde vai · acao: funcao · espelho: mesmo painel de outro cartao */
 var CATALOGO = [
   { id: 'presenca', t: 'Lançar presença', d: 'Quem veio, quem faltou e quem remarcou, aula por aula.', g: 'Minhas aulas', cap: 'presenca', fase: 1, st: 'teste', tela: 'presenca' },
-  { id: 'conversa', t: 'Conversação', d: 'Check-in das aulas avulsas de conversação.', g: 'Minhas aulas', cap: 'presenca', fase: 1, st: 'fila' },
+  { id: 'conversa', t: 'Conversação', d: 'Check-in da conversação: quem veio em cada encontro da agenda.', g: 'Minhas aulas', cap: 'presenca', fase: 1, st: 'teste', tela: 'conversa' },
   { id: 'notas', t: 'Lançar notas', d: 'As 8 habilidades do aluno em cada checkpoint.', g: 'Minhas aulas', cap: 'notas', fase: 2, st: 'fila' },
   { id: 'assessment', t: 'Assessment', d: 'Relatório de progresso em PDF e a geração em lote.', g: 'Minhas aulas', cap: 'assessment', fase: 2, st: 'fila' },
   { id: 'materiais', t: 'Materiais', d: 'Áudios, livros e lições da turma.', g: 'Minhas aulas', cap: 'materiais', fase: 2, st: 'fila' },
@@ -1134,7 +1193,7 @@ var CATALOGO = [
   { id: 'dashboard', t: 'Painel do dono', d: 'Alunos ativos, ocupação, receita do mês e vagas.', g: 'Gestão', cap: 'dashboard', fase: 3, st: 'fila' },
   { id: 'fechamento', t: 'Fechamento Teachers', d: 'Quanto cada teacher recebe no mês e o PDF que comprova.', g: 'Gestão', cap: 'financeiro', fase: 3, st: 'fila' },
   { id: 'nivelamento', t: 'Nivelamento', d: 'Teste de nível do prospecto e a conversão em matrícula.', g: 'Gestão', cap: 'nivelamento|recepcao', fase: 4, st: 'fila' },
-  { id: 'faltas', t: 'Faltas e frequência', d: 'Frequência de cada aluno, com quem está abaixo de 75%.', g: 'Gestão', cap: 'dashboard', fase: 1, st: 'fila' },
+  { id: 'faltas', t: 'Faltas e frequência', d: 'Frequência de cada aluno, com quem está abaixo de 75%.', g: 'Gestão', cap: 'dashboard', fase: 1, st: 'teste', tela: 'faltas' },
   { id: 'freela', t: 'Check-in de freelancer', d: 'Dias trabalhados e o comprovante em PDF.', g: 'Gestão', cap: 'financeiro', fase: 4, st: 'fila' },
   { id: 'nr1', t: 'NR-1', d: 'Riscos psicossociais e conversas individuais da equipe.', g: 'Gestão', cap: 'nr1', fase: 4, st: 'fila' },
 
@@ -1166,12 +1225,13 @@ var CATALOGO = [
   { id: 'mensalidade', t: 'Recibo de mensalidade', d: 'Recibo das mensalidades, conferindo parcelas e valor.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
   { id: 'relAulas', t: 'Relatório de aulas', d: 'PDF mensal por teacher, com o que falta lançar.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 3, st: 'fila' },
   { id: 'faltasR', t: 'Faltas e frequência', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', espelho: 'faltas' },
-  { id: 'faltasSeguidas', t: 'Faltas seguidas', d: 'Quem faltou 3 vezes seguidas ou mais.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 1, st: 'fila' },
+  { id: 'faltasSeguidas', t: 'Faltas seguidas', d: 'Quem faltou 3 vezes seguidas ou mais, para confirmar se continua.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 1, st: 'teste', tela: 'faltasSeguidas' },
   { id: 'valores', t: 'Valores x contratos', d: 'Valor do contrato comparado com o da turma.', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 3, st: 'fila' },
   { id: 'avisar', t: 'Avisar a equipe', d: 'O aviso que a equipe vê ao entrar no app.', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 4, st: 'fila' },
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.8', d: '16/12', itens: ['Conversação: a agenda (terça e quinta, 18h, Lídia) vira lembrete no dia; o check-in escolhe quem veio na lista de alunos ativos, ou marca que ninguém veio ou que não teve.', 'Faltas e frequência: por mês, mês passado, semestre ou datas escolhidas, com quem está abaixo de 75% e as turmas com mais faltas.', 'Faltas seguidas: quem faltou 3 vezes ou mais seguidas, com o botão Continua na turma e o WhatsApp do aluno.'] },
   { v: '6.0.0-beta.7', d: '16/12', itens: ['Pergunte ao sistema, no Início: escreva a dúvida e o sistema mostra o cartão que faz aquilo, quem faz ou em que fase chega.', 'Sugestões: quando o sistema não faz algo, registre como sugestão e acompanhe a resposta do Felipe.'] },
   { v: '6.0.0-beta.6', d: '16/12', itens: ['Nível do aluno ao lado do nome (na lista e na ficha) e filtro por nível na lista de alunos.'] },
   { v: '6.0.0-beta.5', d: '15/12', itens: ['Presença do dia: o que foi lançado e o que falta, por teacher, com o botão Cobrar (registra e abre o WhatsApp do teacher).', 'Reposição de aulas: pedido, encaixe em outra turma ou aula avulsa, limite de 4 remarcações no semestre e a lista de remarcadas sem reposição.', 'Na folha da turma aparecem os alunos que vêm repor, e o teacher vê as reposições avulsas dele no dia.', 'Calendário com datas da escola toda ou de algumas turmas.', 'Completar ficha e Editar dados na ficha do aluno.'] },
@@ -1206,7 +1266,7 @@ function cartaoPorTela(tela){ return CATALOGO.find(function(c){ return c.tela ==
 function podeTela(tela){
   if (tela === 'inicio') return true;
   if (tela === 'recepcao') return acesso.perfil === 'admin' || !!CAPS.recepcao;
-  var c = cartaoPorTela(tela); return !!c && podeCartao(c);
+  return CATALOGO.some(function(c){ return infoCartao(c).tela === tela && podeCartao(c); });
 }
 function infoCartao(c){ return c.espelho ? CATALOGO.find(function(x){ return x.id === c.espelho; }) : c; }
 
@@ -1285,7 +1345,8 @@ async function abrirCartao(id){
 /* ---------- navegacao (o botao voltar do celular funciona) ---------- */
 var PAINEIS = { inicio: 'painelInicio', recepcao: 'painelInicio', presenca: 'painelPresenca', equipe: 'painelAcessos',
                 alunos: 'painelAlunos', turmas: 'painelTurmas', niver: 'painelNiver', saude: 'painelSaude',
-                presencaDia: 'painelPresencaDia', reposicoes: 'painelReposicoes', calendario: 'painelCalendario', completar: 'painelCompletar', sugestoes: 'painelSugestoes' };
+                presencaDia: 'painelPresencaDia', reposicoes: 'painelReposicoes', calendario: 'painelCalendario', completar: 'painelCompletar', sugestoes: 'painelSugestoes',
+                conversa: 'painelConversa', faltas: 'painelFaltas', faltasSeguidas: 'painelSeguidas' };
 var telaAtual = 'inicio';
 function irPara(t){ if (location.hash === '#/' + t) rotear(); else location.hash = '#/' + t; }
 function rotear(){
@@ -1303,7 +1364,8 @@ function mostrarPainel(t){
   telaAtual = t;
   Object.keys(PAINEIS).forEach(function(k){ $(PAINEIS[k]).hidden = true; });
   $(PAINEIS[t]).hidden = false;
-  var naRecepcao = ['alunos', 'turmas', 'niver', 'saude', 'presencaDia', 'reposicoes', 'calendario', 'completar'].indexOf(t) >= 0 && podeTela('recepcao');
+  var naRecepcao = (['alunos', 'turmas', 'niver', 'saude', 'presencaDia', 'reposicoes', 'calendario', 'completar', 'faltasSeguidas'].indexOf(t) >= 0 ||
+                    (acesso.perfil === 'recepcao' && ['faltas', 'conversa'].indexOf(t) >= 0)) && podeTela('recepcao');
   $('voltarInicio').hidden = t === 'inicio';
   $('voltarRotulo').textContent = naRecepcao ? 'Recepção' : 'Início';
   $('voltarInicio').setAttribute('data-vai', naRecepcao ? 'recepcao' : 'inicio');
@@ -1320,6 +1382,9 @@ function mostrarPainel(t){
   else if (t === 'calendario') carregarCalendario();
   else if (t === 'completar') carregarCompletar();
   else if (t === 'sugestoes') carregarSugestoes();
+  else if (t === 'conversa') carregarConversa();
+  else if (t === 'faltas') carregarFaltas();
+  else if (t === 'faltasSeguidas') carregarSeguidas();
 }
 $('voltarInicio').addEventListener('click', function(){ irPara(this.getAttribute('data-vai') || 'inicio'); });
 
@@ -1723,6 +1788,18 @@ function cpfFmt(t){ var d = String(t || '').replace(/\D/g, ''); return d.length 
 function cepFmt(t){ var d = String(t || '').replace(/\D/g, ''); return d.length === 8 ? d.slice(0, 5) + '-' + d.slice(5) : (t || ''); }
 function diaCurto(iso){ var d = new Date(String(iso).slice(0, 10) + 'T12:00:00'); return DIAS[d.getDay()].split('-')[0] + ', ' + d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }); }
 function hojeMais(n){ return somaDia(hojeIso(), n); }
+
+/* A conversacao do dia aparece na Presenca do teacher dela (e para a gestao com "todas"). */
+async function conversasNaPresenca(dia){
+  var r = await sb.rpc('conversas_do_dia', { p_data: dia });
+  if (r.error || dia !== diaAtual) return;
+  var enc = ((r.data || {}).encontros || []).filter(function(e){ return e.minha || $('chkTodas').checked; });
+  if (!enc.length) return;
+  var box = document.createElement('div');
+  box.innerHTML = '<div class="grupo-titulo">Conversação</div>' + enc.map(function(e){ return cartaoConversa(e, dia); }).join('');
+  $('listaTurmasDia').appendChild(box);
+  ligarConversas('#listaTurmasDia', enc, dia);
+}
 
 /* ---------- PRESENCA DO DIA ---------- */
 var pdData = hojeIso(), pdDados = null;
@@ -2301,6 +2378,250 @@ async function responderSugestao(s){
   var r = await sb.from('sugestoes').update({ status: v.st, resposta: v.r }).eq('id', s.id);
   if (r.error) return toast(traduzErro(r.error), true);
   toast('Sugestão atualizada.'); carregarSugestoes();
+}
+
+
+/* ======================= CONVERSACAO E FALTAS (6.0.0-beta.8) =======================
+   Conversacao: agenda fixa (conversa_agenda) vira lembrete no dia do teacher; o check-in
+   escolhe na lista de alunos ativos. Encontro sem aluno: "ninguem veio" ou "nao teve".
+   Faltas e frequencia: P/(P+F), R nao conta. Faltas seguidas: 3+ F seguidas na turma.
+==================================================================================== */
+var cvData = hojeIso(), cvDados = null, cvAlunos = null, cvAtual = null;
+$('cvAntes').addEventListener('click', function(){ cvData = somaDia(cvData, -1); carregarConversa(); });
+$('cvDepois').addEventListener('click', function(){ cvData = somaDia(cvData, 1); carregarConversa(); });
+$('cvHoje').addEventListener('click', function(){ cvData = hojeIso(); carregarConversa(); });
+$('cvDataIn').addEventListener('change', function(){ if (this.value) { cvData = this.value; carregarConversa(); } });
+$('cvForaAgenda').addEventListener('click', encontroForaDaAgenda);
+function ehSecretaria(){ return !!acesso && ['admin', 'socio', 'recepcao'].indexOf(acesso.perfil) >= 0; }
+async function carregarConversa(){
+  $('cvDataIn').value = cvData; $('cvDepois').disabled = cvData >= hojeIso();
+  $('cvTitulo').textContent = diaBr(cvData) + (cvData === hojeIso() ? ' (hoje)' : '');
+  $('cvForaAgenda').hidden = !ehSecretaria();
+  $('cvLista').innerHTML = '<div class="vazio">Carregando...</div>';
+  var r = await sb.rpc('conversas_do_dia', { p_data: cvData });
+  if (r.error) { $('cvLista').innerHTML = ''; return toast(traduzErro(r.error), true); }
+  cvDados = r.data || {};
+  $('cvFaixa').hidden = !cvDados.sem_aula;
+  if (cvDados.sem_aula) $('cvFaixa').innerHTML = '<b>' + esc(cvDados.sem_aula) + '.</b> Pelo calendário não tem aula neste dia. Se teve conversação, registre normalmente.';
+  var enc = cvDados.encontros || [];
+  $('cvLista').innerHTML = enc.length ? enc.map(cartaoConversa).join('') : '<div class="vazio">Nenhuma conversação ' + (ehSecretaria() ? '' : 'sua ') + 'na agenda deste dia.</div>';
+  ligarConversas('#cvLista', enc, cvData);
+  if (ehSecretaria()) carregarResumoConversa();
+}
+function estadoConversa(e, data){
+  if (!e.id) return data > hojeIso() ? '<span class="estado canc">A acontecer</span>' : '<span class="estado pend">Fazer check-in</span>';
+  if (e.situacao === 'ninguem') return '<span class="estado canc">Ninguém veio</span>';
+  if (e.situacao === 'nao_houve') return '<span class="estado canc">Não teve</span>';
+  var n = (e.presentes || []).length, p = e.pagamento;
+  return '<span class="estado ok">' + n + ' aluno' + (n === 1 ? '' : 's') + (p && eGestao() ? ' · ' + (p.paga ? horasTxt(p.horas) : 'não conta') : '') + '</span>';
+}
+function cartaoConversa(e, data){
+  return '<button class="turma-card" data-cv="' + esc(e.hora_ini) + '"><span class="hora">' + esc(e.hora_ini) + '</span><span class="meio"><b>Conversação' + (e.hora_fim ? ' até ' + esc(e.hora_fim) : '') + '</b>' +
+    '<span>' + esc(e.professor || '') + ((e.presentes || []).length ? ' · ' + esc(e.presentes.map(function(a){ return _primeiro(a.nome); }).join(', ')) : '') + (e.na_agenda ? '' : ' · fora da agenda') + '</span></span>' + estadoConversa(e, data || cvData) + '</button>';
+}
+function ligarConversas(sel, lista, data){
+  document.querySelectorAll(sel + ' [data-cv]').forEach(function(b){
+    b.addEventListener('click', function(){ abrirConversa(lista.find(function(e){ return e.hora_ini === b.getAttribute('data-cv'); }), data); });
+  });
+}
+async function abrirConversa(e, data){
+  if (!e) return;
+  if (data > hojeIso()) return toast('Esse encontro ainda não aconteceu.');
+  if (!cvAlunos) {
+    var r = await sb.rpc('alunos_para_conversa');
+    if (r.error) return toast(traduzErro(r.error), true);
+    cvAlunos = r.data || [];
+  }
+  cvAtual = { e: e, data: data, marcados: {} };
+  (e.presentes || []).forEach(function(a){ cvAtual.marcados[a.id] = true; });
+  $('cvfTitulo').textContent = 'Conversação · ' + e.hora_ini + (e.hora_fim ? ' às ' + e.hora_fim : '');
+  $('cvfSub').textContent = diaBr(data) + ' · ' + (e.professor || '');
+  $('cvfBusca').value = ''; $('cvfObs').value = e.observacao || '';
+  $('cvfPag').innerHTML = e.pagamento && eGestao() ? caixaPagamento(e.pagamento, true) : '';
+  $('cvfApagar').hidden = !(e.id && ehSecretaria());
+  desenharCheckin();
+  if (!(history.state && history.state.folha)) history.pushState({ folha: 1 }, '', location.href);
+  $('cvFolha').hidden = false; $('cvFolha').scrollTop = 0; document.body.style.overflow = 'hidden';
+}
+function fecharConversaDireto(){ $('cvFolha').hidden = true; document.body.style.overflow = ''; cvAtual = null; }
+function fecharConversa(){ if (history.state && history.state.folha) { history.back(); return; } fecharConversaDireto(); }
+window.addEventListener('popstate', function(){ if (!$('cvFolha').hidden && !(history.state && history.state.folha)) fecharConversaDireto(); });
+$('cvfVoltar').addEventListener('click', fecharConversa);
+$('cvfBusca').addEventListener('input', desenharCheckin);
+function desenharCheckin(){
+  if (!cvAtual) return;
+  var termo = normTxt($('cvfBusca').value).trim();
+  var marc = cvAlunos.filter(function(a){ return cvAtual.marcados[a.id]; });
+  var resto = cvAlunos.filter(function(a){ return !cvAtual.marcados[a.id] && (!termo || normTxt(a.nome).indexOf(termo) >= 0); });
+  var linha = function(a){
+    var on = !!cvAtual.marcados[a.id];
+    return '<div class="aluno-linha" data-cva="' + a.id + '">' + avatarHtml(a) + '<div class="nm">' + esc(a.nome) + tagsNivel((a.niveis || []).map(function(n){ return { nivel: n }; })) + '</div>' +
+      '<div class="pfr"><button class="P' + (on ? ' on' : '') + '" aria-label="' + (on ? 'Tirar ' : 'Marcar ') + esc(a.nome) + '">' + (on ? '✓' : '+') + '</button></div></div>';
+  };
+  $('cvfMarcados').innerHTML = marc.length ? '<h3 style="font-size:14px;margin:0 0 8px">Vieram (' + marc.length + ')</h3>' + marc.map(linha).join('') : '';
+  $('cvfLista').innerHTML = (termo || !marc.length ? '' : '<h3 style="font-size:14px;margin:14px 0 8px">Outros alunos</h3>') +
+    (resto.length ? resto.slice(0, termo ? 60 : 200).map(linha).join('') : '<div class="vazio">Nenhum aluno com esse nome.</div>');
+  $('cvfResumo').textContent = marc.length ? marc.length + ' aluno' + (marc.length === 1 ? '' : 's') + ' na conversação' : 'Toque no + de quem veio';
+  document.querySelectorAll('#cvFolha [data-cva] .pfr button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = Number(b.closest('[data-cva]').getAttribute('data-cva'));
+      if (cvAtual.marcados[id]) delete cvAtual.marcados[id]; else cvAtual.marcados[id] = true;
+      desenharCheckin();
+    });
+  });
+}
+async function salvarConversa(situacao){
+  var e = cvAtual.e, ids = Object.keys(cvAtual.marcados).map(Number);
+  if (situacao !== 'dada' && ids.length) {
+    var ok = await perguntar('Tirar os alunos marcados?', 'Você marcou ' + ids.length + ' aluno(s). Para registrar que ' + (situacao === 'ninguem' ? 'ninguém veio' : 'não teve conversação') + ', eles saem da lista.', '', 'Registrar assim', 'Voltar');
+    if (!ok) return;
+    ids = [];
+  }
+  if (situacao === 'dada' && !ids.length) return toast('Marque quem veio, ou use "Ninguém veio".', true);
+  var r = await sb.rpc('salvar_conversa', { p_data: cvAtual.data, p_hora_ini: e.hora_ini, p_hora_fim: e.hora_fim || null, p_professor: e.professor_id,
+    p_duracao: Number(e.duracao) || 1, p_alunos: ids, p_situacao: situacao, p_observacao: $('cvfObs').value });
+  if (r.error) return toast(traduzErro(r.error), true);
+  var p = r.data && r.data.pagamento; if (!eGestao()) p = null;
+  toast(situacao === 'dada' ? 'Check-in salvo: ' + ids.length + ' aluno' + (ids.length === 1 ? '' : 's') + (p ? (p.paga ? ' · conta ' + horasTxt(p.horas) + ' na folha.' : '.') : '.')
+                            : situacao === 'ninguem' ? 'Registrado: ninguém veio.' : 'Registrado: não teve conversação.');
+  var depois = telaAtual === 'presenca' ? carregarDia : carregarConversa;
+  setTimeout(function(){ fecharConversa(); depois(); }, 700);
+}
+$('cvfSalvar').addEventListener('click', function(){ salvarConversa('dada'); });
+$('cvfNinguem').addEventListener('click', function(){ salvarConversa('ninguem'); });
+$('cvfNaoHouve').addEventListener('click', function(){ salvarConversa('nao_houve'); });
+$('cvfApagar').addEventListener('click', async function(){
+  var ok = await perguntar('Apagar este encontro?', 'O check-in some e o encontro volta a ficar pendente (se estiver na agenda).', '', 'Apagar', 'Voltar');
+  if (!ok) return;
+  var r = await sb.rpc('apagar_conversa', { p_id: cvAtual.e.id });
+  if (r.error) return toast(traduzErro(r.error), true);
+  toast('Encontro apagado.'); setTimeout(function(){ fecharConversa(); carregarConversa(); }, 400);
+});
+async function encontroForaDaAgenda(){
+  await carregarBase();
+  var profs = Object.keys(BASE.equipeInfo).map(function(k){ return BASE.equipeInfo[k]; }).filter(function(e){ return e.ativo && e.perfil !== 'recepcao'; });
+  var v = await perguntar('Conversação fora da agenda', 'Para um encontro extra ou em outro horário neste dia (' + dBr(cvData) + ').',
+    '<div class="campo"><label for="cvxProf">Teacher</label><select id="cvxProf">' + profs.map(function(e){ return '<option value="' + e.id + '">' + esc(e.nome) + '</option>'; }).join('') + '</select></div>' +
+    '<div class="campo"><label for="cvxIni">Começou às</label><input type="time" id="cvxIni" value="18:00"></div>' +
+    '<div class="campo"><label for="cvxFim">Terminou às</label><input type="time" id="cvxFim" value="19:00"></div>',
+    'Continuar', 'Cancelar', function(){ return { p: Number($('cvxProf').value), i: $('cvxIni').value, f: $('cvxFim').value }; });
+  if (!v) return;
+  if (!v.i) return toast('Informe o horário.', true);
+  var dur = v.f && v.f > v.i ? Math.round(((Number(v.f.slice(0, 2)) * 60 + Number(v.f.slice(3))) - (Number(v.i.slice(0, 2)) * 60 + Number(v.i.slice(3)))) / 30) / 2 : 1;
+  abrirConversa({ id: null, hora_ini: v.i, hora_fim: v.f || null, professor_id: v.p, professor: BASE.equipe[v.p], duracao: dur || 1, presentes: [], na_agenda: false }, cvData);
+}
+async function carregarResumoConversa(){
+  var de = somaDia(hojeIso(), -90);
+  var r = await sb.rpc('resumo_conversacao', { p_de: de, p_ate: hojeIso() });
+  if (r.error || !r.data) { $('cvResumo').innerHTML = ''; return; }
+  var d = r.data, al = d.alunos || [];
+  $('cvResumo').innerHTML = '<div class="grupo-titulo">Últimos 90 dias</div><div class="bloco"><p style="margin:0 0 10px;font-size:14px">' + d.encontros + ' encontro' + (d.encontros === 1 ? '' : 's') + ' com aluno · ' +
+    d.presencas + ' presença' + (d.presencas === 1 ? '' : 's') + (d.sem_aluno ? ' · ' + d.sem_aluno + ' sem aluno' : '') + '</p>' +
+    (al.length ? al.slice(0, 15).map(function(a){ return '<div class="item-l"><a href="#/aluno/' + a.id + '">' + esc(a.nome) + '</a><span>' + a.vezes + 'x · última ' + dBr(a.ultima) + '</span></div>'; }).join('')
+               : '<p style="margin:0;color:var(--cinza);font-size:14px">Ninguém fez conversação no sistema novo neste período.</p>') + '</div>';
+}
+
+/* ---------- FALTAS E FREQUENCIA ---------- */
+var ftPeriodo = 'mes', ftFiltro = 'risco', FT = null;
+function periodoFaltas(){
+  var h = hojeIso(), a = Number(h.slice(0, 4)), m = Number(h.slice(5, 7));
+  var pad = function(n){ return String(n).padStart(2, '0'); }, fimMes = function(y, mm){ return new Date(y, mm, 0).getDate(); };
+  if (ftPeriodo === 'mes') return [a + '-' + pad(m) + '-01', h, 'este mês'];
+  if (ftPeriodo === 'passado') { var y = m === 1 ? a - 1 : a, mm = m === 1 ? 12 : m - 1; return [y + '-' + pad(mm) + '-01', y + '-' + pad(mm) + '-' + fimMes(y, mm), 'o mês passado']; }
+  if (ftPeriodo === 'semestre') return [a + '-' + (m <= 6 ? '01' : '07') + '-01', h, 'o ' + (m <= 6 ? '1º' : '2º') + ' semestre'];
+  return [$('ftDe').value || h, $('ftAte').value || h, 'o período escolhido'];
+}
+document.querySelectorAll('#ftPeriodos button').forEach(function(b){
+  b.addEventListener('click', function(){ ftPeriodo = b.getAttribute('data-p');
+    document.querySelectorAll('#ftPeriodos button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    $('ftDatas').hidden = ftPeriodo !== 'outro'; if (ftPeriodo !== 'outro') carregarFaltas(); });
+});
+$('ftDe').addEventListener('change', carregarFaltas); $('ftAte').addEventListener('change', carregarFaltas);
+document.querySelectorAll('#ftChips button').forEach(function(b){
+  b.addEventListener('click', function(){ ftFiltro = b.getAttribute('data-f');
+    document.querySelectorAll('#ftChips button').forEach(function(x){ x.classList.toggle('on', x === b); }); desenharFaltas(); });
+});
+$('ftBusca').addEventListener('input', desenharFaltas);
+async function carregarFaltas(){
+  var p = periodoFaltas();
+  $('ftLista').innerHTML = '<div class="vazio">Calculando...</div>';
+  await carregarBase();
+  var r = await sb.rpc('relatorio_faltas', { p_de: p[0], p_ate: p[1] });
+  if (r.error) { $('ftLista').innerHTML = ''; return toast(traduzErro(r.error), true); }
+  FT = r.data || {}; FT.rotulo = p[2];
+  desenharFaltas();
+}
+function desenharFaltas(){
+  if (!FT) return;
+  var al = FT.alunos || [], P = 0, F = 0, R = 0;
+  al.forEach(function(a){ P += a.presencas; F += a.faltas; R += a.remarcacoes; });
+  var freq = P + F ? Math.round(100 * P / (P + F)) : null, alto = al.filter(function(a){ return a.risco === 'alto'; }).length;
+  var porDia = {}; al.forEach(function(a){ (a.datas_falta || []).forEach(function(d){ porDia[d] = (porDia[d] || 0) + 1; }); });
+  var dias = Object.keys(porDia).sort(function(x, y){ return porDia[y] - porDia[x]; }).slice(0, 5);
+  $('ftResumo').innerHTML = '<div class="progresso"><div class="tt"><b>' + (freq === null ? 'Sem aulas lançadas em ' + esc(FT.rotulo) : 'Frequência geral: ' + freq + '%') + '</b>' +
+    '<span>' + dBr(FT.de) + ' a ' + dBr(FT.ate) + '</span></div>' +
+    (freq === null ? '' : '<div class="barra"><i class="b-pronto" style="width:' + freq + '%"></i></div><div class="fases">' +
+      '<div><b>' + F + '</b> falta' + (F === 1 ? '' : 's') + ' · <b>' + P + '</b> presença' + (P === 1 ? '' : 's') + ' · <b>' + R + '</b> remarcaç' + (R === 1 ? 'ão' : 'ões') + '</div>' +
+      '<div><b>' + al.filter(function(a){ return a.faltas; }).length + '</b> aluno(s) com falta · <b style="color:' + (alto ? '#8E3A2C' : 'inherit') + '">' + alto + '</b> abaixo de 75%</div>' +
+      (dias.length ? '<div>Dias com mais faltas: ' + dias.map(function(d){ return dBr(d).slice(0, 5) + ' (' + porDia[d] + ')'; }).join(', ') + '</div>' : '') + '</div>') + '</div>' +
+    '<p class="nota-rodape" style="margin:4px 2px 12px">Frequência = presenças ÷ (presenças + faltas). Remarcação (R) não conta como falta. Até a carga final (07/01) só aparecem as aulas lançadas no sistema novo.</p>';
+  var termo = normTxt($('ftBusca').value).trim();
+  var lista = al.filter(function(a){
+    if (ftFiltro === 'risco' && a.risco === 'baixo') return false;
+    if (ftFiltro === 'falta' && !a.faltas) return false;
+    if (termo && normTxt(a.nome).indexOf(termo) < 0) return false;
+    return true;
+  }).sort(function(x, y){ return y.faltas - x.faltas || x.frequencia - y.frequencia || x.nome.localeCompare(y.nome); });
+  $('ftContagem').textContent = lista.length + ' aluno' + (lista.length === 1 ? '' : 's');
+  $('ftLista').innerHTML = lista.length ? lista.map(function(a){
+    var base = BASE.alunos.find(function(x){ return x.id === a.id; }) || a, ts = turmasAtuais(a.id);
+    var selo = a.risco === 'alto' ? '<span class="estado pend">Abaixo de 75%</span>' : a.risco === 'medio' ? '<span class="estado canc">3+ faltas</span>' : '';
+    return '<button class="linha-aluno" data-ft="' + a.id + '">' + avatarHtml(base) + '<span class="meio"><b>' + esc(a.nome) + tagsNivel(ts) + '</b><span>' +
+      'Turma ' + esc((a.turmas || []).join(', ')) + ' · ' + a.faltas + ' falta' + (a.faltas === 1 ? '' : 's') + (a.avisadas ? ' (' + a.avisadas + ' avisada' + (a.avisadas === 1 ? '' : 's') + ')' : '') +
+      (a.remarcacoes ? ' · ' + a.remarcacoes + ' R' : '') + ' · ' + a.frequencia + '%' + (a.situacao !== 'ativo' ? ' · saiu' : '') +
+      ((a.datas_falta || []).length ? '<br>Faltou em ' + a.datas_falta.map(function(d){ return dBr(d).slice(0, 5); }).join(', ') : '') + '</span></span>' + selo + '</button>';
+  }).join('') : '<div class="vazio">' + (al.length ? 'Ninguém com esse filtro.' : 'Nenhuma aula lançada no período.') + '</div>';
+  document.querySelectorAll('[data-ft]').forEach(function(b){ b.addEventListener('click', function(){ entrouNaFicha = true; location.hash = '#/aluno/' + b.getAttribute('data-ft'); }); });
+  var tu = (FT.turmas || []).filter(function(t){ return t.faltas; }).slice(0, 8);
+  $('ftTurmas').innerHTML = tu.length ? '<div class="grupo-titulo">Turmas com mais faltas</div><div class="bloco">' + tu.map(function(t){
+    return '<div class="item-l"><div><b>Turma ' + esc(t.codigo) + ' · ' + esc(t.nivel) + '</b><br><span>' + esc(t.professor || '') + '</span></div><span>' + t.faltas + ' falta' + (t.faltas === 1 ? '' : 's') + ' · ' + t.frequencia + '%</span></div>';
+  }).join('') + '</div>' : '';
+}
+
+/* ---------- FALTAS SEGUIDAS ---------- */
+var FS = null;
+async function carregarSeguidas(){
+  $('fsLista').innerHTML = '<div class="vazio">Conferindo...</div>';
+  await carregarBase();
+  var r = await sb.rpc('faltas_seguidas', { p_minimo: 3 });
+  if (r.error) { $('fsLista').innerHTML = ''; return toast(traduzErro(r.error), true); }
+  FS = r.data || {}; desenharSeguidas();
+}
+function desenharSeguidas(){
+  var ts = FS.turmas || [], total = ts.reduce(function(s, t){ return s + t.alunos.length; }, 0);
+  $('fsContagem').textContent = total ? total + ' aluno' + (total === 1 ? '' : 's') + ' com ' + FS.minimo + ' ou mais faltas seguidas em ' + ts.length + ' turma' + (ts.length === 1 ? '' : 's') : '';
+  $('fsLista').innerHTML = ts.length ? ts.map(function(t){
+    return '<div class="grupo-titulo">Turma ' + esc(t.codigo) + ' · ' + esc(t.nivel) + ' · ' + esc(t.professor || '') + ' · ' + esc((t.dias || []).join('/')) + ' ' + esc(t.horario) + '</div>' +
+      (t.turma_inteira ? '<div class="faixa-cal" style="background:#FCEFEA;border-color:#F3D3CB;color:#8E3A2C;margin-bottom:8px">Nenhum aluno desta turma veio nas últimas aulas. A turma está acontecendo?</div>' : '') +
+      '<div class="lista-2">' + t.alunos.map(function(a){
+        var d = BASE.dados[a.aluno_id] || {}, al = BASE.alunos.find(function(x){ return x.id === a.aluno_id; }) || { id: a.aluno_id, nome: a.nome };
+        var msg = 'Oi, ' + _primeiro(a.nome) + '! Aqui é da Espresso English. Sentimos sua falta nas últimas aulas da turma ' + t.codigo + '. Está tudo bem? Podemos ajudar com algum horário?';
+        return '<div class="linha-aluno" style="cursor:default;align-items:flex-start">' + avatarHtml(al) + '<span class="meio"><b>' + esc(a.nome) + '</b><span>' + a.faltas + ' faltas seguidas desde ' + dBr(a.desde).slice(0, 5) +
+          ' (última ' + dBr(a.ultima).slice(0, 5) + ')' + (a.avisadas ? ' · ' + a.avisadas + ' avisada' + (a.avisadas === 1 ? '' : 's') : '') + '</span>' +
+          '<span class="acoes-foto" style="margin-top:8px"><button class="btn btn-claro" style="width:auto;min-height:38px" data-fsok="' + a.aluno_id + '|' + t.turma_id + '|' + a.desde + '">Continua na turma</button>' +
+          '<a class="wa" href="#/aluno/' + a.aluno_id + '">Ficha</a>' + (d.telefone ? '<a class="wa" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(d.telefone, msg)) + '">WhatsApp</a>' : '') + '</span></span></div>';
+      }).join('') + '</div>';
+  }).join('') : '<div class="vazio">Nenhum aluno com ' + (FS.minimo || 3) + ' ou mais faltas seguidas.</div>';
+  document.querySelectorAll('[data-fsok]').forEach(function(b){
+    b.addEventListener('click', async function(){
+      var x = b.getAttribute('data-fsok').split('|');
+      var ok = await perguntar('Confirmar que continua?', 'O alerta some. Se o aluno faltar de novo 3 vezes seguidas, volta a aparecer.', '', 'Continua', 'Voltar');
+      if (!ok) return;
+      var r = await sb.rpc('confirmar_falta_seguida', { p_aluno: Number(x[0]), p_turma: Number(x[1]), p_desde: x[2] });
+      if (r.error) return toast(traduzErro(r.error), true);
+      toast('Confirmado.'); carregarSeguidas();
+    });
+  });
 }
 
 /* ---------- INICIO ---------- */
