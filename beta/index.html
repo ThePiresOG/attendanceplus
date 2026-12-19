@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.9">
+<meta name="app-versao" content="6.0.0-beta.11">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -290,6 +290,13 @@ div.turma-card{cursor:pointer}
 .pg-rodape{font-size:13px;color:var(--cinza);margin-top:10px}
 .pg-rodape .link{font-size:13px}
 /* 6.0.0-beta.9: Fase 2 */
+.pd-hab-bts button.cp1{box-shadow:inset 0 0 0 2px #C9A227}
+.pd-hab-bts button.on.cp1{box-shadow:inset 0 0 0 2px #F3D98A}
+.pd-cp1{font-weight:500;color:#8a6d1a;background:#FBF0D8;border-radius:6px;padding:1px 6px;font-size:12px;margin-left:6px}
+.pd-dif{font-size:12px;font-weight:600}.pd-dif.sobe{color:#2F5E41}.pd-dif.desce{color:#8E3A2C}
+.pd-cp1box{background:#FBF6E6;border:1px solid #EAD9A6;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.pd-cp1box span{font-size:13px;color:var(--cinza)}.pd-cp1box p{margin:4px 0 0;font-style:italic}.pd-cp1box p.sem{font-style:normal;color:var(--cinza)}
+
 .pd-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .pd-filtros select{flex:1 1 160px;min-height:44px;border:1px solid var(--linha);border-radius:12px;background:var(--branco);padding:0 10px;font:inherit;font-size:14px}
 .pd-data{flex:1 1 150px;display:flex;flex-direction:column;font-size:12px;color:var(--cinza);gap:4px}
@@ -749,6 +756,7 @@ div.turma-card{cursor:pointer}
   </header>
   <div class="folha-corpo">
     <div class="faixa-cal" id="ntfAviso" hidden></div>
+    <div class="pd-cp1box" id="ntfCp1" hidden></div>
     <div id="ntfHabs"></div>
     <div class="bloco"><div class="campo"><label for="ntfComentario">Comentário do professor (vai para o relatório)</label><textarea id="ntfComentario" placeholder="Ex.: Ótima evolução na fala; reforçar o past simple"></textarea></div></div>
   </div>
@@ -1409,6 +1417,8 @@ var CATALOGO = [
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.11', d: '19/12', itens: ['Assessment: aluno que chegou nos últimos 60 dias do semestre tem relatório com um checkpoint só, com um aviso de recém-chegado e o ponto de partida dele.'] },
+  { v: '6.0.0-beta.10', d: '19/12', itens: ['Lançar notas: no checkpoint 2, cada habilidade mostra a nota do checkpoint 1 (contorno dourado), a diferença e o comentário que você escreveu no CP1.'] },
   { v: '6.0.0-beta.9', d: '18/12', itens: ['Lançar notas: as 8 habilidades de cada checkpoint, com o comentário do professor.', 'Assessment: relatório do semestre e o completo, um aluno ou em lote, com o mesmo PDF do app de sempre, guardado na pasta Reports do Drive.', 'Materiais: pasta da turma, extras por nível e, para a recepção, o cadastro de livros e lições.', 'Relatório do aluno (recepção): frequência, horas, livros, notas e comentários em PDF.', 'Folha de presença: as lições do livro para marcar o que foi dado.'] },
   { v: '6.0.0-beta.8', d: '16/12', itens: ['Conversação: a agenda (terça e quinta, 18h, Lídia) vira lembrete no dia; o check-in escolhe quem veio na lista de alunos ativos, ou marca que ninguém veio ou que não teve.', 'Faltas e frequência: por mês, mês passado, semestre ou datas escolhidas, com quem está abaixo de 75% e as turmas com mais faltas.', 'Faltas seguidas: quem faltou 3 vezes ou mais seguidas, com o botão Continua na turma e o WhatsApp do aluno.'] },
   { v: '6.0.0-beta.7', d: '16/12', itens: ['Pergunte ao sistema, no Início: escreva a dúvida e o sistema mostra o cartão que faz aquilo, quem faz ou em que fase chega.', 'Sugestões: quando o sistema não faz algo, registre como sugestão e acompanhe a resposta do Felipe.'] },
@@ -3346,7 +3356,7 @@ async function guardarNoDrive(info, blob){
 }
 
 /* ======================= LANCAR NOTAS ======================= */
-var ntTurmas = [], ntAlunos = [], ntNotas = {}, ntAtual = null;
+var ntTurmas = [], ntAlunos = [], ntNotas = {}, ntCp1 = {}, ntAtual = null;
 function turmasParaNotas(lista){
   return lista.filter(function(t){
     if (t.status !== 'ativa') return false;
@@ -3387,12 +3397,19 @@ async function carregarAlunosNotas(){
     if (n.error) return toast(traduzErro(n.error), true);
     (n.data || []).forEach(function(x){ ntNotas[x.aluno_id] = x; });
   }
+  // 6.0.0-beta.10: no CP2, o teacher ve o que deu no CP1 do mesmo semestre
+  ntCp1 = {};
+  if (cp === 2 && ntAlunos.length) {
+    var c1 = await sb.from('notas').select('*').in('aluno_id', ntAlunos.map(function(a){ return a.id; })).eq('ano', ano).eq('semestre', sem).eq('checkpoint', 1);
+    if (!c1.error) (c1.data || []).forEach(function(x){ ntCp1[x.aluno_id] = x; });
+  }
   var feitos = ntAlunos.filter(function(a){ return ntNotas[a.id]; }).length;
   $('ntContagem').textContent = ntAlunos.length ? feitos + ' de ' + ntAlunos.length + ' com nota neste checkpoint' : '';
   $('ntLista').innerHTML = ntAlunos.length ? ntAlunos.map(function(a){
     var x = ntNotas[a.id];
     return '<button class="turma-card" data-nt="' + a.id + '"><span class="meio"><b>' + esc(a.nome) + '</b><span>' +
-      (x ? 'Média ' + nota1(x.media) + (x.turma_id !== tid ? ' · lançada em outra turma' : '') : 'Sem nota') + '</span></span>' +
+      (x ? 'Média ' + nota1(x.media) + (x.turma_id !== tid ? ' · lançada em outra turma' : '') : 'Sem nota') +
+      (cp === 2 ? (ntCp1[a.id] ? ' · CP1 ' + nota1(ntCp1[a.id].media) : ' · sem CP1') : '') + '</span></span>' +
       (x ? '<span class="estado ok">Lançada</span>' : '<span class="estado pend">Lançar</span>') + '</button>';
   }).join('') : '<div class="vazio">Nenhum aluno ativo nesta turma.</div>';
   document.querySelectorAll('#ntLista [data-nt]').forEach(function(b){
@@ -3410,6 +3427,14 @@ function abrirNota(alunoId){
   $('ntfComentario').value = x ? x.comentario || '' : '';
   $('ntfAviso').hidden = !x;
   if (x) $('ntfAviso').textContent = 'Este aluno já tem nota neste checkpoint' + (x.turma_id !== t.id ? ' (lançada em outra turma)' : '') + '. Salvar substitui.';
+  ntAtual.cp1 = Number($('ntCp').value) === 2 ? ntCp1[alunoId] || null : null;
+  var c1 = ntAtual.cp1, ref = $('ntfCp1');
+  ref.hidden = Number($('ntCp').value) !== 2;
+  if (c1) {
+    ref.innerHTML = '<b>Checkpoint 1 · média ' + nota1(c1.media) + '</b><span>Lançado em ' + isoBr(c1.data) +
+      '. As notas do CP1 aparecem com contorno em cada habilidade, para você comparar.</span>' +
+      (c1.comentario ? '<p>“' + esc(c1.comentario) + '”</p>' : '<p class="sem">Sem comentário no CP1.</p>');
+  } else ref.innerHTML = '<b>Sem nota no checkpoint 1</b><span>Este aluno não tem CP1 neste semestre. Se ele chegou nos últimos 60 dias do semestre, o relatório sai só com este checkpoint, com um aviso de aluno recém-chegado. Fora isso, o relatório precisa dos dois.</span>';
   desenharHabilidades();
   if (!(history.state && history.state.folha)) history.pushState({ folha: 1 }, '', location.href);
   $('ntFolha').hidden = false; $('ntFolha').scrollTop = 0; document.body.style.overflow = 'hidden';
@@ -3417,14 +3442,25 @@ function abrirNota(alunoId){
 function desenharHabilidades(){
   $('ntfHabs').innerHTML = HAB_CHAVES.map(function(k, i){
     var v = ntAtual.valores[k], bts = '';
-    for (var n = 0; n <= 10; n++) bts += '<button type="button" data-h="' + k + '" data-n="' + n + '"' + (v === n ? ' class="on"' : '') + '>' + n + '</button>';
-    return '<div class="pd-hab"><div class="pd-hab-nome"><span>' + HAB_NOMES[i] + '</span><b>' + (v == null ? '–' : v) + '</b></div><div class="pd-hab-bts">' + bts + '</div></div>';
+    var r1 = ntAtual.cp1 ? ntAtual.cp1[k] : null;
+    for (var n = 0; n <= 10; n++) {
+      var cls = (v === n ? 'on' : '') + (r1 === n ? ' cp1' : '');
+      bts += '<button type="button" data-h="' + k + '" data-n="' + n + '"' + (cls.trim() ? ' class="' + cls.trim() + '"' : '') + (r1 === n ? ' title="Nota do checkpoint 1"' : '') + '>' + n + '</button>';
+    }
+    var dif = (r1 != null && v != null) ? v - r1 : null;
+    var cab = '<span>' + HAB_NOMES[i] + (r1 != null ? ' <small class="pd-cp1">CP1: ' + r1 + '</small>' : '') + '</span><b>' + (v == null ? '–' : v) +
+      (dif ? ' <small class="pd-dif ' + (dif > 0 ? 'sobe' : 'desce') + '">' + (dif > 0 ? '▲' : '▼') + Math.abs(dif) + '</small>' : '') + '</b>';
+    return '<div class="pd-hab"><div class="pd-hab-nome">' + cab + '</div><div class="pd-hab-bts">' + bts + '</div></div>';
   }).join('');
   document.querySelectorAll('#ntfHabs [data-h]').forEach(function(b){
     b.addEventListener('click', function(){ ntAtual.valores[b.getAttribute('data-h')] = Number(b.getAttribute('data-n')); desenharHabilidades(); });
   });
   var vs = HAB_CHAVES.map(function(k){ return ntAtual.valores[k]; }).filter(function(v){ return v != null; });
   $('ntfMedia').textContent = vs.length ? (vs.reduce(function(s, v){ return s + v; }, 0) / vs.length).toFixed(2).replace('.', ',') : '–';
+  if (ntAtual.cp1 && vs.length === 8) {
+    var m2 = vs.reduce(function(s, v){ return s + v; }, 0) / 8, d = Math.round((m2 - Number(ntAtual.cp1.media)) * 100) / 100;
+    $('ntfMedia').textContent += ' (CP1 ' + nota1(ntAtual.cp1.media) + (d ? ', ' + (d > 0 ? '+' : '') + nota1(d) : '') + ')';
+  }
   $('ntfFaltam').textContent = vs.length < 8 ? 'Faltam ' + (8 - vs.length) + ' habilidade' + (8 - vs.length > 1 ? 's' : '') : 'Tudo preenchido';
 }
 function fecharNota(){ $('ntFolha').hidden = true; document.body.style.overflow = ''; }
@@ -3483,6 +3519,12 @@ async function abrirLinhaDoTempo(id){
         '<span class="pd-evo">' + (p.evolucao > 0 ? '+' : '') + nota1(p.evolucao) + '</span></div>' +
         '<button class="btn btn-principal" data-gera="semestral" data-ano="' + p.ano + '" data-sem="' + p.semestre + '">Gerar relatório do semestre</button></div>';
     }
+    if (p.parcial) {
+      return '<div class="pd-per"><b>' + esc(p.rotulo) + '</b><span>' + meta + '<br>Aluno novo' + (d.entrada ? ' (chegou em ' + esc(d.entrada) + ')' : '') +
+        ': o relatório sai com um checkpoint e um aviso de recém-chegado.</span>' +
+        '<div class="pd-per-notas"><span>' + (p.temCP2 ? 'CP2' : 'CP1') + ' <b>' + nota1(p.temCP2 ? p.mediaCP2 : p.mediaCP1) + '</b></span></div>' +
+        '<button class="btn btn-principal" data-gera="semestral" data-ano="' + p.ano + '" data-sem="' + p.semestre + '">Gerar relatório do semestre</button></div>';
+    }
     return '<div class="pd-per incompleto"><b>' + esc(p.rotulo) + '</b><span>' + meta + '<br>Falta o checkpoint ' + (p.temCP1 ? '2' : '1') + '. Sem os dois não dá para emitir.</span></div>';
   }).join('');
   if (d.podeFinal) h += '<button class="btn btn-claro" style="margin-top:4px" data-gera="final">Relatório completo, desde o Dia 1</button>';
@@ -3521,7 +3563,7 @@ async function produzirRelatorio(tipo, alunoId, ano, semestre, op){
     var d = q.data;
     if (!d.sucesso) return { ok: false, erro: d.erro || 'Não consegui montar o relatório' };
     var palco = $('relPalco');
-    palco.innerHTML = tipo === 'final' ? htmlFinal(d) : htmlSemestral(d);
+    palco.innerHTML = tipo === 'final' ? htmlFinal(d) : (d.periodo.parcial ? htmlSemestralParcial(d) : htmlSemestral(d));
     var per = tipo === 'final' ? 'Trajetória completa' : d.periodo.rotulo;
     var nome = (tipo === 'final' ? 'Relatorio_Final_' : 'Relatorio_') + d.aluno.replace(/\s+/g, '_') + (tipo === 'final' ? '' : ('_' + ano + '-' + semestre));
     var opt = { margin: [8, 0, 8, 0], filename: nome + '.pdf', image: { type: 'jpeg', quality: 0.98 },
@@ -3599,6 +3641,7 @@ function loteStatus(a){
     var p = (r.periodos || []).filter(function(x){ return Number(x.ano) === s.ano && Number(x.semestre) === s.sem; })[0];
     if (!p) base = { k: 'sem', rot: 'Sem checkpoint' };
     else if (p.completo) base = { k: 'pronto', rot: 'Pronto', per: p };
+    else if (p.parcial) base = { k: 'pronto', rot: 'Pronto · aluno novo', per: p };
     else base = p.temCP1 ? { k: 'falta2', rot: 'Falta CP2' } : { k: 'falta1', rot: 'Falta CP1' };
   }
   var em = loteEmissao(a);
@@ -4126,6 +4169,50 @@ async function alternarLicaoFolha(n, cb){
   if (r.error) { cb.checked = !marcar; return toast(traduzErro(r.error), true); }
   l.dada = marcar; l.data = marcar ? isoBr(dataAlvo) : ''; l.hoje = marcar;
   desenharLicoesFolha();
+}
+
+/* 6.0.0-beta.11: relatorio do semestre com 1 checkpoint (aluno que chegou nos ultimos 60 dias).
+   Usa as mesmas pecas do motor do app de sempre; so troca a comparacao CP1 x CP2 pelo ponto de partida. */
+function htmlSemestralParcial(d){
+  var p = d.periodo, c = p.cpUnico, m = _media(c.notas), nome = _primeiroNome(d.aluno);
+  var rotCp = c.checkpoint === 2 ? 'Checkpoint 2' : 'Checkpoint 1';
+  var freq = p.aulas ? (p.frequencia + '%') : '—';
+  var forte = 0, foco = -1, i;
+  for (i = 1; i < 8; i++) { if (c.notas[i] > c.notas[forte]) forte = i; }
+  for (i = 0; i < 8; i++) { if (i !== forte && (foco < 0 || c.notas[i] < c.notas[foco])) foco = i; }
+  var linhas = SKILLS_REL.map(function(s, k){ return '<tr><td>' + s + '</td><td class="n">' + selo(c.notas[k]) + '</td></tr>'; }).join('') +
+    '<tr style="background:#F5F4F0;"><td><b>Geral</b></td><td class="n">' + selo(m) + '</td></tr>';
+  var aviso = '<div style="border:1.5px solid #DB776B;background:#FDF3F0;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:8.6pt;line-height:1.5;color:#5b3a33;">' +
+    '<b style="color:#B0503F;">Sobre este relatório.</b> Como ' + _esc(nome) + ' chegou à Espresso English em ' + _esc(p.entrada || '') +
+    ', poucas semanas antes do fim do semestre, este relatório avaliativo traz as notas de apenas 1 checkpoint. Elas são o ponto de partida. ' +
+    'A partir do próximo semestre, com os dois checkpoints, o relatório vai mostrar o desenvolvimento completo, habilidade por habilidade.</div>';
+  var h = '<div class="rel"><div class="pg">'
+   + _cabRel('Relatório de Progresso', p.rotulo + ' · Espresso English')
+   + '<div class="hero"><div class="txt"><h2>' + nome + ', seja bem-vindo(a) à Espresso English!</h2><p>Este é o seu primeiro relatório. Sua média geral no ' + rotCp.toLowerCase()
+   + ' foi ' + conceito(m) + ': esse é o seu ponto de partida rumo ao ' + _proxNivel(p.nivel) + '.</p></div>'
+   + '<div class="salto">' + selo(m, 'g') + '</div></div>'
+   + aviso
+   + '<div class="ident">'
+   + '<div><span>Aluno</span> <b>' + _esc(d.aluno) + '</b></div>'
+   + '<div><span>Turma</span> <b>' + p.turmaId + (p.nivel ? (' · ' + p.nivel) : '') + '</b></div>'
+   + '<div><span>Professor(a)</span> <b>' + _esc(p.professor || '—') + '</b></div>'
+   + '<div><span>Frequência</span> <b>' + freq + '</b></div></div>'
+   + _trilha(p.nivel, m)
+   + '<div class="dest"><div><span>Ponto forte</span><b>' + SKILLS_REL[forte] + ' ' + selo(c.notas[forte]) + '</b><small>Sua habilidade mais firme hoje. Use ela como apoio para as outras.</small></div>'
+   + (foco >= 0 && c.notas[foco] < c.notas[forte] ? '<div><span>Próximo foco</span><b>' + SKILLS_REL[foco] + '</b><small>A habilidade com mais espaço para crescer rumo ao ' + _proxNivel(p.nivel) + '.</small></div>' : '')
+   + '</div>'
+   + '<div class="duas"><div style="flex:0 0 250px;"><h2>Perfil de habilidades</h2>'
+   + radarSVG([{ cor: '#5A7568', fill: 'rgba(90,117,104,.30)', notas: c.notas }], 250, true)
+   + '<div class="leg"><span><i style="background:#5A7568;"></i>' + rotCp + '</span></div></div>'
+   + '<div style="flex:1;"><h2>Conceito por habilidade</h2><table><tr><th>Habilidade</th><th style="text-align:center;">' + (c.checkpoint === 2 ? 'CP2' : 'CP1') + '</th></tr>' + linhas + '</table>'
+   + '</div></div>' + _pe(d) + '</div>';
+  h += '<div class="pg quebra">' + _cabRel('Relatório de Progresso', _esc(d.aluno) + ' · ' + p.rotulo)
+   + '<h2>Seu material no semestre</h2>' + _livrosPeriodo(p)
+   + _comentarios(p, true)
+   + '<div style="margin-top:12px;">' + _comoLer(p.nivel) + '</div>'
+   + '<div class="fecho">Small steps every week, big results every semester.</div>'
+   + _pe(d) + '</div>';
+  return CSS_REL + h + '</div>';
 }
 
 
