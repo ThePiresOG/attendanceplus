@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.12">
+<meta name="app-versao" content="6.0.0-beta.16">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -462,6 +462,13 @@ div.turma-card{cursor:pointer}
 .al-pe{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;font-size:13px;color:var(--cinza)}
 .al-pe .btn{width:auto;min-height:38px;font-size:13px;display:inline-flex}
 .al-pe select{height:38px;border:1px solid #CFCBC2;border-radius:8px;padding:0 6px;background:var(--branco)}
+.lb-l{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #F0EEE8;padding:10px 0}.lb-l:last-child{border-bottom:0}
+.lb-l .m{flex:1;min-width:190px}.lb-l .m b{display:block;font-size:15px}.lb-l .m span{font-size:13px;color:var(--cinza)}
+.lb-l .btn{width:auto;min-height:44px;font-size:14px}
+.lb-txt textarea{width:100%;min-height:112px;border:1px solid #CFCBC2;border-radius:10px;padding:10px;font:inherit;font-size:15px}
+.lb-h{font-size:13px;font-weight:700;color:var(--cinza);margin:14px 0 2px}.lb-h:first-child{margin-top:0}
+.lb-mais summary{cursor:pointer;font-size:14px;font-weight:600;padding:12px 0 4px;min-height:44px}
+.lb-pas{margin:0;padding:0;list-style:none;font-size:14px}.lb-pas li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0EEE8}
 </style>
 </head>
 <body>
@@ -711,6 +718,7 @@ div.turma-card{cursor:pointer}
       <div class="fi-topo"><div><h2>Dashboard financeiro</h2><p>Entradas e saídas pagas no mês, material didático e inadimplência.</p></div>
         <input type="month" id="fnMes" aria-label="Mês"></div>
       <div id="fnCorpo"></div>
+      <div class="fi-c"><h3>Histórico do sistema anterior <button class="btn btn-claro" id="hiBtn" style="width:auto;min-height:40px;font-size:14px">Importar relatório em PDF</button></h3><div class="corpo" id="hiTxt" style="font-size:14px;color:var(--cinza)"></div><input type="file" id="hiArq" accept="application/pdf,.pdf" multiple hidden></div>
       <div class="fi-c"><h3>Entradas e saídas do mês <button class="btn btn-principal" id="fnNovo" style="width:auto;min-height:40px;font-size:14px">Novo lançamento</button></h3><div class="corpo" id="fnLanc"></div></div>
       <p class="nota-rodape">As mensalidades pagas entram sozinhas no faturamento. Aqui ficam só as outras entradas (material, matrícula) e os custos.</p>
     </div>
@@ -724,6 +732,7 @@ div.turma-card{cursor:pointer}
         <button class="btn btn-claro" id="msAvulsa">Mensalidade avulsa</button>
         <button class="btn btn-claro" id="msConferir">Conferir com o Asaas</button>
       </div>
+      <div class="fi-c" id="lbCaixa" style="margin:0 0 14px"><h3><span>Lembretes automáticos no WhatsApp <span id="lbSelo"></span></span><button class="btn btn-claro" id="lbConfig" style="width:auto;min-height:40px;font-size:14px">Configurar</button></h3><div class="corpo" id="lbLista"></div></div>
       <div id="msResumo"></div>
       <div class="fi-barra"><input type="search" id="msBusca" placeholder="Buscar aluno" autocomplete="off"></div>
       <div class="chips" id="msChips"><button data-f="todas" class="on">Todas</button><button data-f="aberta">A receber</button><button data-f="vencida">Vencidas</button><button data-f="paga">Pagas</button><button data-f="semlink">Sem link</button><button data-f="atrasadas">Vencidas de todos os meses</button></div>
@@ -1059,7 +1068,7 @@ function mostrarEspera(a){
   mostrarTela('telaAguardando');
 }
 $('btnVerificar').addEventListener('click', decidirTela);
-async function sair(){ await sb.auth.signOut(); acesso = null; BASE = null; FIN = null; MS = []; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
+async function sair(){ await sb.auth.signOut(); acesso = null; BASE = null; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
 $('btnSairEspera').addEventListener('click', sair);
 $('btnSair').addEventListener('click', sair);
 
@@ -1524,6 +1533,9 @@ var CATALOGO = [
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.16', d: '23/12', itens: ['Mensalidades: lembretes automáticos no WhatsApp (7 dias antes, 3 dias antes, no dia e no dia seguinte), sem clique. Confere no Asaas quem já pagou, mostra quem recebeu e traz as respostas. Fica desligado até conectar o WhatsApp da escola.'] },
+  { v: '6.0.0-beta.14', d: '23/12', itens: ['Dashboard financeiro: importa o relatório "Contas a receber" do sistema anterior direto do PDF, confere o total e preenche os gráficos.', 'Ficha do aluno: pagamentos do sistema anterior aparecem no bloco Mensalidades.'] },
+  { v: '6.0.0-beta.13', d: '23/12', itens: ['Mensalidades em atraso: o sistema calcula o valor de tabela (sem o desconto de pontualidade), multa de 2% e juros de 1% ao mês, e troca o link pelo valor certo.', 'Mensalidades de contratos começados até 2026 entram marcadas como boleto antigo, para ninguém ser cobrado duas vezes.'] },
   { v: '6.0.0-beta.12', d: '23/12', itens: ['Painel do dono e Dashboard financeiro (só gestão): faturamento, custos, resultado, ticket médio, material didático e inadimplência, com os últimos 12 meses.', 'Mensalidades e cobranças (só gestão): o mês montado pelos contratos, link de pagamento pelo Asaas e baixa automática. Em ambiente de testes.', 'Alunos: no computador, a lista virou tabela, com resumo do aluno ao clicar.', 'Ficha: a recepção corrige a data de entrada na escola.'] },
   { v: '6.0.0-beta.11', d: '19/12', itens: ['Assessment: aluno que chegou nos últimos 60 dias do semestre tem relatório com um checkpoint só, com um aviso de recém-chegado e o ponto de partida dele.'] },
   { v: '6.0.0-beta.10', d: '19/12', itens: ['Lançar notas: no checkpoint 2, cada habilidade mostra a nota do checkpoint 1 (contorno dourado), a diferença e o comentário que você escreveu no CP1.'] },
@@ -4456,24 +4468,26 @@ async function carregarFinanceiro(){
   if (er) { $('fnCorpo').innerHTML = '<div class="vazio">' + esc(traduzErro(er.error)) + '</div>'; return; }
   FIN = q[0].data; finCats = q[1].data; desenharFinanceiro(); desenharLancamentos(q[2].data || []);
 }
-function lucro(x){ return x.fat > 0 ? 100 * x.res / x.fat : null; }
+function lucro(x){ return x.fat > 0 && x.cus > 0 ? 100 * x.res / x.fat : null; }   // sem custo lancado, 100% de lucro seria enganoso
 function desenharFinanceiro(){
   var d = FIN, s = d.serie, m = s[s.length - 1], lu = lucro(m), pc = d.ativos ? (100 * d.inad_alunos / d.ativos).toFixed(1).replace('.', ',') : '0';
   var g = function(id, tit){ return '<div class="fi-c"><h3>' + tit + '</h3><div class="corpo"><div class="fi-graf" id="' + id + '"></div></div></div>'; };
   var antes = d.primeiro_dado == null || d.primeiro_dado > s[0].mes;
   $('fnCorpo').innerHTML = faixaTeste(d.ambiente) + '<div class="fi-tit">Resultado do mês</div><div class="fi-g q6">' +
     quadro('vd', 'dinheiro', 'Faturamento', rs(m.fat), 'recebido no mês') + quadro('rs', 'menos', 'Custos pagos', rs(m.cus), d.a_pagar > 0 ? rs(d.a_pagar) + ' a pagar em aberto' : 'nada a pagar em aberto') +
-    quadro('az', 'linha', 'Resultado', rs(m.res), 'faturamento menos custos') + quadro('am', 'pct', 'Lucratividade', lu == null ? '–' : lu.toFixed(1).replace('.', ',') + '%', 'resultado ÷ faturamento') +
-    quadro('cz', 'etiqueta', 'Ticket médio (base)', rs(m.base), 'cobrado no mês ÷ alunos ativos') + quadro('cz', 'etiqueta', 'Ticket médio (novas)', rs(m.novas), 'alunos que entraram no mês') + '</div>' +
+    quadro('az', 'linha', 'Resultado', rs(m.res), 'faturamento menos custos') + quadro('am', 'pct', 'Lucratividade', lu == null ? '–' : lu.toFixed(1).replace('.', ',') + '%', lu == null ? 'sem custos lançados no mês' : 'resultado ÷ faturamento') +
+    quadro('cz', 'etiqueta', 'Ticket médio (base)', rs(m.base), 'média por aluno cobrado no mês') + quadro('cz', 'etiqueta', 'Ticket médio (novas)', rs(m.novas), 'primeira mensalidade no mês') + '</div>' +
     '<div class="fi-duas"><div><div class="fi-tit">Material didático</div><div class="fi-g q3">' + quadro('vd', 'livro', 'Faturamento MD', rs(m.md_v), 'vendas recebidas no mês') + quadro('rs', 'carrinho', 'Custo MD', rs(m.md_c), 'compras pagas no mês') + quadro('az', 'linha', 'Resultado MD', rs(m.md_v - m.md_c)) + '</div>' +
       '<div class="fi-nota am">Contam os lançamentos na categoria Material didático.</div></div>' +
     '<div><div class="fi-tit">Inadimplência</div><div class="fi-g q3">' + quadro('rs', 'sai', 'Alunos inadimplentes', d.inad_alunos) + quadro('rs', 'pct', '% dos ativos', pc + '%') + quadro('rs', 'alerta', 'Valor em aberto', rs(m.inad)) + '</div>' +
-      '<div class="fi-nota rs">Parcelas com vencimento no mês, já vencidas e não pagas. Somando todos os meses: <b>' + rs(d.inad_total) + '</b>.</div></div></div>' +
+      '<div class="fi-nota rs">Parcelas do sistema novo com vencimento no mês, já vencidas e não pagas. Somando todos os meses: <b>' + rs(d.inad_total) + '</b>.</div></div></div>' +
     '<div class="fi-tit">Últimos 12 meses</div>' + (antes ? '<div class="fi-nota am" style="margin-top:0">' + (d.primeiro_dado ? 'O sistema novo tem dados desde ' + dBr(d.primeiro_dado) + '. Os meses antes disso aparecem vazios.' : 'Ainda não há mensalidades nem lançamentos no sistema novo. Os gráficos enchem conforme o uso.') + '</div>' : '') +
+    (s.some(function(x){ return x.fat > 0; }) && !s.some(function(x){ return x.cus > 0; }) ? '<div class="fi-nota am"><b>Os custos ainda não foram lançados.</b> Por isso o resultado está igual ao faturamento e a lucratividade fica em branco.</div>' : '') +
     g('gFat', 'Faturamento × custos pagos') + '<div class="fi-duas">' + g('gRes', 'Resultado') + g('gLuc', 'Lucratividade') + '</div><div class="fi-duas">' + g('gTic', 'Ticket médio: base × novas') + g('gMd', 'Material didático: vendas × compras') + '</div>' +
     '<div class="fi-duas">' + g('gMdr', 'Resultado do material didático') + g('gIna', 'Inadimplência (valor em aberto)') + '</div>' +
     '<details class="historico"><summary>Ver os 12 meses em tabela</summary><div class="fi-rol"><table class="fi-tab"><thead><tr><th>Mês</th>' + ['Faturamento', 'Custos', 'Resultado', 'Lucratividade', 'Ticket base', 'Ticket novas', 'MD vendas', 'MD compras', 'Em aberto'].map(function(x){ return '<th class="n">' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
     s.map(function(x){ var l = lucro(x); return '<tr><td>' + mesCurto(x.mes) + '</td>' + [rs(x.fat), rs(x.cus), rs(x.res), l == null ? '–' : l.toFixed(1).replace('.', ',') + '%', rs(x.base), rs(x.novas), rs(x.md_v), rs(x.md_c), rs(x.inad)].map(function(v){ return '<td class="n">' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></details>';
+  var hi = d.historico || {}; $('hiTxt').innerHTML = hi.linhas ? '<b>' + hi.linhas.toLocaleString('pt-BR') + ' pagamentos</b> importados, de ' + dBr(hi.de) + ' a ' + dBr(hi.ate) + '. Pode importar de novo quando quiser: o que já entrou não repete.' : 'Escolha o relatório "Contas a receber" em PDF (pode ser mais de um de uma vez).';
   desenharGraficos();
 }
 function desenharGraficos(){
@@ -4524,6 +4538,49 @@ function abrirLancamento(x){
   };
 }
 
+/* ---------- HISTORICO: le o PDF "Contas a receber" do sistema anterior, no proprio navegador ---------- */
+var _pdfjs = null;
+function carregarPdfjs(){
+  if (!_pdfjs) { var b = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/', um = function(u){ return new Promise(function(ok, nao){ var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = function(){ nao(new Error('Não consegui carregar o leitor de PDF. Confira a internet.')); }; document.head.appendChild(s); }); };
+    _pdfjs = um(b + 'pdf.min.js').then(function(){ return um(b + 'pdf.worker.min.js'); }).then(function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc = b + 'pdf.worker.min.js'; return window.pdfjsLib; }); _pdfjs.catch(function(){ _pdfjs = null; }); }
+  return _pdfjs;
+}
+function numBr(t){ return Number(t.replace(/\./g, '').replace(',', '.')); }
+async function lerRelatorio(arq){
+  var lib = await carregarPdfjs(), doc = await lib.getDocument({ data: await arq.arrayBuffer(), isEvalSupported: false }).promise, linhas = [], total = null, soltas = 0;
+  var V = 'R\\$\\s*([\\d.]+,\\d\\d)\\s*', D = '(\\d\\d)/(\\d\\d)/(\\d{4})\\s*', RX = new RegExp('^(\\d+)\\s+(.+?)\\s*' + V + V + V + D + D + '([a-zà-ú]+)\\s+pago$', 'i');
+  for (var p = 1; p <= doc.numPages; p++) {
+    var it = (await (await doc.getPage(p)).getTextContent()).items.filter(function(i){ return i.str.trim(); }).map(function(i){ return { t: i.str, x: i.transform[4], y: i.transform[5], w: i.width, h: Math.abs(i.transform[3]) || 8 }; });
+    var gr = []; it.sort(function(a, b){ return b.y - a.y; }).forEach(function(i){ var g = gr[gr.length - 1]; if (g && Math.abs(g.y - i.y) < 3) g.i.push(i); else gr.push({ y: i.y, i: [i] }); });
+    gr.forEach(function(g){
+      var txt = '', fim = null; g.i.sort(function(a, b){ return a.x - b.x; }).forEach(function(i){ if (fim != null && i.x - fim > i.h * .12) txt += ' '; txt += i.t; fim = i.x + i.w; });
+      txt = txt.replace(/\s+/g, ' ').trim(); var m = RX.exec(txt);
+      if (m) linhas.push({ codigo: Number(m[1]), nome: m[2], original: numBr(m[3]), em_dia: numBr(m[4]), pago: numBr(m[5]), vencimento: m[8] + '-' + m[7] + '-' + m[6], pago_em: m[11] + '-' + m[10] + '-' + m[9], forma: m[12] });
+      else { var q = /Quantidade de contas:\s*([\d.]+)\s*R\$\s*([\d.,]+)\s*R\$\s*([\d.,]+)\s*R\$\s*([\d.,]+)/.exec(txt); if (q) total = { n: Number(q[1].replace(/\./g, '')), pago: numBr(q[4]) }; else if (/\d\d\/\d\d\/\d{4}.*\d\d\/\d\d\/\d{4}/.test(txt) && !/per[ií]odo/i.test(txt)) soltas++; }
+    });
+  }
+  var soma = Math.round(linhas.reduce(function(a, l){ return a + l.pago * 100; }, 0)) / 100;
+  return { nome: arq.name, linhas: linhas, soma: soma, total: total, ok: !!total && total.n === linhas.length && Math.abs(total.pago - soma) < .005 && !soltas };
+}
+$('hiBtn').addEventListener('click', function(){ $('hiArq').value = ''; $('hiArq').click(); });
+$('hiArq').addEventListener('change', async function(){
+  var fs = [].slice.call(this.files || []); if (!fs.length) return;
+  var b = $('hiBtn'); b.disabled = true; b.textContent = 'Lendo o PDF...';
+  try {
+    var rs_ = []; for (var i = 0; i < fs.length; i++) rs_.push(await lerRelatorio(fs[i]));
+    var bons = rs_.filter(function(r){ return r.ok; }), ruins = rs_.filter(function(r){ return !r.ok; });
+    abrirModal('<h3>Conferência do relatório</h3>' + rs_.map(function(r){ return '<div class="fi-nota ' + (r.ok ? 'vd' : 'rs') + '"><b>' + esc(r.nome) + '</b><br>' + (r.ok ? r.linhas.length + ' pagamentos, somando ' + rs(r.soma) + '. Igual ao total do relatório.' : r.total ? 'Li ' + r.linhas.length + ' de ' + r.total.n + ' contas (' + rs(r.soma) + ' de ' + rs(r.total.pago) + '). Não vou importar este arquivo.' : 'Não parece ser o relatório "Contas a receber" do sistema anterior.') + '</div>'; }).join('') +
+      '<div class="fi-ac">' + (bons.length ? '<button class="btn btn-principal" id="hiOk">Importar ' + bons.reduce(function(a, r){ return a + r.linhas.length; }, 0) + ' pagamentos</button>' : '') + '</div>');
+    if (bons.length) $('hiOk').onclick = async function(){
+      this.disabled = true; this.textContent = 'Importando...'; var nv = 0, u = null;
+      for (var k = 0; k < bons.length; k++) { var r = await sb.rpc('importar_historico', { p_linhas: bons[k].linhas }); if (r.error) { this.disabled = false; this.textContent = 'Tentar de novo'; return toast(traduzErro(r.error), true); } nv += r.data.novas; u = r.data; }
+      $('fiModal').innerHTML = '<h3>Histórico importado</h3><div class="fi-nota vd"><b>' + nv + ' pagamentos novos</b>' + (nv < bons.reduce(function(a, r){ return a + r.linhas.length; }, 0) ? ' (os outros já estavam no sistema)' : '') + '. Total no histórico: ' + u.total.toLocaleString('pt-BR') + '.</div>' + (u.sem_ficha ? '<p style="font-size:14px">' + u.sem_ficha + ' pessoas do relatório não têm ficha no sistema novo (ex-alunos antigos). Os valores entram nos gráficos do mesmo jeito.</p>' : '') + '<div class="fi-ac"><button class="btn btn-principal" id="hiFim">Ver os gráficos</button></div>';
+      $('hiFim').onclick = fecharModal; carregarFinanceiro();
+    };
+  } catch (e) { toast((e && e.message) || 'Não consegui ler esse PDF.', true); }
+  b.disabled = false; b.textContent = 'Importar relatório em PDF';
+});
+
 /* ---------- MENSALIDADES E COBRANCAS ---------- */
 var MS = [], msFiltro = 'todas', msAmb = null, msOcupado = false;
 var SIT_TXT = { aberta: 'A receber', vencida: 'Vencida', paga: 'Paga', contestada: 'Contestada', estornada: 'Estornada', cancelada: 'Cancelada' };
@@ -4545,6 +4602,7 @@ async function carregarMensalidades(){
   var mes = $('msMes').value, fl = msFiltro === 'atrasadas';
   $('msLista').innerHTML = '<div class="vazio">Carregando as mensalidades...</div>'; $('msResumo').innerHTML = '';
   if (!msAmb) conferirServico();
+  carregarLembretes();
   if (!await carregarBase()) return;
   var r = await lerMensalidades(function(q){ return fl ? q.eq('situacao', 'vencida') : q.gte('vencimento', mes + '-01').lt('vencimento', fimDoMes(mes)); });
   if (mes !== $('msMes').value || fl !== (msFiltro === 'atrasadas')) return;
@@ -4562,7 +4620,7 @@ async function conferirServico(){
 function nomeDo(m){ return nomeAluno(m.aluno_id); }
 function selosMs(m){
   var h = '<span class="fi-sit ' + m.situacao + '">' + SIT_TXT[m.situacao] + (m.situacao === 'paga' ? ' em ' + dBr(m.pago_em) : '') + '</span>';
-  if (['paga', 'cancelada'].indexOf(m.situacao) < 0) h += ' ' + (m.fora ? '<span class="fi-sit">cobrada por fora</span>' : linkPronto(m) ? '<span class="fi-sit">link pronto</span>' : linkAtivo(m) ? '<span class="fi-sit incerta">link em dúvida</span>' : m.envio === 'recusada' ? '<span class="fi-sit vencida">link recusado</span>' : '');
+  if (['paga', 'cancelada'].indexOf(m.situacao) < 0) h += ' ' + (m.fora ? '<span class="fi-sit">boleto antigo</span>' : linkPronto(m) ? '<span class="fi-sit">link pronto</span>' : linkAtivo(m) ? '<span class="fi-sit incerta">link em dúvida</span>' : m.envio === 'recusada' ? '<span class="fi-sit vencida">link recusado</span>' : '');
   return h;
 }
 function desenharMensalidades(){
@@ -4590,7 +4648,7 @@ function contatoDe(alunoId){ var d = BASE.dados[alunoId] || {}, a = nomeAluno(al
 function msgCobranca(m){
   var c = contatoDe(m.aluno_id), menor = c.quem !== nomeDo(m), venc = m.cobranca_vencimento || m.vencimento;
   return 'Olá, ' + _primeiro(c.quem) + '! Aqui é da Espresso English. ' + (m.situacao === 'vencida' ? 'A mensalidade' : 'Segue o link da mensalidade') + (menor ? ' de ' + _primeiro(nomeDo(m)) : '') + ' de ' + mesCurto(m.competencia).toLowerCase() +
-    ', no valor de ' + rs(m.valor) + (m.situacao === 'vencida' ? ', venceu em ' : ', com vencimento em ') + dBr(venc) + (m.situacao === 'vencida' ? '. Se já pagou, pode desconsiderar. O link é este: ' : ': ') + m.link + ' Dá para pagar com Pix, boleto ou cartão. Qualquer dúvida, é só chamar por aqui.';
+    ', no valor de ' + rs(m.cobranca_valor || m.valor) + (m.situacao === 'vencida' ? ', venceu em ' : ', com vencimento em ') + dBr(venc) + (m.situacao === 'vencida' ? '. Se já pagou, pode desconsiderar. O link é este: ' : ': ') + m.link + ' Dá para pagar com Pix, boleto ou cartão. Qualquer dúvida, é só chamar por aqui.';
 }
 async function lerUma(id){ var r = await sb.from('mensalidades_situacao').select('*').eq('id', id).maybeSingle(); if (r.error) toast(traduzErro(r.error), true); return r.data; }
 async function abrirMensalidade(id, depois){
@@ -4601,16 +4659,20 @@ async function abrirMensalidade(id, depois){
     if (amb === 'producao' && contatoDe(m.aluno_id).fone) bt('mWhats', 'Enviar no WhatsApp', 'btn-principal');
     bt('mCopiar', 'Copiar link', amb === 'producao' ? '' : 'btn-principal'); bt('mAbrir', 'Abrir link');
   }
+  var hoje_ = hojeIso(), atras = viva && m.vencimento < hoje_, vh = Number(m.valor_hoje || m.valor), linkVelho = atras && linkPronto(m) && m.cobranca_vencimento < hoje_ && !m.fora;
+  if (linkVelho) bt('mAtual', 'Trocar por link com multa e juros', 'btn-principal');
   if (podeGerar(m)) bt('mGerar', linkAtivo(m) ? 'Tentar de novo' : 'Gerar link de pagamento', 'btn-principal');
   if (m.cobranca_id && linkAtivo(m)) bt('mConf', 'Conferir situação');
   if (viva) { bt('mBaixa', 'Dar baixa manual'); if (linkAtivo(m)) bt('mCancLink', 'Cancelar link', 'btn-perigo'); else { bt('mEditar', 'Editar'); bt('mCancelar', 'Cancelar mensalidade', 'btn-perigo'); } }
   if (m.situacao === 'paga' && m.pago_forma !== 'link') bt('mDesf', 'Desfazer baixa', 'btn-perigo');
   var formas = { link: 'pelo link', pix: 'Pix', boleto: 'boleto', cartao: 'cartão', dinheiro: 'dinheiro', transferencia: 'transferência', outro: 'outra forma' };
-  abrirModal('<h3>' + esc(nomeDo(m)) + '</h3><div>' + selosMs(m) + '</div><h4>' + esc(m.descricao) + '</h4><div class="fi-det"><div><b>Valor</b>' + rs(m.valor) + '</div><div><b>Vencimento</b>' + dBr(m.vencimento) + '</div>' +
+  abrirModal('<h3>' + esc(nomeDo(m)) + '</h3><div>' + selosMs(m) + '</div><h4>' + esc(m.descricao) + '</h4><div class="fi-det"><div><b>Valor</b>' + rs(m.valor) + (Number(m.valor_tabela) > Number(m.valor) ? ' em dia' : '') + '</div><div><b>Vencimento</b>' + dBr(m.vencimento) + '</div>' +
+    (Number(m.valor_tabela) > Number(m.valor) ? '<div><b>Valor de tabela</b>' + rs(m.valor_tabela) + '</div>' : '') + (atras ? '<div><b>Para pagar hoje</b>' + rs(vh) + '</div>' : '') +
+    (linkAtivo(m) && Number(m.cobranca_valor) !== Number(m.valor) ? '<div><b>Valor do link</b>' + rs(m.cobranca_valor) + '</div>' : '') +
     (m.situacao === 'paga' ? '<div><b>Pago</b>' + rs(m.valor_pago) + ' em ' + dBr(m.pago_em) + '</div><div><b>Forma</b>' + (formas[m.pago_forma] || '') + '</div>' : '') +
     (linkAtivo(m) ? '<div><b>Vencimento do link</b>' + dBr(m.cobranca_vencimento) + '</div><div><b>Conferida</b>' + (m.situacao_em ? dataBr(m.situacao_em) : 'ainda não') + '</div>' : '') + '</div>' +
     (m.erro_mensagem && viva ? '<div class="fi-nota rs">' + esc(m.erro_mensagem) + '</div>' : '') +
-    (m.fora && viva ? '<div class="fi-nota am">Marcada como cobrada por fora: o sistema não gera outro link. Quando o aluno pagar, dê baixa manual.</div>' : '') +
+    (m.fora && viva ? '<div class="fi-nota am">O boleto desta mensalidade já foi emitido no Asaas antes do sistema novo, então aqui não se gera outro link. Quando o aluno pagar, dê baixa manual.</div>' : '') +
     (linkPronto(m) && viva && amb !== 'producao' ? '<div class="fi-nota am">Link de teste: não envie para o aluno.</div>' : '') +
     '<div class="fi-ac">' + b.join('') + '</div>');
   var liga = function(idb, f){ if ($(idb)) $(idb).onclick = async function(){ var eu = this; eu.disabled = true; try { await f(eu); } finally { eu.disabled = false; } }; };
@@ -4618,16 +4680,27 @@ async function abrirMensalidade(id, depois){
   liga('mCopiar', async function(){ try { await navigator.clipboard.writeText(m.link); toast('Link copiado.'); } catch (e) { await perguntar('Copie o link', '', '<div class="campo"><input readonly value="' + esc(m.link) + '"></div>', 'Fechar', null); } });
   liga('mAbrir', async function(){ if (/^https:\/\//.test(m.link)) window.open(m.link, '_blank', 'noopener'); });
   liga('mWhats', async function(){ window.open(linkWhats(contatoDe(m.aluno_id).fone, msgCobranca(m)), 'espresso_whats'); });
-  liga('mGerar', async function(eu){
-    var v = null;
-    if (!linkAtivo(m) && m.vencimento < hojeIso()) {
-      v = await perguntar('Nova data para o link', 'O vencimento original (' + dBr(m.vencimento) + ') já passou. O valor continua ' + rs(m.valor) + ', sem multa nem juros.', '<div class="campo"><label for="mNova">Vencimento do link</label><input type="date" id="mNova" min="' + hojeIso() + '" value="' + hojeMais(2) + '"></div>', 'Gerar link', 'Voltar', function(){ return $('mNova').value; });
-      if (!v) return;
-    }
+  var pedeNova = function(titulo){
+    var dias = Math.round((new Date(hoje_ + 'T12:00:00') - new Date(m.vencimento + 'T12:00:00')) / 864e5);
+    return perguntar(titulo, 'Venceu em ' + dBr(m.vencimento) + ', há ' + dias + (dias === 1 ? ' dia.' : ' dias.'),
+      '<label class="pd-chk"><input type="checkbox" id="mEnc" checked> <span>Cobrar <b>' + rs(vh) + '</b>: ' + (Number(m.valor_tabela) > Number(m.valor) ? 'valor de tabela (' + rs(m.valor_tabela) + ')' : 'mensalidade') + ', multa de 2% e juros de 1% ao mês até hoje. Desmarque para cobrar só ' + rs(m.valor) + '.</span></label>' +
+      '<div class="campo"><label for="mNova">Vencimento do novo link</label><input type="date" id="mNova" min="' + hoje_ + '" value="' + hojeMais(2) + '"></div>', 'Gerar link', 'Voltar', function(){ return { d: $('mNova').value, e: $('mEnc').checked }; });
+  };
+  var gera = async function(eu, v){
     eu.textContent = 'Gerando... pode levar até 2 minutos';
-    var r = await servidorCob({ acao: 'gerar', id: m.id, vencimento: v });
+    var r = await servidorCob({ acao: 'gerar', id: m.id, vencimento: v ? v.d : null, encargos: !!(v && v.e) });
     if (depois) depois();
     toast(r.erro || 'Link pronto.', !!r.erro); if ($('fiFundo')) abrirMensalidade(id, depois);
+  };
+  liga('mGerar', async function(eu){
+    var v = null; if (!linkAtivo(m) && atras) { v = await pedeNova('Nova data para o link'); if (!v) return; if (!v.d) return toast('Escolha a data.', true); }
+    await gera(eu, v);
+  });
+  liga('mAtual', async function(eu){
+    var v = await pedeNova('Trocar o link de ' + _primeiro(nomeDo(m))); if (!v) return; if (!v.d) return toast('Escolha a data.', true);
+    eu.textContent = 'Cancelando o link antigo...';
+    var c = await servidorCob({ acao: 'cancelar', id: m.cobranca_id }); if (c.erro) { toast(c.erro, true); if (depois) depois(); return abrirMensalidade(id, depois); }
+    await gera(eu, v);
   });
   liga('mConf', async function(){ var r = await servidorCob({ acao: 'consultar', id: m.cobranca_id }); if (r.erro) return toast(r.erro, true); toast('Situação atualizada.'); if (depois) depois(); abrirMensalidade(id, depois); });
   liga('mCancLink', async function(){
@@ -4635,8 +4708,8 @@ async function abrirMensalidade(id, depois){
     var r = await servidorCob({ acao: 'cancelar', id: m.cobranca_id }); toast(r.erro || 'Link cancelado.', !!r.erro); if (depois) depois(); abrirMensalidade(id, depois);
   });
   liga('mBaixa', async function(){
-    var v = await perguntar('Dar baixa manual', linkAtivo(m) ? 'O link ativo vai ser cancelado antes, para o aluno não pagar duas vezes.' : 'Use quando o aluno pagou por fora do link.',
-      '<div class="campo"><label for="bxData">Pago em</label><input type="date" id="bxData" max="' + hojeIso() + '" value="' + hojeIso() + '"></div><div class="campo"><label for="bxValor">Valor recebido</label><input id="bxValor" inputmode="decimal" value="' + Number(m.valor).toFixed(2).replace('.', ',') + '"></div>' +
+    var v = await perguntar('Dar baixa manual', linkAtivo(m) ? 'O link ativo vai ser cancelado antes, para o aluno não pagar duas vezes.' : 'Use quando o aluno pagou por fora do link.' + (atras ? ' Com multa e juros até hoje: ' + rs(vh) + '. Em dia: ' + rs(m.valor) + '.' : ''),
+      '<div class="campo"><label for="bxData">Pago em</label><input type="date" id="bxData" max="' + hojeIso() + '" value="' + hojeIso() + '"></div><div class="campo"><label for="bxValor">Valor recebido</label><input id="bxValor" inputmode="decimal" value="' + (atras ? vh : Number(m.valor)).toFixed(2).replace('.', ',') + '"></div>' +
       '<div class="campo"><label for="bxForma">Forma</label><select id="bxForma"><option value="pix">Pix</option><option value="boleto">Boleto</option><option value="cartao">Cartão</option><option value="dinheiro">Dinheiro</option><option value="transferencia">Transferência</option><option value="outro">Outra</option></select></div>', 'Dar baixa', 'Voltar',
       function(){ return { d: $('bxData').value, v: lerValor($('bxValor').value), f: $('bxForma').value }; });
     if (!v) return; if (!v.d || !v.v) return toast('Confira a data e o valor.', true);
@@ -4652,12 +4725,14 @@ function formMensalidade(m, depois){
   var al = BASE.alunos.filter(function(a){ return a.situacao === 'ativo'; });
   abrirModal('<h3>' + (m ? 'Editar mensalidade de ' + esc(_primeiro(nomeDo(m))) : 'Mensalidade avulsa') + '</h3><div style="height:10px"></div>' +
     (m ? '' : '<div class="campo"><label for="fmAluno">Aluno</label><select id="fmAluno"><option value="">Escolha</option>' + al.map(function(a){ return '<option value="' + a.id + '">' + esc(a.nome) + '</option>'; }).join('') + '</select></div>') +
-    '<div class="campo"><label for="fmDesc">Descrição</label><input id="fmDesc" value="' + esc(m ? m.descricao : '') + '" placeholder="Mensalidade"></div><div class="campo"><label for="fmValor">Valor</label><input id="fmValor" inputmode="decimal" placeholder="0,00" value="' + (m ? Number(m.valor).toFixed(2).replace('.', ',') : '') + '"></div>' +
+    '<div class="campo"><label for="fmDesc">Descrição</label><input id="fmDesc" value="' + esc(m ? m.descricao : '') + '" placeholder="Mensalidade"></div><div class="campo"><label for="fmValor">Valor para quem paga em dia</label><input id="fmValor" inputmode="decimal" placeholder="0,00" value="' + (m ? Number(m.valor).toFixed(2).replace('.', ',') : '') + '"></div>' +
+    '<div class="campo"><label for="fmTab">Valor de tabela, sem o desconto de pontualidade (vazio se não tem desconto)</label><input id="fmTab" inputmode="decimal" placeholder="0,00" value="' + (m && m.valor_tabela ? Number(m.valor_tabela).toFixed(2).replace('.', ',') : '') + '"></div>' +
     '<div class="campo"><label for="fmVenc">Vencimento</label><input type="date" id="fmVenc" value="' + (m ? m.vencimento : '') + '"></div><label class="pd-chk"><input type="checkbox" id="fmFora"' + (m && m.fora ? ' checked' : '') + '> O aluno já tem boleto ou carnê emitido por fora</label><div class="fi-ac"><button class="btn btn-principal" id="fmSalvar">Salvar</button></div>');
   $('fmSalvar').onclick = async function(){
     var v = lerValor($('fmValor').value), dt = $('fmVenc').value; if (!m && !$('fmAluno').value) return toast('Escolha o aluno.', true); if (!v) return toast('Confira o valor.', true); if (!dt) return toast('Escolha o vencimento.', true);
+    var tb = $('fmTab').value.trim() ? lerValor($('fmTab').value) : v; if (!tb || tb < v) return toast('O valor de tabela não pode ser menor que o valor em dia.', true);
     this.disabled = true;
-    var r = await sb.rpc('salvar_mensalidade', { p_id: m ? m.id : null, p_aluno: m ? m.aluno_id : Number($('fmAluno').value), p_mes: dt.slice(0, 7) + '-01', p_valor: v, p_vencimento: dt, p_descricao: $('fmDesc').value, p_fora: $('fmFora').checked });
+    var r = await sb.rpc('salvar_mensalidade', { p_id: m ? m.id : null, p_aluno: m ? m.aluno_id : Number($('fmAluno').value), p_mes: dt.slice(0, 7) + '-01', p_valor: v, p_vencimento: dt, p_descricao: $('fmDesc').value, p_fora: $('fmFora').checked, p_tabela: tb });
     this.disabled = false; if (r.error) return toast(/duplicate key/.test(r.error.message) ? 'Este aluno já tem uma mensalidade avulsa neste mês.' : traduzErro(r.error), true);
     fecharModal(); toast('Mensalidade salva.'); if (depois) depois();
   };
@@ -4667,8 +4742,8 @@ $('msCriar').addEventListener('click', async function(){
   var mes = $('msMes').value; this.disabled = true; var r = await sb.rpc('previa_mensalidades', { p_mes: mes + '-01' }); this.disabled = false;
   if (r.error) return toast(traduzErro(r.error), true);
   var com = r.data.filter(function(x){ return x.contrato_id && !x.ja_existe; }), ja = r.data.filter(function(x){ return x.ja_existe; }).length, sem = r.data.filter(function(x){ return !x.contrato_id; });
-  abrirModal('<h3>Mensalidades de ' + mesCurto(mes + '-01') + '</h3><p style="margin:4px 0;font-size:14px;color:var(--cinza)">Montadas pelos contratos. Confira e desmarque o que não vale' + (ja ? '. ' + ja + ' já existem' : '') + '.</p>' +
-    (com.length ? '<div class="fi-prev">' + com.map(function(x){ return '<label><input type="checkbox" data-k="' + x.contrato_id + '" data-v="' + x.valor + '"' + (x.aviso ? '' : ' checked') + '><span class="m">' + esc(x.nome) + '<small>Contrato ' + x.numero + ' · parcela ' + x.parcela + ' de ' + x.parcelas + ' · vence ' + dBr(x.vencimento) + (x.sem_cpf ? ' · <b style="color:#8E3A2C">sem CPF de quem paga</b>' : '') + (x.aviso ? '<br><b style="color:#8E3A2C">' + esc(x.aviso) + '</b>' : '') + '</small></span><b>' + rs(x.valor) + '</b></label>'; }).join('') + '</div>' : '<div class="vazio">Nada novo para criar neste mês.</div>') +
+  abrirModal('<h3>Mensalidades de ' + mesCurto(mes + '-01') + '</h3><p style="margin:4px 0;font-size:14px;color:var(--cinza)">Montadas pelos contratos. Confira e desmarque o que não vale. Contratos começados até 2026 já têm boleto no Asaas: entram só para controle, sem link novo' + (ja ? '. ' + ja + ' ficam de fora porque já foram criadas ou pagas' : '') + '.</p>' +
+    (com.length ? '<div class="fi-prev">' + com.map(function(x){ return '<label><input type="checkbox" data-k="' + x.contrato_id + '" data-v="' + x.valor + '"' + (x.aviso ? '' : ' checked') + '><span class="m">' + esc(x.nome) + '<small>Contrato ' + x.numero + ' · parcela ' + x.parcela + ' de ' + x.parcelas + ' · vence ' + dBr(x.vencimento) + (x.fora ? ' · boleto já emitido no Asaas' : ' · <b style="color:#1F6B47">link pelo sistema</b>') + (x.sem_cpf && !x.fora ? ' · <b style="color:#8E3A2C">sem CPF de quem paga</b>' : '') + (x.aviso ? '<br><b style="color:#8E3A2C">' + esc(x.aviso) + '</b>' : '') + '</small></span><b>' + rs(x.valor) + '</b></label>'; }).join('') + '</div>' : '<div class="vazio">Nada novo para criar neste mês.</div>') +
     (sem.length ? '<h4>Ficam de fora (' + sem.length + ')</h4><div class="fi-prev" style="max-height:24vh">' + sem.map(function(x){ return '<label class="off"><span class="m">' + esc(x.nome) + '<small>' + esc(x.aviso) + '</small></span></label>'; }).join('') + '</div>' : '') +
     '<div class="fi-ac"><button class="btn btn-principal" id="pvOk"></button></div>');
   var ok = $('pvOk'), cont = function(){ var n = 0, s = 0; document.querySelectorAll('[data-k]:checked').forEach(function(c){ n++; s += Number(c.getAttribute('data-v')); }); ok.disabled = !n; ok.textContent = n ? 'Criar ' + n + (n === 1 ? ' mensalidade' : ' mensalidades') + ' · ' + rs(s) : 'Marque ao menos uma'; };
@@ -4702,6 +4777,75 @@ $('msConferir').addEventListener('click', function(){
   if (!l.length) return toast('Nenhum link em aberto nesta lista.'); emFila(l, 'Conferindo com o Asaas', function(m){ return servidorCob({ acao: 'consultar', id: m.cobranca_id }); });
 });
 
+/* ---------- LEMBRETES AUTOMATICOS NO WHATSAPP: 7 dias antes, 3 dias antes, no dia e no dia seguinte ---------- */
+var LB = null, lbVez = 0;
+var LB_ET = ['d7', 'd3', 'd0', 'atraso'];
+var LB_NOME = { d7: '7 dias antes', d3: '3 dias antes', d0: 'No dia do vencimento', atraso: 'No dia seguinte, se não pagou' };
+var LB_SIT = { enviando: ['aberta', 'enviando'], enviado: ['aberta', 'enviado'], entregue: ['paga', 'entregue'], lido: ['paga', 'lido'], falhou: ['vencida', 'não chegou'], repetir: ['incerta', 'vai tentar de novo'], incerto: ['incerta', 'sem confirmação'], manual: ['aberta', 'enviado à mão'] };
+var LB_MOD = { APPROVED: ['paga', 'aprovado'], PENDING: ['incerta', 'em análise'], IN_APPEAL: ['incerta', 'em análise'], REJECTED: ['vencida', 'recusado'], PAUSED: ['vencida', 'pausado'], DISABLED: ['vencida', 'desativado'] };
+function lbSelo(par){ return '<span class="fi-sit ' + par[0] + '">' + par[1] + '</span>'; }
+function lbHora(iso){ var d = new Date(iso); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+async function servidorLemb(acao){
+  try { var r = await sb.functions.invoke('lembretes', { body: { acao: acao } }); if (r.error) return { erro: 'Não consegui falar com o servidor. Tente de novo em um minuto.' }; return r.data || {}; }
+  catch (e) { return { erro: 'Sem conexão. Tente de novo.' }; }
+}
+async function carregarLembretes(){
+  var vez = ++lbVez, r = await sb.rpc('painel_lembretes'); if (vez !== lbVez) return;
+  if (r.error) { $('lbLista').innerHTML = '<div class="vazio">' + esc(traduzErro(r.error)) + '</div>'; return; }
+  LB = r.data; desenharLembretes();
+}
+function desenharLembretes(){
+  if (!LB) return; var teste = LB.ambiente !== 'producao', h = '';
+  $('lbSelo').innerHTML = lbSelo(LB.auto ? ['paga', teste ? 'ligado em teste' : 'ligado'] : ['incerta', 'desligado']);
+  if (!LB.auto) h += '<div class="fi-nota am" style="margin:0 0 8px">O envio automático está desligado: nenhuma mensagem sai. Toque em Configurar para ver o que falta.</div>';
+  else if (teste) h += '<div class="fi-nota am" style="margin:0 0 8px">Em teste: todas as mensagens vão para ' + esc(fone(String(LB.fone_teste || '').replace(/^55/, ''))) + ', nunca para os alunos.</div>';
+  if (LB.problema) h += '<div class="fi-nota rs" style="margin:0 0 8px"><b>Na última rodada' + (LB.rodou_em ? ', ' + lbHora(LB.rodou_em) : '') + ':</b> ' + esc(LB.problema) + '</div>';
+  if (LB.respostas.length) h += '<div class="lb-h">Respostas para ver (' + LB.respostas.length + ')</div>' + LB.respostas.map(function(x, i){
+    return '<div class="lb-l"><div class="m"><b>' + esc(x.aluno || x.nome || x.fone) + '</b><span>' + esc(x.texto) + ' · ' + lbHora(x.recebida_em) + '</span></div><a class="link" href="' + esc(linkWhats(x.fone, '')) + '" target="espresso_whats" rel="noopener">Abrir conversa</a><button class="link" data-lv="' + i + '">Marcar como vista</button></div>'; }).join('');
+  var linha = function(x, i){ return '<div class="lb-l"><div class="m"><b>' + esc(x.aluno) + '</b><span>' + LB_NOME[x.marco] + (x.responsavel !== x.aluno ? ' · para ' + esc(x.responsavel) : '') + ' · ' + rs(x.valor) + ', vence ' + dBr(x.vencimento) + '</span></div><span class="fi-sit aberta">' + (x.dia === LB.hoje ? 'hoje' : diaCurto(x.dia)) + '</span>' +
+    (x.pulado ? lbSelo(['incerta', 'não enviar']) + '<button class="link" data-ld="' + i + '">Desfazer</button>' : (x.tem_fone ? '' : lbSelo(['vencida', 'sem telefone na ficha'])) + '<button class="link" data-lp="' + i + '">Não enviar</button>') + '</div>'; };
+  h += '<div class="lb-h">Próximas mensagens (7 dias)</div>' + (LB.agenda.length ? LB.agenda.map(linha).join('') : '<div style="font-size:14px;color:var(--cinza);padding:6px 0">Nenhuma. Aqui entram só as mensalidades com link deste sistema. Os boletos antigos seguem com os avisos de onde foram emitidos.</div>');
+  if (LB.envios.length) h += '<details class="lb-mais"' + (LB.envios.some(function(x){ return x.situacao === 'falhou' || x.situacao === 'incerto'; }) ? ' open' : '') + '><summary>Últimos envios (' + LB.envios.length + ')</summary>' + LB.envios.map(function(x){
+    return '<div class="lb-l"><div class="m"><b>' + esc(x.aluno) + '</b><span>' + LB_NOME[x.marco] + ' · ' + lbHora(x.enviado_em) + (x.erro ? ' · ' + esc(x.erro) : '') + '</span></div>' + lbSelo(LB_SIT[x.situacao] || ['incerta', x.situacao]) + (x.situacao === 'falhou' || x.situacao === 'incerto' ? '<button class="link" data-lm="' + x.mensalidade_id + '">Ver mensalidade</button>' : '') + '</div>'; }).join('') + '</details>';
+  $('lbLista').innerHTML = h;
+  var cada = function(a, f){ $('lbLista').querySelectorAll('[data-' + a + ']').forEach(function(b){ b.onclick = function(){ b.disabled = true; f(b.getAttribute('data-' + a)); }; }); };
+  var marcar = function(acao){ return async function(i){ var x = LB.agenda[Number(i)], r = await sb.rpc('registrar_lembrete', { p_cobranca: x.cobranca_id, p_marco: x.marco, p_acao: acao }); if (r.error) toast(traduzErro(r.error), true); carregarLembretes(); }; };
+  cada('lp', marcar('pulado')); cada('ld', marcar('desfazer'));
+  cada('lv', async function(i){ var r = await sb.rpc('resposta_vista', { p_wamid: LB.respostas[Number(i)].wamid }); if (r.error) toast(traduzErro(r.error), true); carregarLembretes(); });
+  cada('lm', function(id){ abrirMensalidade(Number(id)); });
+}
+function lbExemplo(modelo){ var v = { responsavel: 'Maria', aluno: 'Lucas Souza', valor: 'R$ 387,00', vencimento: dBr(hojeMais(7)), link: 'https://link-de-pagamento' }; return modelo.replace(/\{(\w+)\}/g, function(t, k){ return k in v ? v[k] : t; }); }
+var LB_SEG = { WHATSAPP_TOKEN: 'token de acesso', WHATSAPP_NUMERO_ID: 'identificação do número', WHATSAPP_CONTA_ID: 'identificação da conta', WHATSAPP_APP_SEGREDO: 'chave secreta do app', WHATSAPP_VERIFICACAO: 'palavra de verificação' };
+async function configurarLembretes(){
+  if (!LB) return; var teste = LB.ambiente !== 'producao', T = LB.textos;
+  abrirModal('<h3>Lembretes automáticos</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">Saem todo dia às 9h, sozinhos. Antes de cada um, o sistema confere no Asaas se já foi pago.</p>' +
+    '<h4>1. WhatsApp da escola</h4><div id="lcCon" class="fi-nota" style="margin-top:0">Conferindo a conexão...</div>' +
+    '<h4>2. Mensagens</h4><p style="font-size:14px;color:var(--cinza);margin:0 0 8px">A Meta precisa aprovar cada texto antes do primeiro envio e a cada mudança. O sistema troca {responsavel}, {aluno}, {valor}, {vencimento} e {link}.</p>' +
+    LB_ET.map(function(m){ return '<div class="campo lb-txt"><label for="tx_' + m + '">' + LB_NOME[m] + ' <span id="ts_' + m + '"></span></label><textarea id="tx_' + m + '" maxlength="1000">' + esc(T[m].texto) + '</textarea></div>'; }).join('') +
+    '<div class="fi-nota vd" id="txVer" style="margin-top:0"></div><div class="fi-ac"><button class="btn btn-claro" id="txSalvar">Salvar mensagens</button><button class="btn btn-claro" id="txMeta" disabled>Enviar para aprovação</button></div>' +
+    '<h4>3. Ligar</h4>' + (teste ? '<div class="campo"><label for="lcFone">Seu WhatsApp, para receber os testes</label><input id="lcFone" type="tel" inputmode="tel" placeholder="(15) 99999-9999" value="' + esc(fone(String(LB.fone_teste || '').replace(/^55/, ''))) + '"></div>' : '') +
+    '<div class="fi-ac"><button class="btn btn-principal" id="lcAuto">' + (LB.auto ? 'Desligar envio automático' : 'Ligar envio automático') + '</button>' + (teste ? '<button class="btn btn-claro" id="lcRodar" disabled>Enviar os de hoje para mim agora</button>' : '') + '</div>');
+  var selos = function(){ LB_ET.forEach(function(m){ var t = LB.textos[m]; $('ts_' + m).innerHTML = lbSelo(t.mudou ? ['incerta', 'texto mudou: enviar para aprovação'] : LB_MOD[t.situacao] || ['incerta', 'não enviado']) + (t.motivo ? ' ' + esc(t.motivo) : '') + (t.categoria === 'MARKETING' ? ' ' + lbSelo(['vencida', 'a Meta classificou como marketing, custa mais']) : ''); }); };
+  var conexao = function(r){ if (!$('lcCon')) return; var falta = (r.falta || []).map(function(f){ return LB_SEG[f] || f; }), c = $('lcCon'); c.className = 'fi-nota ' + (r.erro ? 'rs' : falta.length || !r.ligado ? 'am' : 'vd');
+    c.textContent = r.erro ? r.erro : falta.length ? 'Falta salvar no Supabase: ' + falta.join(', ') + '.' : (r.ligado ? 'Conectado: ' : 'Número encontrado, mas a Meta ainda não liberou: ') + (r.nome || '') + ' ' + (r.numero || '') + '.';
+    var ok = !!r.numero; $('txMeta').disabled = !ok; if ($('lcRodar')) $('lcRodar').disabled = !(ok && !falta.length); };
+  var atualizar = async function(){ var p = await sb.rpc('painel_lembretes'); if (!p.error) { LB = p.data; desenharLembretes(); } if ($('ts_d7')) selos(); };
+  selos(); var ver = function(m){ $('txVer').textContent = lbExemplo($('tx_' + m).value); }; LB_ET.forEach(function(m){ $('tx_' + m).oninput = $('tx_' + m).onfocus = function(){ ver(m); }; }); ver('atraso');
+  var salvar = async function(){
+    var n = {}, ruim = ''; LB_ET.forEach(function(m){ var t = n[m] = $('tx_' + m).value.trim(); if (ruim) return;
+      if (t.indexOf('{link}') < 0 || t.indexOf('{aluno}') < 0) ruim = 'Falta {aluno} ou {link} na mensagem "' + LB_NOME[m] + '".'; else if (/^\{/.test(t) || /\}$/.test(t)) ruim = 'A mensagem "' + LB_NOME[m] + '" não pode começar nem terminar com um campo entre chaves. É regra da Meta.'; });
+    if (ruim) { toast(ruim, true); return false; }
+    var z = await sb.rpc('salvar_textos', { p_textos: n }); if (z.error) { toast(traduzErro(z.error), true); return false; } return true;
+  };
+  $('txSalvar').onclick = async function(){ this.disabled = true; if (await salvar()) { toast('Mensagens salvas.'); await atualizar(); } if ($('txSalvar')) $('txSalvar').disabled = false; };
+  $('txMeta').onclick = async function(){ this.disabled = true; if (await salvar()) { var r = await servidorLemb('modelos'); conexao(r); if (r.erro) toast(r.erro, true); else if ((r.problemas || []).length) toast(r.problemas[0], true); else toast('Textos enviados. A Meta avisa aqui quando aprovar.'); await atualizar(); } if ($('txMeta')) $('txMeta').disabled = false; };
+  $('lcAuto').onclick = async function(){ this.disabled = true; var z = await sb.rpc('configurar_lembretes', { p_auto: !LB.auto, p_fone: $('lcFone') ? $('lcFone').value : LB.fone_teste }); if (z.error) { toast(traduzErro(z.error), true); this.disabled = false; return; } var on = !LB.auto; fecharModal(); toast(on ? 'Envio automático ligado.' : 'Envio automático desligado.'); carregarLembretes(); };
+  if ($('lcRodar')) $('lcRodar').onclick = async function(){ this.disabled = true; var z = await sb.rpc('configurar_lembretes', { p_auto: LB.auto, p_fone: $('lcFone').value }), r = z.error ? { erro: traduzErro(z.error) } : !$('lcFone').value.trim() ? { erro: 'Preencha o seu WhatsApp primeiro.' } : await servidorLemb('rodar');
+    toast(r.erro || r.problema || (r.enviados ? (r.enviados === 1 ? '1 mensagem enviada' : r.enviados + ' mensagens enviadas') + ' para o seu WhatsApp.' : 'Nenhuma mensagem para hoje.'), !!(r.erro || r.problema)); await atualizar(); if ($('lcRodar')) $('lcRodar').disabled = false; };
+  var c = await servidorLemb('conferir'); conexao(c); await atualizar();
+}
+$('lbConfig').addEventListener('click', configurarLembretes);
+
 /* ---------- FICHA: mensalidades e data de entrada ---------- */
 async function fichaFase3(a){
   sb.rpc('entrada_do_aluno', { p_aluno: a.id }).then(function(r){
@@ -4714,8 +4858,10 @@ async function fichaFase3(a){
   });
   if (!podeFin()) return;
   var r = await sb.from('mensalidades_situacao').select('*').eq('aluno_id', a.id).order('vencimento', { ascending: false });
+  var hq = await sb.from('fin_historico').select('id,tipo,valor_em_dia,valor_pago,vencimento,pago_em').eq('aluno_id', a.id).order('vencimento', { ascending: false }), hs = hq.data || [];
   if (r.error || !$('fichaFin') || fichaId !== a.id) return;
-  $('fichaFin').innerHTML = '<div class="bloco"><h3>Mensalidades</h3>' + ((r.data || []).length ? r.data.map(function(m){ return '<button class="fi-lin" data-fm="' + m.id + '"><span class="m"><b>' + mesCurto(m.competencia) + '</b><span>vence ' + dBr(m.vencimento) + '</span></span><span class="f"><b>' + rs(m.valor) + '</b>' + selosMs(m) + '</span></button>'; }).join('') : '<p style="margin:0;font-size:14px;color:var(--cinza)">Nenhuma mensalidade no sistema novo.</p>') + '</div>';
+  $('fichaFin').innerHTML = '<div class="bloco"><h3>Mensalidades</h3>' + ((r.data || []).length ? r.data.map(function(m){ return '<button class="fi-lin" data-fm="' + m.id + '"><span class="m"><b>' + mesCurto(m.competencia) + '</b><span>vence ' + dBr(m.vencimento) + '</span></span><span class="f"><b>' + rs(m.valor) + '</b>' + selosMs(m) + '</span></button>'; }).join('') : '<p style="margin:0;font-size:14px;color:var(--cinza)">Nenhuma mensalidade no sistema novo.</p>') +
+    (hs.length ? '<details class="historico" style="margin-top:10px"><summary>Pagamentos do sistema anterior (' + hs.length + ', ' + rs(hs.reduce(function(s, x){ return s + Number(x.valor_pago); }, 0)) + ')</summary><div class="fi-rol"><table class="fi-tab"><thead><tr><th>Vencimento</th><th>Pago em</th><th>Tipo</th><th class="n">Pago</th></tr></thead><tbody>' + hs.map(function(x){ return '<tr><td>' + dBr(x.vencimento) + '</td><td>' + dBr(x.pago_em) + '</td><td>' + ({ mensalidade: 'Mensalidade', material: 'Material', matricula: 'Matrícula', outro: 'Outro' })[x.tipo] + '</td><td class="n">' + rs(x.valor_pago) + '</td></tr>'; }).join('') + '</tbody></table></div></details>' : '') + '</div>';
   $('fichaFin').querySelectorAll('[data-fm]').forEach(function(b){ b.onclick = function(){ abrirMensalidade(Number(b.getAttribute('data-fm')), function(){ fichaFase3(a); }); }; });
 }
 
