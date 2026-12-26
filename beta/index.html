@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.17">
+<meta name="app-versao" content="6.0.0-beta.19">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -483,6 +483,41 @@ div.turma-card{cursor:pointer}
 .au-l.nao .m b{text-decoration:line-through;font-weight:500}
 .fi-modal .campo textarea{width:100%;min-height:70px;border:1px solid #CFCBC2;border-radius:8px;padding:10px;font:inherit;font-size:16px}
 .fi-check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;margin-bottom:8px}.fi-check input{width:20px;height:20px}
+/* ===== 6.0.0-beta.18: Fase 3, bloco 3 (documentos) ===== */
+#painelContratos,#painelAfastamento,#painelBaixa,#painelRecibo,#painelReciboMens{max-width:860px}
+.dc-b{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-top:12px}
+.dc-b>h3{font-size:16px;margin:0 0 12px}.dc-b .dica{font-size:13px;color:var(--cinza);margin:-6px 0 12px;line-height:1.5}
+.dc-g{display:grid;gap:0 14px;grid-template-columns:1fr}
+@media (min-width:640px){.dc-g{grid-template-columns:repeat(6,minmax(0,1fr))}.dc-g .campo{grid-column:span 3}.dc-g .campo.p{grid-column:span 2}.dc-g .campo.g{grid-column:1/-1}.dc-g .campo.m{grid-column:span 4}}
+.dc-r button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #F0EEE8;background:none;font:inherit;padding:10px 4px;min-height:52px;cursor:pointer}
+.dc-r button:hover{background:#FBFAF7}.dc-r button .m{flex:1;min-width:0}.dc-r b{display:block;font-size:15px}.dc-r small{color:var(--cinza);font-size:13px}
+.dc-q{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#EEF3F0;border-radius:10px;padding:12px 14px}.dc-q b{display:block;font-size:16px}.dc-q span{font-size:13.5px;color:#4B5551}
+.dc-t{width:100%;border-collapse:collapse;font-size:14.5px;margin:4px 0 12px}.dc-t td{padding:8px 0;border-bottom:1px solid #F0EEE8}.dc-t td:last-child{text-align:right;font-weight:600;white-space:nowrap}.dc-t tr.tot td{font-size:17px;font-weight:700;color:var(--verde-escuro);border-bottom:0}
+.dc-ok{background:#E9F2EC;border:1px solid #BFD6C7;border-radius:12px;padding:16px;margin-top:12px}.dc-ok b{font-size:17px}.dc-ok p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.dc-m{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));margin-bottom:14px}
+.dc-m label{display:flex;gap:10px;align-items:center;border:1px solid var(--linha);border-radius:10px;padding:8px 10px;min-height:52px;font-size:14px;cursor:pointer}.dc-m label.ja{background:#F5F4F0}.dc-m input{width:20px;height:20px;flex:0 0 20px}.dc-m small{display:block;color:#5F6461;font-size:12px}
+.dc-b a.btn,.dc-ok a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.dc-b .s{display:flex;gap:6px;flex-wrap:wrap}
+.fi-nota ul{margin:4px 0 0;padding-left:18px}
+.vh-l{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid #F0EEE8}
+.rc-pag{font-family:Poppins,Arial,sans-serif;color:#2B2E2C;padding:6px 4px;width:680px;background:#fff}
+.rc-topo{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #5A7568;padding-bottom:12px;margin-bottom:20px}.rc-logo{width:132px}
+.rc-tt{text-align:right}.rc-tt h1{margin:0;font-size:31px;letter-spacing:5px;color:#5A7568;font-weight:700}.rc-tt p{margin:3px 0 0;font-size:12px;color:#8a8a84;letter-spacing:.4px}
+.rc-valor{background:#5A7568;color:#fff;border-radius:11px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.rc-valor span{font-size:10px;letter-spacing:2px;opacity:.85}.rc-valor b{font-size:27px;font-weight:700}
+.rc-corpo{font-size:12.5px;line-height:1.75;margin:0 0 18px;text-align:justify}
+.rc-tab{width:100%;border-collapse:collapse;margin-bottom:18px}.rc-tab th{background:#5A7568;color:#fff;text-align:left;padding:8px 12px;font-size:9px;letter-spacing:1.4px;font-weight:600}
+.rc-tab th.v,.rc-tab td.v{text-align:right;width:130px;white-space:nowrap}.rc-tab tbody td{padding:11px 12px;border-bottom:1px solid #E4E1DA;font-size:12.5px;vertical-align:top}.rc-tab tbody b{display:block;font-weight:600}.rc-tab tbody span{display:block;font-size:10.5px;color:#8a8a84;margin-top:2px}.rc-tab td.v{font-weight:600}
+.rc-tab tfoot td{padding:11px 12px;background:#F5F4F0;font-weight:700;font-size:13.5px;color:#5A7568;border-top:2px solid #5A7568}
+.rc-ref{display:flex;flex-wrap:wrap;gap:13px 0;background:#F5F4F0;border-radius:11px;padding:15px 18px;margin-bottom:22px}.rc-ref>div{width:33.33%}.rc-ref>div.larga{width:100%}.rc-ref span{display:block;font-size:9px;letter-spacing:1.2px;color:#8a8a84;text-transform:uppercase}.rc-ref b{display:block;font-size:12.5px;margin-top:3px;font-weight:600}.rc-ref .aviso{font-size:10.5px;color:#8a3b2d;font-style:italic}
+.rc-fecho{font-size:12.5px;margin:0 0 4px}.rc-data{font-size:12.5px;text-align:right;margin:0 0 74px}.rc-ass{text-align:center}.rc-linha-ass{width:290px;margin:0 auto 7px;border-top:1px solid #2B2E2C}.rc-ass b{display:block;font-size:11px;font-weight:600}.rc-ass span{display:block;font-size:10px;color:#8a8a84;margin-top:2px}
+.rc-pe{margin-top:44px;padding-top:9px;border-top:1px solid #E4E1DA;text-align:center;font-size:8px;color:#a5a09a;font-style:italic}
+/* ===== 6.0.0-beta.19: turmas editaveis ===== */
+.tu-ac{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 4px}.tu-ac .btn{width:auto;min-height:44px;font-size:14px}
+.tu-a{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}.tu-a .linha-aluno{flex:1;min-width:0;margin:0}.tu-a .btn{width:auto;min-height:44px;font-size:14px;padding:0 14px;align-self:center}
+.tu-dias{display:flex;gap:6px;flex-wrap:wrap}.tu-dias label{display:block!important;margin:0!important}.tu-dias input{position:absolute;opacity:0;width:1px!important;height:1px!important}
+.tu-dias span{display:flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;border:1px solid #CFCBC2;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;background:var(--branco)}.tu-dias input:checked+span{background:var(--verde-escuro);border-color:var(--verde-escuro);color:#fff}.tu-dias input:focus-visible+span{box-shadow:0 0 0 3px rgba(90,117,104,.35)}
+.fi-modal .dc-g{grid-template-columns:repeat(6,minmax(0,1fr))}.fi-modal .dc-g .campo{grid-column:span 3}.fi-modal .dc-g .campo.p{grid-column:span 2}.fi-modal .dc-g .campo.g{grid-column:1/-1}
+@media (max-width:520px){.fi-modal .dc-g .campo.p{grid-column:span 3}}
 </style>
 </head>
 <body>
@@ -606,6 +641,8 @@ div.turma-card{cursor:pointer}
         <input type="search" id="tuBusca" placeholder="Buscar por código, nível ou aluno" autocomplete="off">
         <select id="tuProf" aria-label="Teacher"><option value="">Todos os teachers</option></select>
       </div>
+      <div class="tu-ac" style="padding:0 0 10px"><button class="btn btn-principal" id="tuNova">Nova turma</button><button class="btn btn-claro" id="tuArq">Ver arquivadas</button></div>
+      <div class="fi-nota am" style="margin-top:0">O que você muda aqui vale no sistema novo na hora. Até a virada (07/01) o app de sempre não vê: mude nos dois.</div>
       <div class="contagem" id="tuContagem"></div>
       <div id="tuLista"></div>
     </div>
@@ -726,6 +763,15 @@ div.turma-card{cursor:pointer}
       <div id="raResultado" style="margin-top:12px"></div>
     </div>
 
+    <!-- 6.0.0-beta.18: Fase 3, bloco 3 -->
+    <div id="painelContratos" class="painel" hidden>
+      <div class="chips" id="ctChips"><button data-v="novo" class="on">Novo contrato</button><button data-v="achar">Procurar contrato</button></div>
+      <div class="dcFaixa"></div><div id="ctCorpo"></div><div id="ctUlt"></div>
+    </div>
+    <div id="painelAfastamento" class="painel" hidden><div class="dcFaixa"></div><div id="afCorpo"></div><div id="afLista"></div><div id="afUlt"></div></div>
+    <div id="painelBaixa" class="painel" hidden><div class="dcFaixa"></div><div id="bxCorpo"></div><div id="bxUlt"></div></div>
+    <div id="painelRecibo" class="painel" hidden><div class="dcFaixa"></div><div id="rcCorpo"></div><div id="rcUlt"></div></div>
+    <div id="painelReciboMens" class="painel" hidden><div class="dcFaixa"></div><div id="rmCorpo"></div><div id="rmUlt"></div></div>
     <!-- 6.0.0-beta.17: Fase 3, bloco 2 -->
     <div id="painelFechamento" class="painel" hidden>
       <div class="fi-topo"><div><h2>Fechamento Teachers</h2><p>Quanto cada teacher recebe no mês e o PDF que comprova.</p></div><input type="month" id="ftMes" aria-label="Mês"></div>
@@ -1098,7 +1144,7 @@ function mostrarEspera(a){
   mostrarTela('telaAguardando');
 }
 $('btnVerificar').addEventListener('click', decidirTela);
-async function sair(){ await sb.auth.signOut(); acesso = null; BASE = null; FT = RL = DS = null; RN = []; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
+async function sair(){ await sb.auth.signOut(); acesso = null; BASE = null; FT = RL = DS = CT = CT_PRE = DOC_TESTE = null; RN = []; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
 $('btnSairEspera').addEventListener('click', sair);
 $('btnSair').addEventListener('click', sair);
 
@@ -1537,10 +1583,10 @@ var CATALOGO = [
 
   { id: 'prospectos', t: 'Prospectos', d: 'Quem procurou a escola e ainda não fechou.', g: 'Recepção', s: 'Novo aluno', cap: 'recepcao', fase: 4, st: 'fila' },
   { id: 'nivelamentoR', t: 'Nivelamento', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'Novo aluno', cap: 'nivelamento|recepcao', espelho: 'nivelamento' },
-  { id: 'contratos', t: 'Contratos', d: 'Gera o contrato e guarda o assinado na pasta certa.', g: 'Recepção', s: 'Novo aluno', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'contratos', t: 'Contratos', d: 'Gera o contrato e guarda o assinado na pasta certa.', g: 'Recepção', s: 'Novo aluno', cap: 'recepcao', fase: 3, st: 'teste', tela: 'contratos' },
   { id: 'aluno', t: 'Aluno', d: 'Ficha completa: dados, foto, turma, contratos e família.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'teste', tela: 'alunos' },
   { id: 'ficha', t: 'Completar ficha', d: 'Quem está com a ficha incompleta e o formulário para corrigir na hora.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'teste', tela: 'completar' },
-  { id: 'turmas', t: 'Turmas', d: 'Turmas ativas, horário, teacher, ocupação e quem está em cada uma.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'teste', tela: 'turmas' },
+  { id: 'turmas', t: 'Turmas', d: 'Criar e editar turmas, incluir e trocar alunos, vagas e horários.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'teste', tela: 'turmas' },
   { id: 'relAluno', t: 'Relatório do aluno', d: 'PDF com presença, notas e comentários.', g: 'Recepção', s: 'Acompanhamento', cap: 'recepcao', fase: 2, st: 'teste', tela: 'relAluno' },
   { id: 'niver', t: 'Aniversariantes', d: 'Quem faz aniversário no mês, com a mensagem pronta.', g: 'Recepção', s: 'Acompanhamento', cap: 'recepcao', fase: 1, st: 'teste', tela: 'niver' },
   { id: 'renovacoes', t: 'Renovações', d: 'Contratos perto do fim, para falar antes de vencer.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 3, st: 'teste', tela: 'renovacoes' },
@@ -1551,10 +1597,10 @@ var CATALOGO = [
   { id: 'conversaR', t: 'Conversação', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao|presenca', espelho: 'conversa' },
   { id: 'calendario', t: 'Calendário', d: 'Feriados e recessos, da escola toda ou de algumas turmas.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'teste', tela: 'calendario' },
   { id: 'panorama', t: 'Panorama da escola', d: 'O dia inteiro por teacher. Abre a mesma tela da Presença do dia.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'teste', tela: 'presencaDia' },
-  { id: 'afastamento', t: 'Afastamento', d: 'Pausa do aluno e o adendo do contrato.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
-  { id: 'baixa', t: 'Baixa de contrato', d: 'Encerra o contrato antes do fim e gera o recibo de baixa.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
-  { id: 'recibo', t: 'Recibo de matrícula e material', d: 'Recibo da matrícula e do material didático.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
-  { id: 'mensalidade', t: 'Recibo de mensalidade', d: 'Recibo das mensalidades, conferindo parcelas e valor.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'afastamento', t: 'Afastamento', d: 'Pausa do aluno e o adendo do contrato.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'teste', tela: 'afastamento' },
+  { id: 'baixa', t: 'Baixa de contrato', d: 'Encerra o contrato antes do fim e gera o recibo de baixa.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'teste', tela: 'baixa' },
+  { id: 'recibo', t: 'Recibo de matrícula e material', d: 'Recibo da matrícula e do material didático.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'teste', tela: 'recibo' },
+  { id: 'mensalidade', t: 'Recibo de mensalidade', d: 'Recibo das mensalidades, conferindo parcelas e valor.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'teste', tela: 'reciboMens' },
   { id: 'relAulas', t: 'Relatório de aulas', d: 'PDF mensal por teacher, com o que falta lançar.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 3, st: 'teste', tela: 'relAulas' },
   { id: 'faltasR', t: 'Faltas e frequência', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', espelho: 'faltas' },
   { id: 'faltasSeguidas', t: 'Faltas seguidas', d: 'Quem faltou 3 vezes seguidas ou mais, para confirmar se continua.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 1, st: 'teste', tela: 'faltasSeguidas' },
@@ -1563,6 +1609,8 @@ var CATALOGO = [
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.19', d: '26/12', itens: ['Turmas: criar, editar, arquivar, incluir aluno, trocar de turma e registrar saída. Mudança de teacher, dia ou horário vale a partir da data escolhida e não mexe nas aulas antigas.'] },
+  { v: '6.0.0-beta.18', d: '26/12', itens: ['Contratos, Afastamento, Baixa, Recibo de matrícula e material e Recibo de mensalidade chegaram ao sistema novo, em modo de teste.', 'Renovações: botão que abre o contrato novo já preenchido.', 'Fechamento Teachers: histórico do valor da hora.'] },
   { v: '6.0.0-beta.17', d: '26/12', itens: ['Fechamento Teachers: horas, valor e PDF de cada teacher, com aprovação das aulas fora do previsto.', 'Relatório de aulas, Renovações, Alunos para desligar e Valores x contratos chegaram ao sistema novo.'] },
   { v: '6.0.0-beta.16', d: '23/12', itens: ['Mensalidades: lembretes automáticos no WhatsApp (7 dias antes, 3 dias antes, no dia e no dia seguinte), sem clique. Confere no Asaas quem já pagou, mostra quem recebeu e traz as respostas. Fica desligado até conectar o WhatsApp da escola.'] },
   { v: '6.0.0-beta.14', d: '23/12', itens: ['Dashboard financeiro: importa o relatório "Contas a receber" do sistema anterior direto do PDF, confere o total e preenche os gráficos.', 'Ficha do aluno: pagamentos do sistema anterior aparecem no bloco Mensalidades.'] },
@@ -1687,7 +1735,7 @@ var PAINEIS = { inicio: 'painelInicio', recepcao: 'painelInicio', presenca: 'pai
                 alunos: 'painelAlunos', turmas: 'painelTurmas', niver: 'painelNiver', saude: 'painelSaude',
                 presencaDia: 'painelPresencaDia', reposicoes: 'painelReposicoes', calendario: 'painelCalendario', completar: 'painelCompletar', sugestoes: 'painelSugestoes',
                 conversa: 'painelConversa', faltas: 'painelFaltas', faltasSeguidas: 'painelSeguidas',
-                notas: 'painelNotas', assessment: 'painelAssessment', materiais: 'painelMateriais', relAluno: 'painelRelAluno', dono: 'painelDono', financeiro: 'painelFinanceiro', mensalidades: 'painelMensalidades', fechamento: 'painelFechamento', relAulas: 'painelRelAulas', renovacoes: 'painelRenovacoes', desligar: 'painelDesligar', valores: 'painelValores' };
+                notas: 'painelNotas', assessment: 'painelAssessment', materiais: 'painelMateriais', relAluno: 'painelRelAluno', dono: 'painelDono', financeiro: 'painelFinanceiro', mensalidades: 'painelMensalidades', fechamento: 'painelFechamento', relAulas: 'painelRelAulas', renovacoes: 'painelRenovacoes', desligar: 'painelDesligar', valores: 'painelValores', contratos: 'painelContratos', afastamento: 'painelAfastamento', baixa: 'painelBaixa', recibo: 'painelRecibo', reciboMens: 'painelReciboMens' };
 var telaAtual = 'inicio';
 function irPara(t){ if (location.hash === '#/' + t) rotear(); else location.hash = '#/' + t; }
 function rotear(){
@@ -1705,7 +1753,7 @@ function mostrarPainel(t){
   telaAtual = t;
   Object.keys(PAINEIS).forEach(function(k){ $(PAINEIS[k]).hidden = true; });
   $(PAINEIS[t]).hidden = false;
-  var naRecepcao = (['alunos', 'turmas', 'niver', 'saude', 'presencaDia', 'reposicoes', 'calendario', 'completar', 'faltasSeguidas', 'relAluno', 'relAulas', 'renovacoes', 'desligar', 'valores'].indexOf(t) >= 0 ||
+  var naRecepcao = (['alunos', 'turmas', 'niver', 'saude', 'presencaDia', 'reposicoes', 'calendario', 'completar', 'faltasSeguidas', 'relAluno', 'relAulas', 'renovacoes', 'desligar', 'valores', 'contratos', 'afastamento', 'baixa', 'recibo', 'reciboMens'].indexOf(t) >= 0 ||
                     (acesso.perfil === 'recepcao' && ['faltas', 'conversa'].indexOf(t) >= 0)) && podeTela('recepcao');
   $('voltarInicio').hidden = t === 'inicio';
   $('voltarInicio').classList.toggle('largo', ['dono', 'financeiro', 'mensalidades', 'alunos'].indexOf(t) >= 0);
@@ -1739,6 +1787,11 @@ function mostrarPainel(t){
   else if (t === 'renovacoes') carregarRenovacoes();
   else if (t === 'desligar') carregarDesligar();
   else if (t === 'valores') carregarValores();
+  else if (t === 'contratos') carregarContratos();
+  else if (t === 'afastamento') carregarAfastamento();
+  else if (t === 'baixa') carregarBaixa();
+  else if (t === 'recibo') carregarRecibo();
+  else if (t === 'reciboMens') carregarReciboMens();
 }
 $('voltarInicio').addEventListener('click', function(){ irPara(this.getAttribute('data-vai') || 'inicio'); });
 
@@ -2031,7 +2084,7 @@ async function reduzirFoto(file){
 /* ---------- turmas ---------- */
 async function carregarTurmas(){
   $('tuLista').innerHTML = '<div class="vazio">Carregando as turmas...</div>';
-  if (!await carregarBase()) return;
+  if (!await carregarBase()) return; await verMudancas();
   var profs = {}; Object.keys(BASE.turmas).forEach(function(k){ var t = BASE.turmas[k]; if (t.status === 'ativa') profs[t.professor_id] = BASE.equipe[t.professor_id] || '?'; });
   var atual = $('tuProf').value;
   $('tuProf').innerHTML = '<option value="">Todos os teachers</option>' + Object.keys(profs).sort(function(a, b){ return profs[a].localeCompare(profs[b]); })
@@ -2040,37 +2093,6 @@ async function carregarTurmas(){
   desenharTurmas();
 }
 var ORDEM_DIA = { seg: 1, ter: 2, qua: 3, qui: 4, sex: 5, sab: 6, 'sáb': 6, dom: 7 };
-function desenharTurmas(){
-  if (!BASE) return;
-  var termo = $('tuBusca').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), prof = Number($('tuProf').value) || 0;
-  var lista = Object.keys(BASE.turmas).map(function(k){ return BASE.turmas[k]; }).filter(function(t){ return t.status === 'ativa' && (!prof || t.professor_id === prof); })
-    .map(function(t){
-      var al = BASE.vinc.filter(function(v){ return v.turma_id === t.id && !v.saida; }).map(function(v){ return BASE.alunos.find(function(a){ return a.id === v.aluno_id; }); }).filter(Boolean)
-        .sort(function(x, y){ return x.nome.localeCompare(y.nome); });
-      return { t: t, al: al };
-    }).filter(function(x){
-      if (!termo) return true;
-      var alvo = (x.t.codigo + ' ' + x.t.nivel + ' ' + (BASE.equipe[x.t.professor_id] || '') + ' ' + x.al.map(function(a){ return a.nome; }).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-      return alvo.indexOf(termo) >= 0;
-    }).sort(function(x, y){
-      var dx = ORDEM_DIA[(x.t.dias || [])[0]] || 9, dy = ORDEM_DIA[(y.t.dias || [])[0]] || 9;
-      return dx - dy || String(x.t.horario).localeCompare(String(y.t.horario)) || x.t.codigo - y.t.codigo;
-    });
-  var nAl = lista.reduce(function(s, x){ return s + x.al.length; }, 0);
-  $('tuContagem').textContent = lista.length + ' turma' + (lista.length === 1 ? '' : 's') + ' ativa' + (lista.length === 1 ? '' : 's') + ' · ' + nAl + ' aluno' + (nAl === 1 ? '' : 's');
-  $('tuLista').innerHTML = lista.length ? lista.map(function(x){
-    var t = x.t, cap = Number(t.capacidade) || 0, livro = BASE.livros[t.livro_id];
-    return '<details class="turma-d"' + (termo ? ' open' : '') + '><summary><span class="cod">' + esc(t.codigo) + '</span><span class="meio"><b>' + esc(t.nivel) + ' · ' + esc(diasHora(t)) + '</b>' +
-      '<span>' + esc(BASE.equipe[t.professor_id] || '') + (t.modalidade ? ' · ' + esc(t.modalidade) : '') + (livro ? ' · ' + esc(livro.nome) : '') + '</span></span>' +
-      '<span class="ocup' + (cap && x.al.length >= cap ? ' cheia' : '') + '">' + x.al.length + (cap ? '/' + cap : '') + '</span></summary>' +
-      '<div class="dentro">' + (x.al.length ? x.al.map(function(a){
-        return '<button class="linha-aluno" data-id="' + a.id + '">' + avatarHtml(a) + '<span class="meio"><b>' + esc(a.nome) + '</b><span>' + (a.matricula ? 'Mat. ' + a.matricula : '') + '</span></span></button>';
-      }).join('') : '<div class="vazio">Turma sem alunos.</div>') + '</div></details>';
-  }).join('') : '<div class="vazio">Nenhuma turma com esse filtro.</div>';
-  document.querySelectorAll('#tuLista .linha-aluno').forEach(function(b){
-    b.addEventListener('click', function(){ entrouNaFicha = true; location.hash = '#/aluno/' + b.getAttribute('data-id'); });
-  });
-}
 $('tuBusca').addEventListener('input', desenharTurmas);
 $('tuProf').addEventListener('change', desenharTurmas);
 
@@ -5015,8 +5037,9 @@ async function carregarFechamento(manter){
     $('ftOk').onclick = async function(){ var ids = [].map.call(document.querySelectorAll('#fiModal .fi-prev input:checked'), function(c){ return Number(c.value); }); if (!ids.length) return toast('Marque ao menos um teacher.', true);
       this.disabled = true; var z = await sb.rpc('fechar_teachers', { p_mes: mes + '-01', p_professores: ids, p_vencimento: $('ftPag').value || null }); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } fecharModal(); toast(z.data === 1 ? '1 fechamento guardado.' : z.data + ' fechamentos guardados.'); carregarFechamento(true); };
   };
-  if ($('ftHora')) $('ftHora').onclick = function(){
-    abrirModal('<h3>Valor da hora</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">Vale do mês escolhido em diante. Meses já fechados não mudam.</p><div class="campo"><label for="vhV">Valor (R$)</label><input id="vhV" inputmode="decimal" value="' + String(Number(FT.valor_hora).toFixed(2)).replace('.', ',') + '"></div><div class="campo"><label for="vhM">A partir de</label><input type="month" id="vhM" value="' + mes + '"></div><div class="fi-ac"><button class="btn btn-principal" id="vhOk">Salvar</button></div>');
+  if ($('ftHora')) $('ftHora').onclick = async function(){
+    var hv = await sb.from('fin_valor_hora').select('desde,valor').order('desde', { ascending: false }), lh = hv.data || [], prox = maisMeses(hojeIso().slice(0, 7) + '-01', 1).slice(0, 7);
+    abrirModal('<h3>Valor da hora</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">O valor novo vale do mês escolhido em diante. Os meses anteriores continuam com o valor da época.</p>' + (lh.length ? '<h4 style="margin:0 0 4px">Histórico</h4><div style="margin-bottom:14px">' + lh.map(function(x, i){ return '<div class="vh-l"><span>' + mesLongo(x.desde.slice(0, 7)) + (i ? ' até ' + mesLongo(somaDia(lh[i - 1].desde, -1).slice(0, 7)) : ' em diante') + '</span><b>' + rs(x.valor) + '</b></div>'; }).join('') + '</div>' : '') + '<div class="campo"><label for="vhV">Valor (R$)</label><input id="vhV" inputmode="decimal" value="' + String(Number(FT.valor_hora).toFixed(2)).replace('.', ',') + '"></div><div class="campo"><label for="vhM">A partir de</label><input type="month" id="vhM" value="' + prox + '"></div><div class="fi-ac"><button class="btn btn-principal" id="vhOk">Salvar</button></div>');
     $('vhOk').onclick = async function(){ var v = lerValor($('vhV').value); if (!v || !$('vhM').value) return toast('Confira o valor e o mês.', true); this.disabled = true; var z = await sb.rpc('definir_valor_hora', { p_desde: $('vhM').value + '-01', p_valor: v }); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } fecharModal(); toast('Valor da hora salvo.'); carregarFechamento(true); };
   };
 }
@@ -5059,10 +5082,10 @@ async function carregarRenovacoes(){
     var msg = 'Oi, ' + quem + '! Aqui é da Espresso English. ' + (x.responsavel ? 'O contrato de ' + x.aluno : 'O seu contrato') + (x.dias < 0 ? ' venceu em ' : ' vence em ') + dBr(x.fim) + '. Vamos combinar a renovação?';
     return '<div class="tc"><div class="t"><b>' + esc(x.aluno) + '</b>' + (x.renovado ? selo('paga', 'renovado pelo nº ' + x.renovado) : selo(x.dias < 0 ? 'vencida' : x.dias <= 15 ? 'incerta' : 'aberta', x.dias < 0 ? 'venceu há ' + plural(-x.dias, 'dia', 'dias') : x.dias === 0 ? 'vence hoje' : 'em ' + plural(x.dias, 'dia', 'dias'))) + '</div>' +
       '<p>Contrato nº ' + x.numero + ' · ' + dBr(x.inicio) + ' a ' + dBr(x.fim) + (x.fim_original ? ' (no papel: ' + dBr(x.fim_original) + ')' : '') + (x.turmas ? ' · turma ' + esc(x.turmas) : '') + (x.mensalidade != null ? ' · ' + rs(x.mensalidade) : '') + (x.parceria ? ' · parceria' : '') + (x.responsavel ? '<br>Responsável: ' + esc(x.responsavel) : '') + '</p>' +
-      (x.renovado ? '' : '<div class="a">' + (x.telefone ? '<a class="btn btn-principal" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(x.telefone, msg)) + '">Falar no WhatsApp</a>' : selo('vencida', 'sem telefone na ficha')) + '<button class="btn btn-claro" data-aj="' + i + '">Ajustar contrato</button><a class="link" href="#/aluno/' + x.aluno_id + '">Ficha</a>' + (/^https?:/.test(x.link_pdf || '') ? '<a class="link" target="_blank" rel="noopener" href="' + esc(x.link_pdf) + '">Contrato atual</a>' : '') + '</div>') + '</div>'; };
+      (x.renovado ? '' : '<div class="a">' + (x.telefone ? '<a class="btn btn-principal" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(x.telefone, msg)) + '">Falar no WhatsApp</a>' : selo('vencida', 'sem telefone na ficha')) + '<button class="btn btn-claro" data-rn="' + i + '">Renovar</button><button class="btn btn-claro" data-aj="' + i + '">Ajustar contrato</button><a class="link" href="#/aluno/' + x.aluno_id + '">Ficha</a>' + (/^https?:/.test(x.link_pdf || '') ? '<a class="link" target="_blank" rel="noopener" href="' + esc(x.link_pdf) + '">Contrato atual</a>' : '') + '</div>') + '</div>'; };
   $('rnCorpo').innerHTML = '<div class="fi-g q3">' + quadro(venc.length ? 'rs' : 'cz', 'alerta', 'Já venceram', venc.length) + quadro('am', 'agenda', 'A renovar', pend.length - venc.length) + quadro('vd', 'pessoas', 'Já renovados', feitos.length) + '</div>' +
-    (pend.length ? pend.map(card).join('') : '<div class="vazio">Nenhum contrato para renovar neste prazo.</div>') + (feitos.length ? '<details class="lb-mais"><summary>Já renovados (' + feitos.length + ')</summary>' + feitos.map(card).join('') + '</details>' : '') +
-    '<p class="nota-rodape">O contrato novo ainda sai pelo app de sempre. Ele chega aqui na próxima entrega.</p>';
+    (pend.length ? pend.map(card).join('') : '<div class="vazio">Nenhum contrato para renovar neste prazo.</div>') + (feitos.length ? '<details class="lb-mais"><summary>Já renovados (' + feitos.length + ')</summary>' + feitos.map(card).join('') + '</details>' : '');
+  $('rnCorpo').querySelectorAll('[data-rn]').forEach(function(b){ b.onclick = function(){ var x = RN[Number(b.getAttribute('data-rn'))]; CT_PRE = { aluno_id: x.aluno_id, contrato_id: x.contrato_id }; irPara('contratos'); }; });
   $('rnCorpo').querySelectorAll('[data-aj]').forEach(function(b){ b.onclick = function(){ ajustarContrato(RN[Number(b.getAttribute('data-aj'))], carregarRenovacoes); }; });
 }
 $('rnChips').addEventListener('click', function(e){ var b = e.target.closest('[data-d]'); if (!b) return; RN_DIAS = Number(b.getAttribute('data-d')); this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); carregarRenovacoes(); });
@@ -5094,6 +5117,282 @@ async function carregarValores(){
     (dois.length ? '<div class="fi-c"><h3>Dois contratos valendo ao mesmo tempo (' + dois.length + ')</h3><div class="corpo">' + dois.map(function(x){ return lin(x, 'confira qual vale'); }).join('') + '</div></div>' : '') + (sv.length ? '<div class="fi-c"><h3>Contrato sem mensalidade (' + sv.length + ')</h3><div class="corpo">' + sv.map(function(x){ return lin(x, val(x.na_turma) + ' na turma'); }).join('') + '</div></div>' : '') +
     (sem.length ? '<div class="fi-c"><h3>Alunos em turma sem contrato valendo (' + sem.length + ')</h3><div class="corpo">' + sem.map(function(x){ return lin(x, val(x.na_turma) + ' na turma'); }).join('') + '</div></div>' : '');
   if ($('vlIgualar')) $('vlIgualar').onclick = async function(){ if (!await perguntar('Usar o valor do contrato?', plural(dif.length, 'aluno passa', 'alunos passam') + ' a ter na turma o mesmo valor do contrato. O valor antigo fica guardado no histórico.', '', 'Atualizar', 'Cancelar')) return; this.disabled = true; var z = await sb.rpc('igualar_valores'); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } toast(plural(z.data, 'valor atualizado.', 'valores atualizados.')); carregarValores(); };
+}
+
+/* ======================= FASE 3, BLOCO 3 (6.0.0-beta.18) =======================
+   Contratos, Afastamento, Baixa e os dois recibos.
+   O banco valida, numera e guarda; o Apps Script so transforma em PDF no Drive.
+================================================================================= */
+var DOC_TESTE = null, CT_PRE = null, CT = null, AFA = [];
+var FORMAS_PG = ['Pix', 'Dinheiro', 'Cartão de débito', 'Cartão de crédito', 'Transferência'];
+var NOME_DOC = { contrato: 'Contrato', adendo: 'Adendo', baixa: 'Baixa', recibo: 'Recibo', mensalidade: 'Recibo' };
+function cp(id, rot, attrs, cls, val){ return '<div class="campo ' + (cls || '') + '"><label for="' + id + '">' + rot + '</label><input id="' + id + '" ' + (attrs || '') + ' value="' + esc(val == null ? '' : val) + '"></div>'; }
+function sel(id, rot, ops, cls, val, vazio){ return '<div class="campo ' + (cls || '') + '"><label for="' + id + '">' + rot + '</label><select id="' + id + '">' + (vazio === false ? '' : '<option value="">Escolha</option>') + ops.map(function(o){ var v = Array.isArray(o) ? o : [o, o]; return '<option value="' + esc(v[0]) + '"' + (v[0] === val ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join('') + '</select></div>'; }
+function din(v){ return v == null || v === '' ? '' : Number(v).toFixed(2).replace('.', ','); }
+function numDoc(d){ return (d.teste ? 'TESTE ' : '') + d.numero; }
+function maisMeses(iso, n){ var p = iso.split('-').map(Number), d = new Date(p[0], p[1] - 1 + n, 1, 12), u = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(p[2], u)); return d.toLocaleDateString('sv-SE'); }
+
+async function faixaDocs(){
+  if (DOC_TESTE === null) { var r = await sb.rpc('modo_documentos'); if (r.error) return toast(traduzErro(r.error), true); DOC_TESTE = r.data !== false; }
+  document.querySelectorAll('.dcFaixa').forEach(function(f){ f.innerHTML = DOC_TESTE ? '<div class="fi-nota am" style="margin-top:0"><b>Modo de teste.</b> O documento sai com número "TESTE", vai para uma pasta separada no Drive e não muda nada no aluno, na turma nem no contrato. O oficial continua no app de sempre até a virada.</div>' : ''; });
+}
+async function chamarPonte(acao, corpo){
+  try {
+    var s = await sb.auth.getSession(), jwt = s && s.data && s.data.session && s.data.session.access_token; if (!jwt) return { erro: 'Sessão expirada. Saia e entre de novo.' };
+    var res = await fetch(PONTE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ acao: acao, jwt: jwt }, corpo)) }), t = await res.text(), r;
+    try { r = JSON.parse(t); } catch (e) { return { erro: 'O Apps Script não respondeu direito. Tente de novo.' }; }
+    if (!r.sucesso && /não reconhecida|token|sess[ãa]o/i.test(r.erro || '')) r.erro = 'O Code.gs 5.46.0 ainda não foi publicado no Apps Script.';
+    return r;
+  } catch (e) { return { erro: 'Sem conexão com o Apps Script.' }; }
+}
+
+/* ---------- escolher o contrato de um aluno ---------- */
+function escolherContrato(id, depois, soltar){
+  var cx = $(id); cx.innerHTML = '<div class="dc-b"><div class="campo" style="margin:0"><label for="' + id + 'B">De qual aluno?</label><input type="search" id="' + id + 'B" autocomplete="off" placeholder="Nome, responsável, matrícula ou nº do contrato"></div><div class="dc-r" id="' + id + 'R"></div></div>';
+  var tempo = null, vez = 0;
+  $(id + 'B').addEventListener('input', function(){ var t = this.value.trim(); clearTimeout(tempo); if (t.length < 2) { vez++; $(id + 'R').innerHTML = ''; return; }
+    tempo = setTimeout(async function(){ var n = ++vez, r = await sb.rpc('contratos_vigentes', { p_termo: t }); if (n !== vez || !$(id + 'R')) return; if (r.error) return erroEm(id + 'R', r.error);
+      $(id + 'R').innerHTML = r.data.length ? r.data.map(function(c, i){ return '<button data-i="' + i + '"><span class="m"><b>' + esc(c.aluno) + '</b><small>Contrato nº ' + c.numero + ' · até ' + dBr(c.fim) + (c.responsavel ? ' · resp. ' + esc(c.responsavel) : '') + '</small></span></button>'; }).join('') : '<div class="vazio">Nenhum contrato valendo com esse nome.</div>';
+      $(id + 'R').querySelectorAll('button').forEach(function(b){ b.onclick = function(){ depois(r.data[Number(b.getAttribute('data-i'))]); }; }); }, 280); });
+}
+function quemE(c, trocar){ return '<div class="dc-q"><div><b>' + esc(c.aluno) + '</b><span>Contrato nº ' + c.numero + ' · ' + dBr(c.inicio) + ' a ' + dBr(c.fim) + (c.responsavel ? '<br>Responsável: ' + esc(c.responsavel) : '') + '</span></div><button class="link" id="' + trocar + '">Trocar</button></div>'; }
+function formaPg(p){ return sel(p + 'Fo', 'Forma de pagamento', FORMAS_PG, '') + '<div class="campo" id="' + p + 'VzC" hidden><label for="' + p + 'Vz">Parcelas no cartão</label><select id="' + p + 'Vz">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function(n){ return '<option value="' + n + '">' + (n === 1 ? 'À vista' : n + 'x') + '</option>'; }).join('') + '</select></div>'; }
+function ligarForma(p){ $(p + 'Fo').addEventListener('change', function(){ $(p + 'VzC').hidden = this.value !== 'Cartão de crédito'; }); }
+
+/* ---------- transformar em PDF ---------- */
+function reciboHtml(d){ var e = esc;
+  return '<div class="rc-pag"><div class="rc-topo"><img class="rc-logo" src="' + LOGO_REL_COR + '"><div class="rc-tt"><h1>RECIBO</h1><p>Nº ' + e(d.numero) + ' · ' + e(d.dataBr) + (d.periodo ? '<br>Referente a ' + e(d.periodo) : '') + '</p></div></div>' +
+    '<div class="rc-valor"><span>VALOR RECEBIDO</span><b>' + e(d.totalTexto) + '</b></div><p class="rc-corpo">Recebemos de <b>' + e(d.pagador) + '</b>' + (d.ehMenor ? ', responsável financeiro pelo(a) aluno(a) <b>' + e(d.aluno) + '</b>' : '') + ', inscrito(a) no CPF sob o nº ' + e(d.cpf || 'não informado') + ', a importância de <b>' + e(d.totalTexto) + '</b> (' + e(d.extenso) + '), referente ao(s) item(ns) discriminado(s) abaixo, dando plena e geral quitação do valor recebido.</p>' +
+    '<table class="rc-tab"><thead><tr><th>DISCRIMINAÇÃO</th><th class="v">VALOR</th></tr></thead><tbody>' + d.itens.map(function(i){ return '<tr><td><b>' + e(i.nome) + '</b><span>' + e(i.detalhe) + '</span></td><td class="v">' + e(i.valorTexto) + '</td></tr>'; }).join('') + '</tbody><tfoot><tr><td>TOTAL</td><td class="v">' + e(d.totalTexto) + '</td></tr></tfoot></table>' +
+    '<div class="rc-ref"><div><span>Aluno(a)</span><b>' + e(d.aluno) + '</b></div><div><span>Matrícula</span><b>nº ' + e(d.matricula) + '</b></div><div><span>Contrato</span><b>nº ' + e(d.numContrato) + '</b></div>' + (d.periodo ? '<div><span>Período</span><b>' + e(d.periodo) + '</b></div>' : '') + '<div class="larga"><span>Forma de pagamento</span><b>' + e(d.formaTexto) + '</b></div>' + (d.ehMenor ? '<div class="larga aviso">Aluno menor de idade. Recibo emitido em nome do responsável financeiro.</div>' : '') + '</div>' +
+    '<p class="rc-fecho">Para clareza e validade, firmamos o presente recibo.</p><p class="rc-data">' + e(d.cidade) + ', ' + e(d.dataExtenso) + '.</p><div class="rc-ass"><div class="rc-linha-ass"></div><b>' + e(d.razao) + '</b><span>CNPJ ' + e(d.cnpj) + '</span></div><p class="rc-pe">' + e(d.carimbo) + '<br>Documento gerado eletronicamente. A autenticidade pode ser conferida junto à secretaria da escola.</p></div>';
+}
+/** Recibo e desenhado aqui e guardado no Drive; os outros o Apps Script monta pelo modelo. */
+async function pdfDoDocumento(id){
+  var r = await sb.rpc('dados_documento', { p_id: id }); if (r.error) return { erro: traduzErro(r.error) }; var d = r.data;
+  if (d.modelo !== 'recibo') return chamarPonte('betaGerarDocumento', { id: id });
+  try { await carregarHtml2pdf(); } catch (e) { return { erro: e.message }; }
+  var palco = $('raPalco'), nome = d.nome + '.pdf', blob; palco.innerHTML = reciboHtml(d.campos);
+  try { await esperarDesenho(); blob = await html2pdf().set({ margin: [14, 14, 14, 14], filename: nome, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(palco.firstElementChild).outputPdf('blob'); }
+  catch (e) { palco.innerHTML = ''; return { erro: 'Falha ao gerar o PDF.' }; }
+  palco.innerHTML = ''; baixarBlob(blob, nome);
+  var g = await chamarPonte('betaGuardarRecibo', { id: id, base64: await blobParaBase64(blob) }); g.baixado = true; return g;
+}
+/* resultado da emissao: o registro ja esta no banco, o PDF pode ser refeito */
+async function mostrarEmitido(caixa, tipo, doc, extra, depois){
+  var tit = NOME_DOC[tipo] + ' nº ' + numDoc(doc) + ' ' + (tipo === 'baixa' ? 'registrada' : 'registrado');
+  var pinta = function(corpo){ if ($(caixa)) $(caixa).innerHTML = '<div class="dc-ok"><b>' + tit + '</b>' + (extra ? '<p>' + extra + '</p>' : '') + corpo + '</div>'; };
+  var tenta = async function(){
+    pinta('<p>Gerando o PDF. Pode levar uns 20 segundos.</p>'); var r = await pdfDoDocumento(doc.documento), sobra = (r.sobrou || []).length ? '<p style="color:#8a3b2d">Ficou sem preencher no modelo: ' + esc(r.sobrou.join(', ')) + '. Me avise para corrigir.</p>' : '';
+    pinta((r.sucesso ? (r.baixado ? '<p>PDF baixado e guardado no Drive.</p>' : '') + sobra : '<p style="color:#8a3b2d">' + (r.baixado ? 'O PDF foi baixado, mas não foi para o Drive. ' : 'O registro ficou guardado, falta o PDF. ') + esc(r.erro || '') + '</p>') +
+      '<div class="fi-ac">' + (r.sucesso ? '<a class="btn btn-principal" target="_blank" rel="noopener" href="' + esc(r.url) + '">Abrir o PDF</a>' : '<button class="btn btn-principal" id="dcDeNovo">Tentar o PDF de novo</button>') + '<button class="btn btn-claro" id="dcOutro">Fazer outro</button></div>');
+    if ($('dcDeNovo')) $('dcDeNovo').onclick = tenta; if ($('dcOutro')) $('dcOutro').onclick = depois.outro; if (depois.lista) depois.lista(); };
+  window.scrollTo(0, 0); await tenta();
+}
+async function ultimosDocs(id, tipos){
+  var r = await sb.from('documentos').select('id,tipo,numero,teste,importado,aluno,contrato_numero,referencia,link,criado_em').in('tipo', tipos).order('id', { ascending: false }).limit(12); if (r.error || !$(id)) return;
+  $(id).innerHTML = r.data.length ? '<div class="fi-tit">Últimos emitidos</div><div class="dc-b" style="margin-top:0;padding:4px 16px">' + r.data.map(function(d){
+    return '<div class="lb-l"><div class="m"><b>' + esc(d.aluno) + '</b><span>' + NOME_DOC[d.tipo] + ' nº ' + numDoc(d) + (d.referencia ? ' · ' + esc(d.referencia) : '') + ' · ' + dBr(d.criado_em) + '</span></div>' + (/^https:/.test(d.link || '') ? '<a class="link" target="_blank" rel="noopener" href="' + esc(d.link) + '">Abrir PDF</a>' : d.importado ? '' : '<button class="btn btn-claro" data-pdf="' + d.id + '">Gerar PDF</button>') + '</div>'; }).join('') + '</div>' : '';
+  $(id).querySelectorAll('[data-pdf]').forEach(function(b){ b.onclick = async function(){ b.disabled = true; b.textContent = 'Gerando...'; var g = await pdfDoDocumento(Number(b.getAttribute('data-pdf'))); toast(g.sucesso ? 'PDF guardado no Drive.' : g.erro, !g.sucesso); ultimosDocs(id, tipos); }; });
+}
+
+/* ---------- CONTRATOS ---------- */
+async function carregarContratos(){
+  faixaDocs(); var pre = CT_PRE; CT_PRE = null; ctModo('novo', pre);
+}
+$('ctChips').addEventListener('click', function(e){ var b = e.target.closest('[data-v]'); if (b) ctModo(b.getAttribute('data-v')); });
+function ctModo(v, pre){
+  $('ctChips').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === v); });
+  if (v === 'achar') { ctAchar(); $('ctUlt').innerHTML = ''; } else { if (pre) ctForm(pre.aluno_id, pre.contrato_id); else ctEscolher(); ultimosDocs('ctUlt', ['contrato']); }
+}
+async function ctEscolher(){
+  $('ctCorpo').oninput = $('ctCorpo').onchange = null; carregando('ctCorpo'); var b = await carregarBase(); if (!b) return;
+  $('ctCorpo').innerHTML = '<div class="dc-b"><div class="campo" style="margin:0"><label for="ctB">Para quem é o contrato?</label><input type="search" id="ctB" autocomplete="off" placeholder="Nome ou matrícula de quem já está no cadastro"></div><div class="dc-r" id="ctR"></div><div class="fi-ac"><button class="btn btn-claro" id="ctNovo">É aluno novo</button></div></div>';
+  $('ctB').addEventListener('input', function(){ var t = semAcento(this.value.trim()); if (t.length < 2) { $('ctR').innerHTML = ''; return; }
+    var l = b.alunos.filter(function(a){ return semAcento(a.nome).indexOf(t) >= 0 || String(a.matricula) === t; }).slice(0, 12);
+    $('ctR').innerHTML = l.length ? l.map(function(a){ return '<button data-i="' + a.id + '"><span class="m"><b>' + esc(a.nome) + '</b><small>Matrícula ' + a.matricula + (a.situacao === 'saiu' ? ' · ex-aluno voltando' : '') + '</small></span></button>'; }).join('') : '<div class="vazio">Ninguém com esse nome. Se for a primeira vez, toque em "É aluno novo".</div>';
+    $('ctR').querySelectorAll('button').forEach(function(x){ x.onclick = function(){ ctForm(Number(x.getAttribute('data-i'))); }; }); });
+  $('ctNovo').onclick = function(){ ctForm(null); };
+}
+var ECS = [['solteiro(a)', 'Solteiro(a)'], ['casado(a)', 'Casado(a)'], ['divorciado(a)', 'Divorciado(a)'], ['viuvo(a)', 'Viúvo(a)'], ['uniao estavel', 'União estável']], MODS = [['Presencial', 'Presencial'], ['Online', 'Online'], ['Híbrido', 'Híbrido']];
+async function ctForm(aluno, contrato){
+  var d = {}; if (aluno) { carregando('ctCorpo', 'Buscando os dados...'); var r = await sb.rpc('dados_para_contrato', { p_aluno: aluno, p_contrato: contrato || null }); if (r.error) return erroEm('ctCorpo', r.error); d = r.data || {}; }
+  else d = { inicio: hojeIso(), prazo: 12, cidade: 'Sorocaba', uf: 'SP' };
+  CT = d; var modal = { presencial: 'Presencial', online: 'Online', hibrido: 'Híbrido' }[d.modalidade] || '';
+  $('ctCorpo').innerHTML = '<div class="dc-b"><div class="dc-q"><div><b>' + esc(d.nome || 'Aluno novo') + '</b><span>' + (d.matricula ? 'Matrícula ' + d.matricula : 'A matrícula é criada junto com o contrato') + (d.anterior ? '<br>Contrato anterior: nº ' + d.anterior + ', até ' + dBr(d.anterior_fim) : '') + '</span></div><button class="link" id="ctTroca">Trocar</button></div>' + (d.remarcadas ? '<div class="fi-nota am">' + (d.remarcadas === 1 ? 'Ainda há 1 aula remarcada' : 'Ainda há ' + d.remarcadas + ' aulas remarcadas') + ' para repor no contrato atual.</div>' : '') + '</div>' +
+    '<div class="dc-b"><h3>Aluno</h3><div class="dc-g">' + cp('c_nome', 'Nome completo', 'autocomplete="off"', 'm', d.nome) + cp('c_nascimento', 'Nascimento', 'type="date"', 'p', d.nascimento) + cp('c_cpf', 'CPF', 'inputmode="numeric"', '', cpfFmt(d.cpf)) + cp('c_rg', 'RG', '', '', d.rg) + '</div>' +
+      '<div id="ctResp" hidden><h3 style="font-size:15px;margin:6px 0 10px">Responsável financeiro</h3><div class="dc-g">' + cp('c_responsavel', 'Nome completo do responsável', 'autocomplete="off"', 'g', d.responsavel) + cp('c_responsavel_cpf', 'CPF do responsável', 'inputmode="numeric"', '', cpfFmt(d.responsavel_cpf)) + cp('c_responsavel_rg', 'RG do responsável', '', '', d.responsavel_rg) + '</div></div>' +
+      '<div class="dc-g">' + cp('c_profissao', '<span id="ctPf">Profissão</span>', '', '', d.profissao) + sel('c_estado_civil', '<span id="ctEc">Estado civil</span>', ECS, '', d.estado_civil) + cp('c_telefone', 'Telefone com DDD', 'inputmode="tel"', '', d.telefone ? fone(d.telefone) : '') + cp('c_email', 'E-mail', 'type="email"', '', d.email) + cp('c_endereco', 'Endereço completo', '', 'g', d.endereco) + cp('c_cep', 'CEP', 'inputmode="numeric"', 'p', d.cep) + cp('c_cidade', 'Cidade', '', 'p', d.cidade) + cp('c_uf', 'UF', 'maxlength="2" style="text-transform:uppercase"', 'p', d.uf) + '</div></div>' +
+    '<div class="dc-b"><h3>Aulas</h3><div class="dc-g">' + cp('c_dias_aula', 'Dias de aula', 'placeholder="Ex.: Segunda e Quarta"', 'g', d.dias_aula) + cp('c_hora_inicio', 'Começa às', 'type="time"', '', d.hora_inicio) + cp('c_hora_fim', 'Termina às', 'type="time"', '', d.hora_fim) + sel('c_modalidade', 'Modo da aula', MODS, '', modal) + sel('c_tipo_turma', 'Tipo de turma', ['Grupo', 'Individual'], '', d.vip === true ? 'Individual' : d.vip === false ? 'Grupo' : '') + '</div></div>' +
+    '<div class="dc-b"><h3>Valores</h3><div class="dc-g">' + cp('c_tabela', 'Mensalidade sem desconto (R$)', 'inputmode="decimal"', '', din(d.tabela)) + cp('c_desconto', 'Desconto por pagar em dia (R$)', 'inputmode="decimal"', '', din(d.desconto)) + cp('c_matricula_valor', 'Matrícula (R$)', 'inputmode="decimal" placeholder="0,00"', 'p', '') + cp('c_parcelas', 'Parcelas', 'inputmode="numeric" placeholder="1 por mês"', 'p', '') + cp('c_dia_vencimento', 'Dia de vencimento', 'inputmode="numeric"', 'p', d.dia_vencimento) + '</div>' + (d.anterior ? '<p class="dica" style="margin:0 0 12px">Valores e prazo vieram do contrato anterior. Confira o reajuste.</p>' : '') + '<div id="ctConta"></div></div>' +
+    '<div class="dc-b"><h3>Prazo</h3><div class="dc-g">' + cp('c_prazo', 'Prazo total (meses)', 'inputmode="numeric"', 'p', d.prazo) + cp('c_cortesia', 'Meses de cortesia', 'inputmode="numeric" placeholder="0"', 'p', '') + cp('c_data_contrato', 'Data do contrato', 'type="date"', 'p', hojeIso()) + cp('c_inicio', 'Início', 'type="date"', 'p', d.inicio) + cp('c_fim', 'Fim', 'type="date"', 'p', '') + cp('c_primeiro_venc', 'Primeiro vencimento', 'type="date"', 'p', '') + '</div><div class="fi-ac"><button class="btn btn-principal" id="ctOk">Conferir e gerar</button></div></div>';
+  var mao = {}, v = function(k){ return $('c_' + k).value.trim(); }, n = function(k){ return parseInt(v(k), 10) || 0; };
+  ['fim', 'primeiro_venc'].forEach(function(k){ $('c_' + k).addEventListener('change', function(){ mao[k] = !!this.value; }); });
+  var conta = function(){
+    var idade = v('nascimento') ? maisMeses(v('nascimento'), 216) > hojeIso() : false; $('ctResp').hidden = !idade; CT.menor = idade; $('ctPf').textContent = idade ? 'Profissão do responsável' : 'Profissão'; $('ctEc').textContent = idade ? 'Estado civil do responsável' : 'Estado civil';
+    if (v('inicio') && n('prazo') && !mao.fim) $('c_fim').value = somaDia(maisMeses(v('inicio'), n('prazo')), -1);
+    if (v('inicio') && n('dia_vencimento') >= 1 && n('dia_vencimento') <= 31 && !mao.primeiro_venc) { var ini = v('inicio'), dia = function(m){ var u = Number(fimDoMes(m).slice(8)); return m + '-' + ('0' + Math.min(n('dia_vencimento'), u)).slice(-2); }, x = dia(ini.slice(0, 7)); $('c_primeiro_venc').value = x >= ini ? x : dia(maisMeses(ini.slice(0, 7) + '-01', 1).slice(0, 7)); }
+    var tab = lerValor(v('tabela')) || 0, fin = tab - (lerValor(v('desconto')) || 0), pagos = n('prazo') - n('cortesia'), mt = lerValor(v('matricula_valor')) || 0, parc = n('parcelas') || pagos;
+    CT.conta = { fin: fin, pagos: pagos, total: fin * pagos + mt, parc: parc };
+    $('ctConta').innerHTML = tab > 0 && pagos > 0 && fin > 0 ? '<table class="dc-t"><tr><td>Mensalidade paga em dia</td><td>' + rs(fin) + '</td></tr><tr><td>' + plural(pagos, 'mês pago', 'meses pagos') + (n('cortesia') ? ' e ' + n('cortesia') + ' de cortesia' : '') + '</td><td>' + rs(fin * pagos) + '</td></tr>' + (parc !== pagos ? '<tr><td>Dividido em ' + parc + 'x</td><td>' + rs(fin * pagos / parc) + '</td></tr>' : '') + (mt ? '<tr><td>Matrícula</td><td>' + rs(mt) + '</td></tr>' : '') + '<tr class="tot"><td>Total do contrato</td><td>' + rs(fin * pagos + mt) + '</td></tr></table>' : '';
+  };
+  $('ctCorpo').oninput = $('ctCorpo').onchange = conta; conta(); $('ctTroca').onclick = ctEscolher;
+  $('ctOk').onclick = async function(){
+    var p = { aluno_id: CT.aluno_id || null }; $('ctCorpo').querySelectorAll('[id^=c_]').forEach(function(i){ var k = i.id.slice(2), x = i.value.trim(); if (x) p[k] = x; });
+    ['tabela', 'desconto', 'matricula_valor'].forEach(function(k){ if (p[k]) p[k] = lerValor(p[k]) || 0; }); if (p.uf) p.uf = p.uf.toUpperCase(); if (!CT.menor) { delete p.responsavel; delete p.responsavel_cpf; delete p.responsavel_rg; }
+    var falta = [['nome', 'nome'], ['nascimento', 'nascimento'], ['telefone', 'telefone'], ['tabela', 'mensalidade'], ['prazo', 'prazo'], ['inicio', 'início'], ['fim', 'fim'], ['dia_vencimento', 'dia de vencimento']].concat(CT.menor ? [['responsavel', 'nome do responsável'], ['responsavel_cpf', 'CPF do responsável']] : [['cpf', 'CPF']]).filter(function(x){ return !p[x[0]]; });
+    if (falta.length) { var a = $('c_' + falta[0][0]); a.focus(); return toast('Falta preencher: ' + falta.map(function(x){ return x[1]; }).join(', ') + '.', true); }
+    var vazios = ['rg', 'profissao', 'estado_civil', 'email', 'endereco', 'cep', 'cidade', 'uf', 'dias_aula', 'hora_inicio', 'hora_fim', 'modalidade', 'tipo_turma', 'primeiro_venc'].concat(CT.menor ? ['responsavel_rg'] : []).filter(function(k){ return !p[k]; }).map(function(k){ return document.querySelector('label[for=c_' + k + ']').textContent.toLowerCase(); }), c = CT.conta;
+    if (!await perguntar('Confere?', '', '<table class="dc-t"><tr><td>Aluno</td><td style="white-space:normal">' + esc(p.nome) + '</td></tr>' + (CT.menor ? '<tr><td>Responsável</td><td style="white-space:normal">' + esc(p.responsavel) + '</td></tr>' : '') + '<tr><td>Período</td><td>' + dBr(p.inicio) + ' a ' + dBr(p.fim) + '</td></tr><tr><td>Mensalidade</td><td>' + rs(c.fin) + '</td></tr><tr class="tot"><td>Total</td><td>' + rs(c.total) + '</td></tr></table>' + (vazios.length ? '<div class="fi-nota am">Vai sair em branco: ' + esc(vazios.join(', ')) + '.</div>' : ''), 'Gerar contrato', 'Voltar')) return;
+    var b = this; b.disabled = true; b.textContent = 'Registrando...'; var z = await sb.rpc('emitir_contrato', { p: p }); if (z.error) { b.disabled = false; b.textContent = 'Conferir e gerar'; return toast(traduzErro(z.error), true); }
+    $('ctCorpo').oninput = $('ctCorpo').onchange = null; if (!z.data.teste) BASE = null;
+    mostrarEmitido('ctCorpo', 'contrato', z.data, esc(p.nome) + ' · ' + dBr(p.inicio) + ' a ' + dBr(p.fim), { outro: ctEscolher, lista: function(){ ultimosDocs('ctUlt', ['contrato']); } });
+  };
+}
+function ctAchar(){
+  $('ctCorpo').oninput = $('ctCorpo').onchange = null;
+  escolherContrato('ctCorpo', function(c){
+    var ass = String(c.link_assinado || '').split('|').map(function(x){ return x.trim(); }).filter(function(x){ return /^https:/.test(x); });
+    $('ctCorpo').innerHTML = '<div class="dc-b">' + quemE(c, 'ctTroca') + '<div class="s" style="margin-top:12px">' + (ass.length ? selo('paga', 'assinado guardado') : selo('incerta', 'sem o assinado')) + '</div><div class="fi-ac">' + (/^https:/.test(c.link_pdf || '') ? '<a class="btn btn-claro" target="_blank" rel="noopener" href="' + esc(c.link_pdf) + '">Abrir contrato</a>' : '') + ass.map(function(l, i){ return '<a class="btn btn-claro" target="_blank" rel="noopener" href="' + esc(l) + '">Abrir assinado' + (ass.length > 1 ? ' ' + (i + 1) : '') + '</a>'; }).join('') + '<button class="btn btn-principal" id="ctAnexa">Anexar o assinado</button><button class="btn btn-claro" id="ctRenova">Renovar</button></div><input type="file" id="ctArq" accept="application/pdf,image/jpeg,image/png,image/heic" hidden><p class="dica" style="margin:12px 0 0">PDF ou foto, até 15 MB. A pasta (18+ ou menor) é escolhida sozinha.</p></div>';
+    $('ctTroca').onclick = ctAchar; $('ctRenova').onclick = function(){ ctModo('novo', { aluno_id: c.aluno_id, contrato_id: c.id }); }; $('ctAnexa').onclick = function(){ $('ctArq').click(); };
+    $('ctArq').onchange = async function(){ var f = this.files[0]; this.value = ''; if (!f) return; if (f.size > 15 * 1024 * 1024) return toast('O arquivo passa de 15 MB. Se for foto, tire em qualidade menor.', true);
+      var tp = f.type || (/\.heic$/i.test(f.name) ? 'image/heic' : ''), b = $('ctAnexa'); b.disabled = true; b.textContent = 'Enviando...'; var r = await chamarPonte('betaAnexarAssinado', { contrato: c.id, tipoArquivo: tp, base64: await blobParaBase64(f) }); if (!$('ctAnexa')) return; b.disabled = false; b.textContent = 'Anexar o assinado';
+      if (!r.sucesso) return toast(r.erro, true); if (r.teste) return toast('Arquivo guardado na pasta de testes. O contrato não mudou.'); toast('Assinado guardado em ' + r.pasta + '.'); ctAchar(); };
+  });
+}
+
+/* ---------- AFASTAMENTO ---------- */
+function avisosSim(s){ var ul = function(l){ return l.length > 1 ? '<ul>' + l.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : esc(l[0]); }; return (s.bloqueios.length ? '<div class="fi-nota rs">' + ul(s.bloqueios) + '</div>' : '') + (s.avisos.length ? '<div class="fi-nota am">' + ul(s.avisos) + '</div>' : ''); }
+async function carregarAfastamento(){
+  faixaDocs(); escolherContrato('afCorpo', afForm); ultimosDocs('afUlt', ['adendo']);
+  var r = await sb.from('afastamentos').select('id,numero,inicio,fim,fim_novo,motivo,aluno_id,alunos(nome)').is('cancelado_em', null).gte('fim', hojeIso()).order('fim'); if (r.error) return; AFA = r.data;
+  $('afLista').innerHTML = AFA.length ? '<div class="fi-tit">Afastados ou com pausa marcada</div>' + AFA.map(function(a, i){ return '<div class="tc"><div class="t"><b>' + esc(a.alunos ? a.alunos.nome : '') + '</b>' + selo(a.inicio <= hojeIso() ? 'incerta' : 'aberta', a.inicio <= hojeIso() ? 'volta em ' + dBr(somaDia(a.fim, 1)) : 'começa em ' + dBr(a.inicio)) + '</div><p>Adendo nº ' + a.numero + ' · ' + dBr(a.inicio) + ' a ' + dBr(a.fim) + (a.motivo ? ' · ' + esc(a.motivo) : '') + '</p><div class="a"><button class="btn btn-claro" data-ca="' + i + '">Cancelar afastamento</button><a class="link" href="#/aluno/' + a.aluno_id + '">Ficha</a></div></div>'; }).join('') : '';
+  $('afLista').querySelectorAll('[data-ca]').forEach(function(b){ b.onclick = async function(){ var a = AFA[Number(b.getAttribute('data-ca'))];
+    var m = await perguntar('Cancelar o afastamento de ' + a.alunos.nome + '?', 'O aluno volta para a chamada e o contrato volta para a data de antes.', '<div class="campo"><label for="caM">Motivo</label><input id="caM" maxlength="200" placeholder="Ex.: voltou antes do combinado"></div>', 'Cancelar afastamento', 'Voltar', function(){ return $('caM').value.trim(); });
+    if (m === null) return; if (String(m).length < 5) return toast('Escreva o motivo do cancelamento.', true); var z = await sb.rpc('cancelar_afastamento', { p_id: a.id, p_motivo: m }); if (z.error) return toast(traduzErro(z.error), true); BASE = null; toast('Afastamento cancelado.'); carregarAfastamento(); }; });
+}
+function afForm(c){
+  $('afCorpo').innerHTML = '<div class="dc-b">' + quemE(c, 'afTroca') + '<div class="dc-g" style="margin-top:14px">' + cp('afI', 'Primeiro dia fora', 'type="date"', '', '') + cp('afF', 'Último dia fora', 'type="date"', '', '') + sel('afM', 'Motivo', ['Saúde', 'Gestação e pós-parto', 'Viagem', 'Trabalho', 'Luto familiar', 'Outro'], '') + cp('afC', 'Documento apresentado', 'maxlength="160" placeholder="Ex.: atestado médico"', '', '') + '</div><div id="afSim"></div><div id="afApC" hidden>' + cp('afAp', 'Quem da gestão aprovou', 'maxlength="80"', '', '') + '</div><div class="fi-ac"><button class="btn btn-principal" id="afOk" disabled>Gerar adendo</button></div></div>';
+  $('afTroca').onclick = function(){ escolherContrato('afCorpo', afForm); };
+  var vez = 0, simula = async function(){ $('afOk').disabled = true; if (!$('afI').value || !$('afF').value) return; var n = ++vez, r = await sb.rpc('simular_afastamento', { p_contrato: c.id, p_inicio: $('afI').value, p_fim: $('afF').value }); if (n !== vez || !$('afSim')) return; if (r.error) return erroEm('afSim', r.error); var s = r.data;
+    $('afSim').innerHTML = avisosSim(s) + (s.dias ? '<table class="dc-t" style="margin-top:10px"><tr><td>Tempo fora</td><td>' + plural(s.dias, 'dia', 'dias') + '</td></tr><tr><td>Volta às aulas</td><td>' + dBr(s.retorno) + '</td></tr><tr><td>Aulas a repor no fim do contrato</td><td>' + s.aulas_repor + '</td></tr><tr class="tot"><td>Contrato passa a valer até</td><td>' + dBr(s.fim_novo) + '</td></tr></table>' : ''); $('afApC').hidden = !s.excepcional || !s.pode; $('afOk').disabled = !s.pode; };
+  $('afI').onchange = $('afF').onchange = simula;
+  $('afOk').onclick = async function(){ if (!$('afM').value) return toast('Escolha o motivo.', true); if (!$('afApC').hidden && (!$('afAp').value.trim() || !$('afC').value.trim())) return toast('Acima de 30 dias, informe quem aprovou e o documento apresentado.', true);
+    this.disabled = true; var z = await sb.rpc('emitir_afastamento', { p_contrato: c.id, p_inicio: $('afI').value, p_fim: $('afF').value, p_motivo: $('afM').value, p_comprovante: $('afC').value.trim() || null, p_aprovado_por: $('afApC').hidden ? null : $('afAp').value.trim() }); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); }
+    if (!z.data.teste) BASE = null; mostrarEmitido('afCorpo', 'adendo', z.data, esc(c.aluno) + ' · contrato até ' + dBr(z.data.fim_novo), { outro: function(){ escolherContrato('afCorpo', afForm); }, lista: function(){ ultimosDocs('afUlt', ['adendo']); } }); };
+}
+
+/* ---------- BAIXA ---------- */
+function carregarBaixa(){ faixaDocs(); escolherContrato('bxCorpo', bxForm); ultimosDocs('bxUlt', ['baixa']); }
+function bxForm(c){
+  var semTotal = !c.valor_total || !c.parcelas;
+  $('bxCorpo').innerHTML = '<div class="dc-b">' + quemE(c, 'bxTroca') + '<div class="dc-g" style="margin-top:14px">' + cp('bxD', 'Data do cancelamento', 'type="date" max="' + hojeIso() + '"', '', hojeIso()) + cp('bxP', 'Parcelas já pagas' + (c.parcelas ? ' (de ' + c.parcelas + ')' : ''), 'inputmode="numeric"', '', '') + (semTotal ? cp('bxT', 'Valor total do contrato (R$)', 'inputmode="decimal"', '', din(c.valor_total)) + cp('bxN', 'Total de parcelas', 'inputmode="numeric"', '', c.parcelas) : '') + cp('bxA', 'Mensalidade em aberto (R$)', 'inputmode="decimal" placeholder="0,00"', '', '') + sel('bxM', 'Por que parou?', MOTIVOS_SAIDA, '') + '</div><div id="bxSim"></div><div class="dc-g" id="bxPg" hidden>' + sel('bxFo', 'Forma de pagamento', FORMAS_PG, '') + cp('bxQ', 'Pago em', 'type="date"', '', hojeIso()) + '</div><div class="fi-ac"><button class="btn btn-principal" id="bxOk" disabled>Gerar a baixa</button></div></div>';
+  $('bxTroca').onclick = function(){ escolherContrato('bxCorpo', bxForm); };
+  var par = function(){ return { p_contrato: c.id, p_data: $('bxD').value, p_pagas: parseInt($('bxP').value, 10), p_aberto: lerValor($('bxA').value) || 0, p_total: semTotal ? lerValor($('bxT').value) : null, p_parcelas: semTotal ? parseInt($('bxN').value, 10) || null : null }; }, vez = 0, tempo = null;
+  var simula = async function(){ $('bxOk').disabled = true; var p = par(); if (!p.p_data || isNaN(p.p_pagas) || (semTotal && (!p.p_total || !p.p_parcelas))) return; var n = ++vez, r = await sb.rpc('simular_baixa', p); if (n !== vez || !$('bxSim')) return; if (r.error) return erroEm('bxSim', r.error); var s = r.data;
+    $('bxSim').innerHTML = avisosSim(s) + (s.pode ? '<table class="dc-t" style="margin-top:10px"><tr><td>Valor do contrato</td><td>' + rs(s.total) + '</td></tr><tr><td>Já pago (' + s.pagas + ' de ' + s.parcelas + ')</td><td>' + rs(s.pago) + '</td></tr><tr><td>Falta pagar</td><td>' + rs(s.remanescente) + '</td></tr><tr><td>Multa de 10% sobre o que falta</td><td>' + rs(s.multa) + '</td></tr>' + (Number(s.aberto) ? '<tr><td>Mensalidade em aberto</td><td>' + rs(s.aberto) + '</td></tr>' : '') + '<tr class="tot"><td>Total para quitar</td><td>' + rs(s.quitar) + '</td></tr></table>' : ''); $('bxPg').hidden = !s.pode; $('bxOk').disabled = !s.pode; };
+  ['bxD', 'bxP', 'bxA', 'bxT', 'bxN'].forEach(function(i){ if ($(i)) $(i).addEventListener('input', function(){ $('bxOk').disabled = true; vez++; clearTimeout(tempo); tempo = setTimeout(simula, 350); }); });
+  $('bxOk').onclick = async function(){ if (!$('bxM').value || !$('bxFo').value) return toast('Escolha o motivo e a forma de pagamento.', true); var p = par(), b = this;
+    if (!await perguntar('Dar baixa no contrato de ' + c.aluno + '?', DOC_TESTE ? 'Em teste, o aluno continua na turma e o contrato continua aberto.' : 'O contrato é encerrado em ' + dBr(p.p_data) + ' e o aluno sai da turma, a não ser que tenha outro contrato valendo.', '', 'Gerar a baixa', 'Voltar')) return;
+    b.disabled = true; var z = await sb.rpc('emitir_baixa', Object.assign(p, { p_motivo: $('bxM').value, p_forma: $('bxFo').value, p_pago_em: $('bxQ').value || null })); if (z.error) { b.disabled = false; return toast(traduzErro(z.error), true); }
+    if (!z.data.teste) BASE = null; mostrarEmitido('bxCorpo', 'baixa', z.data, esc(c.aluno) + ' · quitação de ' + rs(z.data.quitar), { outro: function(){ escolherContrato('bxCorpo', bxForm); }, lista: function(){ ultimosDocs('bxUlt', ['baixa']); } }); };
+}
+
+/* ---------- RECIBOS ---------- */
+function emitirRecibo(caixa, form, lista, tipo, c, p, b){ return (async function(){
+  b.disabled = true; var z = await sb.rpc('emitir_recibo', Object.assign({ p_contrato: c.id, p_itens: null, p_meses: null, p_valor_mes: null }, p)); if (z.error) { b.disabled = false; return toast(traduzErro(z.error), true); }
+  mostrarEmitido(caixa, tipo, z.data, esc(c.aluno) + ' · ' + esc(z.data.recibo.totalTexto), { outro: function(){ escolherContrato(caixa, form); }, lista: lista }); })(); }
+function carregarRecibo(){ faixaDocs(); escolherContrato('rcCorpo', rcForm); ultimosDocs('rcUlt', ['recibo']); }
+async function rcForm(c){
+  var b = await carregarBase(), livros = b ? Object.keys(b.livros).map(function(k){ return b.livros[k].nome; }).sort() : [];
+  $('rcCorpo').innerHTML = '<div class="dc-b">' + quemE(c, 'rcTroca') + '<div style="margin-top:12px"><label class="fi-check"><input type="checkbox" id="rcM"> Matrícula</label><div id="rcMc" hidden>' + cp('rcMv', 'Valor da matrícula (R$)', 'inputmode="decimal"', '', '') + '</div><label class="fi-check"><input type="checkbox" id="rcD"> Material didático</label><div class="dc-g" id="rcDc" hidden>' + cp('rcDv', 'Valor do material (R$)', 'inputmode="decimal"', '', '') + sel('rcL', 'Livro', livros, '') + '</div></div><div class="dc-g">' + formaPg('rc') + '</div><table class="dc-t"><tr class="tot"><td>Total</td><td id="rcT">' + rs(0) + '</td></tr></table><div class="fi-ac"><button class="btn btn-principal" id="rcOk">Gerar recibo</button></div></div>';
+  ligarForma('rc'); $('rcTroca').onclick = function(){ escolherContrato('rcCorpo', rcForm); };
+  var itens = function(){ var l = []; if ($('rcM').checked) l.push({ tipo: 'matricula', valor: lerValor($('rcMv').value) || 0 }); if ($('rcD').checked) l.push({ tipo: 'material', valor: lerValor($('rcDv').value) || 0, livro: $('rcL').value }); return l; }, soma = function(){ $('rcMc').hidden = !$('rcM').checked; $('rcDc').hidden = !$('rcD').checked; $('rcT').textContent = rs(itens().reduce(function(s, i){ return s + i.valor; }, 0)); };
+  ['rcM', 'rcD', 'rcMv', 'rcDv'].forEach(function(i){ $(i).addEventListener('input', soma); });
+  $('rcOk').onclick = function(){ var l = itens(); if (!l.length) return toast('Marque matrícula, material ou os dois.', true); if (l.some(function(i){ return !i.valor; })) return toast('Informe o valor de cada item marcado.', true); if (!$('rcFo').value) return toast('Escolha a forma de pagamento.', true);
+    emitirRecibo('rcCorpo', rcForm, function(){ ultimosDocs('rcUlt', ['recibo']); }, 'recibo', c, { p_itens: l, p_forma: $('rcFo').value, p_vezes: Number($('rcVz').value) }, this); };
+}
+function carregarReciboMens(){ faixaDocs(); escolherContrato('rmCorpo', rmForm); ultimosDocs('rmUlt', ['mensalidade']); }
+async function rmForm(c){
+  var r = await sb.rpc('meses_do_contrato', { p_contrato: c.id }); if (r.error) return toast(traduzErro(r.error), true); var d = r.data;
+  $('rmCorpo').innerHTML = '<div class="dc-b">' + quemE(c, 'rmTroca') + '<h3 style="font-size:15px;margin:16px 0 10px">Quais meses foram pagos?</h3><div class="dc-m">' + d.meses.map(function(m){ return '<label' + (m.recibo ? ' class="ja"' : '') + '><input type="checkbox" value="' + m.mes + '"' + (m.recibo ? ' data-ja="' + m.recibo + '"' : '') + '><span>' + esc(m.rotulo) + '<small>' + (m.recibo ? 'já tem o recibo nº ' + m.recibo : 'parcela ' + m.parcela + ' de ' + m.total + ' · ' + dBr(m.vencimento).slice(0, 5)) + '</small></span></label>'; }).join('') + '</div>' + (d.dia_do_contrato ? '' : '<p class="dica" style="margin:0 0 12px">O contrato não tem dia de vencimento: usei o dia do início.</p>') +
+    '<div class="dc-g">' + cp('rmV', 'Valor de cada mês (R$)', 'inputmode="decimal"', 'g', din(d.mensalidade)) + formaPg('rm') + '</div><table class="dc-t"><tr class="tot"><td>Total</td><td id="rmT">' + rs(0) + '</td></tr></table><div class="fi-ac"><button class="btn btn-principal" id="rmOk">Gerar recibo</button></div></div>';
+  ligarForma('rm'); $('rmTroca').onclick = function(){ escolherContrato('rmCorpo', rmForm); };
+  var marc = function(){ return [].slice.call($('rmCorpo').querySelectorAll('.dc-m input:checked')); }, soma = function(){ $('rmT').textContent = rs(marc().length * (lerValor($('rmV').value) || 0)); }; $('rmCorpo').querySelectorAll('.dc-m input').forEach(function(i){ i.onchange = soma; }); $('rmV').oninput = soma;
+  $('rmOk').onclick = async function(){ var l = marc(), v = lerValor($('rmV').value), b = this; if (!l.length) return toast('Marque ao menos um mês.', true); if (!v) return toast('Confira o valor.', true); if (!$('rmFo').value) return toast('Escolha a forma de pagamento.', true);
+    if (l.some(function(i){ return i.hasAttribute('data-ja'); }) && !await perguntar('Fazer recibo de novo?', 'Um dos meses marcados já tem recibo. O aluno ficaria com dois comprovantes do mesmo pagamento.', '', 'Gerar mesmo assim', 'Voltar')) return;
+    emitirRecibo('rmCorpo', rmForm, function(){ ultimosDocs('rmUlt', ['mensalidade']); }, 'mensalidade', c, { p_meses: l.map(function(i){ return i.value; }), p_valor_mes: v, p_forma: $('rmFo').value, p_vezes: Number($('rmVz').value) }, b); };
+}
+
+/* ======================= TURMAS EDITAVEIS (6.0.0-beta.19) =======================
+   Mudar teacher, dias, horario ou duracao vale a partir de uma data. O banco guarda
+   como a turma era antes, para presenca, pendencia e fechamento antigos nao mudarem.
+================================================================================= */
+var TU_VER = {}, TU_ABERTA = null, TU_ARQ = false, DIAS_T = [['seg', 'Seg'], ['ter', 'Ter'], ['qua', 'Qua'], ['qui', 'Qui'], ['sex', 'Sex'], ['sab', 'Sáb'], ['dom', 'Dom']], NIVEIS_T = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], MODAL_T = [['presencial', 'Presencial'], ['online', 'Online'], ['hibrido', 'Híbrido']];
+function rotTurma(t){ return t.codigo + ' · ' + (t.nivel || '') + ' · ' + diasHora(t) + ' · ' + (BASE.equipe[t.professor_id] || ''); }
+function vincDaTurma(id){ var h = hojeIso(); return BASE.vinc.filter(function(v){ return v.turma_id === id && (!v.saida || v.saida > h); }).map(function(v){ return { v: v, a: BASE.alunos.find(function(a){ return a.id === v.aluno_id; }) }; }).filter(function(x){ return x.a; }).sort(function(x, y){ return x.a.nome.localeCompare(y.a.nome); }); }
+async function verMudancas(){ var r = await sb.from('turmas_versoes').select('turma_id,ate,professor_id,dias,horario,duracao_padrao').gte('ate', hojeIso()).order('ate', { ascending: false }); TU_VER = {}; (r.data || []).forEach(function(x){ TU_VER[x.turma_id] = x; }); }
+async function recarregarTurmas(abrir){ TU_ABERTA = abrir || TU_ABERTA; await carregarBase(true); await carregarTurmas(); }
+function desenharTurmas(){
+  if (!BASE) return;
+  var termo = semAcento($('tuBusca').value.trim()), prof = Number($('tuProf').value) || 0, h = hojeIso();
+  var lista = Object.keys(BASE.turmas).map(function(k){ return BASE.turmas[k]; }).filter(function(t){ return (t.status === 'ativa') !== TU_ARQ && (!prof || t.professor_id === prof); }).map(function(t){ return { t: t, al: vincDaTurma(t.id) }; })
+    .filter(function(x){ return !termo || semAcento(x.t.codigo + ' ' + x.t.nivel + ' ' + (BASE.equipe[x.t.professor_id] || '') + ' ' + x.al.map(function(y){ return y.a.nome; }).join(' ')).indexOf(termo) >= 0; })
+    .sort(function(x, y){ var dx = ORDEM_DIA[(x.t.dias || [])[0]] || 9, dy = ORDEM_DIA[(y.t.dias || [])[0]] || 9; return dx - dy || String(x.t.horario).localeCompare(String(y.t.horario)) || x.t.codigo - y.t.codigo; });
+  var nAl = lista.reduce(function(s, x){ return s + x.al.filter(function(y){ return !y.v.saida; }).length; }, 0);
+  $('tuContagem').textContent = TU_ARQ ? plural(lista.length, 'turma arquivada', 'turmas arquivadas') : plural(lista.length, 'turma ativa', 'turmas ativas') + ' · ' + plural(nAl, 'aluno', 'alunos');
+  $('tuLista').innerHTML = lista.length ? lista.map(function(x){
+    var t = x.t, cap = Number(t.capacidade) || 0, livro = BASE.livros[t.livro_id], n = x.al.filter(function(y){ return !y.v.saida; }).length, mud = TU_VER[t.id];
+    return '<details class="turma-d" data-t="' + t.id + '"' + (termo || TU_ABERTA === t.id ? ' open' : '') + '><summary><span class="cod">' + esc(t.codigo) + '</span><span class="meio"><b>' + esc(t.nivel) + ' · ' + esc(diasHora(t)) + '</b><span>' + esc(BASE.equipe[t.professor_id] || '') + (t.modalidade ? ' · ' + esc(t.modalidade) : '') + (livro ? ' · ' + esc(livro.nome) : '') + '</span></span><span class="ocup' + (cap && n >= cap ? ' cheia' : '') + '">' + n + (cap ? '/' + cap : '') + '</span></summary><div class="dentro">' +
+      (mud ? '<div class="fi-nota am" style="margin-top:0">Mudança marcada para ' + dBr(somaDia(mud.ate, 1)) + '. Até lá: ' + esc((BASE.equipe[mud.professor_id] || '') + ', ' + diasHora(mud)) + '.</div>' : '') +
+      (x.al.length ? x.al.map(function(y){ var quando = y.v.saida ? 'sai em ' + dBr(y.v.saida) : y.v.inicio && y.v.inicio > h ? 'começa em ' + dBr(y.v.inicio) : '';
+        return '<div class="tu-a"><button class="linha-aluno" data-id="' + y.a.id + '">' + avatarHtml(y.a) + '<span class="meio"><b>' + esc(y.a.nome) + '</b><span>' + (y.a.matricula ? 'Mat. ' + y.a.matricula : '') + (quando ? ' · <b style="display:inline;font-size:13px">' + quando + '</b>' : '') + '</span></span></button>' + (y.v.saida || TU_ARQ ? '' : '<button class="btn btn-claro" data-mx="' + y.a.id + '" aria-label="Mudar ' + esc(y.a.nome) + '">Mudar</button>') + '</div>'; }).join('') : '<div class="vazio">Turma sem alunos.</div>') +
+      '<div class="tu-ac">' + (TU_ARQ ? '<button class="btn btn-claro" data-vo="1">Trazer de volta</button>' : (cap && n >= cap ? '' : '<button class="btn btn-principal" data-in="1">Incluir aluno</button>') + '<button class="btn btn-claro" data-ed="1">Editar turma</button>' + (x.al.length ? '' : '<button class="btn btn-claro" data-ar="1">Arquivar</button>')) + '</div></div></details>';
+  }).join('') : '<div class="vazio">Nenhuma turma com esse filtro.</div>';
+  $('tuLista').querySelectorAll('details').forEach(function(d){ var t = BASE.turmas[Number(d.getAttribute('data-t'))];
+    d.addEventListener('toggle', function(){ if (d.open) TU_ABERTA = t.id; else if (TU_ABERTA === t.id) TU_ABERTA = null; });
+    d.querySelectorAll('.linha-aluno').forEach(function(b){ b.onclick = function(){ entrouNaFicha = true; location.hash = '#/aluno/' + b.getAttribute('data-id'); }; });
+    d.querySelectorAll('[data-mx]').forEach(function(b){ b.onclick = function(){ mudarAluno(Number(b.getAttribute('data-mx')), t); }; });
+    var l = function(a, f){ var b = d.querySelector('[data-' + a + ']'); if (b) b.onclick = f; }; l('in', function(){ incluirAluno(t); }); l('ed', function(){ editarTurma(t); });
+    l('ar', async function(){ if (!await perguntar('Arquivar a turma ' + t.codigo + '?', 'Ela sai das listas. O histórico de aulas continua guardado e dá para trazer de volta.', '', 'Arquivar', 'Cancelar')) return; var z = await sb.rpc('arquivar_turma', { p_id: t.id }); if (z.error) return toast(traduzErro(z.error), true); toast('Turma arquivada.'); recarregarTurmas(); });
+    l('vo', async function(){ var z = await sb.rpc('reativar_turma', { p_id: t.id }); if (z.error) return toast(traduzErro(z.error), true); TU_ARQ = false; pintaArq(); toast('Turma ' + t.codigo + ' de volta.'); recarregarTurmas(t.id); }); });
+}
+function pintaArq(){ $('tuArq').textContent = TU_ARQ ? 'Ver as ativas' : 'Ver arquivadas'; }
+$('tuArq').onclick = function(){ TU_ARQ = !TU_ARQ; TU_ABERTA = null; pintaArq(); desenharTurmas(); };
+$('tuNova').onclick = async function(){ var r = await sb.rpc('proximo_codigo_turma'); if (r.error) return toast(traduzErro(r.error), true); editarTurma({ codigo: r.data, capacidade: 6, duracao_padrao: 1, dias: [], modalidade: 'presencial' }); };
+/* o banco avisa quando ha choque de horario; a pessoa decide */
+async function comAviso(nome, p, b){ b.disabled = true; var z = await sb.rpc(nome, p); if (!z.error && z.data && z.data.precisa_confirmar) { if (!await perguntar('Choque de horário', z.data.mensagem, '', 'Salvar mesmo assim', 'Voltar')) { b.disabled = false; return null; } z = await sb.rpc(nome, Object.assign({}, p, { p_confirmar: true })); } b.disabled = false; if (z.error) { toast(traduzErro(z.error), true); return null; } return z.data || {}; }
+function editarTurma(t){
+  var profs = Object.keys(BASE.equipeInfo).map(function(k){ return BASE.equipeInfo[k]; }).filter(function(e){ return e.ativo && e.perfil !== 'recepcao'; }).sort(function(a, b){ return a.nome.localeCompare(b.nome); }).map(function(e){ return [String(e.id), e.nome]; }), livros = Object.keys(BASE.livros).map(function(k){ return [String(k), BASE.livros[k].nome]; }).sort(function(a, b){ return a[1].localeCompare(b[1]); });
+  abrirModal('<h3>' + (t.id ? 'Turma ' + t.codigo : 'Nova turma') + '</h3><div class="dc-g" style="margin-top:12px">' + cp('tuCo', 'Código', 'inputmode="numeric"', 'p', t.codigo) + sel('tuNi', 'Nível', NIVEIS_T, 'p', t.nivel) + cp('tuCa', 'Vagas', 'inputmode="numeric"', 'p', t.capacidade) + sel('tuPr', 'Teacher', profs, '', String(t.professor_id || '')) + sel('tuMo', 'Modo da aula', MODAL_T, '', t.modalidade) + sel('tuLi', 'Livro', livros, 'g', String(t.livro_id || '')) +
+    '<div class="campo g"><label>Dias de aula</label><div class="tu-dias">' + DIAS_T.map(function(d){ return '<label><input type="checkbox" value="' + d[0] + '"' + ((t.dias || []).indexOf(d[0]) >= 0 ? ' checked' : '') + '><span>' + d[1] + '</span></label>'; }).join('') + '</div></div>' + cp('tuHo', 'Horário', 'type="time"', '', String(t.horario || '').slice(0, 5)) + sel('tuDu', 'Duração', [['0.5', '30 min'], ['1', '1h'], ['1.5', '1h30'], ['2', '2h'], ['3', '3h'], ['4', '4h']], '', String(Number(t.duracao_padrao || 1)), false) + '</div>' +
+    (t.id ? '<div id="tuDeC" hidden><div class="fi-nota am" style="margin-top:0">Mudou teacher, dia, horário ou duração. As aulas de antes da data abaixo continuam como eram.</div>' + cp('tuDe', 'A mudança vale a partir de', 'type="date"', '', hojeIso()) + '</div>' : '') + '<div class="fi-ac"><button class="btn btn-principal" id="tuOk">' + (t.id ? 'Salvar' : 'Criar turma') + '</button></div>');
+  var dias = function(){ return [].map.call(document.querySelectorAll('.tu-dias input:checked'), function(i){ return i.value; }); }, mudou = function(){ return t.id && ($('tuPr').value !== String(t.professor_id || '') || dias().slice().sort().join() !== (t.dias || []).slice().sort().join() || $('tuHo').value !== String(t.horario || '').slice(0, 5) || Number($('tuDu').value) !== Number(t.duracao_padrao)); };
+  $('fiModal').onchange = function(){ if ($('tuDeC')) $('tuDeC').hidden = !mudou(); };
+  $('tuOk').onclick = async function(){
+    if (!$('tuNi').value || !$('tuPr').value || !$('tuMo').value || !dias().length || !$('tuHo').value) return toast('Preencha nível, teacher, modo, dias e horário.', true); if (mudou() && !$('tuDe').value) return toast('Informe a partir de quando vale.', true);
+    var d = await comAviso('salvar_turma', { p_id: t.id || null, p: { codigo: $('tuCo').value.trim(), nivel: $('tuNi').value, capacidade: parseInt($('tuCa').value, 10) || null, professor_id: Number($('tuPr').value), modalidade: $('tuMo').value, livro_id: Number($('tuLi').value) || null, dias: dias(), horario: $('tuHo').value, duracao: Number($('tuDu').value) }, p_desde: mudou() ? $('tuDe').value : null }, this); if (!d) return;
+    fecharModal(); TU_ARQ = false; pintaArq(); recarregarTurmas(d.id); var av = []; if (d.aulas_mantidas) av.push((d.aulas_mantidas === 1 ? '1 aula já lançada' : d.aulas_mantidas + ' aulas já lançadas') + ' depois da data ' + (d.aulas_mantidas === 1 ? 'continua' : 'continuam') + ' com o teacher que deu.'); if (d.reposicoes) av.push('Há ' + plural(d.reposicoes, 'reposição marcada', 'reposições marcadas') + ' nesta turma: confira se o dia ainda serve.');
+    if (av.length) perguntar('Turma salva', av.join(' '), '', 'Entendi', null); else toast(t.id ? 'Turma salva.' : 'Turma criada. Agora inclua os alunos.');
+  };
+}
+function incluirAluno(t){
+  abrirModal('<h3>Incluir na turma ' + t.codigo + '</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">' + esc(rotTurma(t)) + '</p>' + cp('inD', 'Primeiro dia de aula', 'type="date"', '', hojeIso()) + '<div class="campo" style="margin:0"><label for="inB">Aluno</label><input type="search" id="inB" autocomplete="off" placeholder="Nome ou matrícula"></div><div class="dc-r" id="inR"></div><p style="font-size:13px;color:var(--cinza);margin:12px 0 0">Aluno novo entra primeiro por Contratos, que cria a ficha.</p>');
+  $('inB').focus(); $('inB').oninput = function(){ var q = semAcento(this.value.trim()), tem = vincDaTurma(t.id).filter(function(x){ return !x.v.saida; }).map(function(x){ return x.a.id; }); if (q.length < 2) { $('inR').innerHTML = ''; return; }
+    var l = BASE.alunos.filter(function(a){ return tem.indexOf(a.id) < 0 && (semAcento(a.nome).indexOf(q) >= 0 || String(a.matricula) === q); }).slice(0, 8);
+    $('inR').innerHTML = l.length ? l.map(function(a){ var ts = turmasAtuais(a.id); return '<button data-i="' + a.id + '"><span class="m"><b>' + esc(a.nome) + '</b><small>' + (a.situacao === 'saiu' ? 'ex-aluno voltando' : ts.length ? 'já está na turma ' + ts.map(function(z){ return z.codigo; }).join(', ') : 'sem turma') + '</small></span></button>'; }).join('') : '<div class="vazio">Ninguém com esse nome.</div>';
+    $('inR').querySelectorAll('button').forEach(function(b){ b.onclick = async function(){ if (!$('inD').value) return toast('Informe o primeiro dia de aula.', true); var a = BASE.alunos.find(function(x){ return x.id === Number(b.getAttribute('data-i')); }), ts = turmasAtuais(a.id);
+      if (ts.length && !await perguntar('Incluir em mais uma turma?', a.nome + ' continua também na turma ' + ts.map(function(z){ return z.codigo; }).join(', ') + '. Se for troca, volte e use o botão Mudar na turma atual.', '', 'Fica nas duas', 'Voltar')) return;
+      var d = await comAviso('incluir_na_turma', { p_aluno: a.id, p_turma: t.id, p_inicio: $('inD').value }, b); if (!d) return; fecharModal(); recarregarTurmas(t.id); if (d.sem_contrato) perguntar('Aluno incluído', a.nome + ' não tem contrato valendo nesta data. Faça o contrato em Contratos.', '', 'Entendi', null); else toast(a.nome + ' incluído na turma ' + t.codigo + '.'); }; }); };
+}
+function mudarAluno(id, t){
+  var a = BASE.alunos.find(function(x){ return x.id === id; }), ts = turmasAtuais(id), ops = Object.keys(BASE.turmas).map(function(k){ return BASE.turmas[k]; }).filter(function(x){ return x.status === 'ativa' && x.id !== t.id && !ts.some(function(z){ return z.id === x.id; }); }).map(function(x){ return { t: x, livre: (Number(x.capacidade) || 0) - vincDaTurma(x.id).filter(function(y){ return !y.v.saida; }).length }; }).filter(function(x){ return x.livre > 0; }).sort(function(x, y){ return (y.t.nivel === t.nivel) - (x.t.nivel === t.nivel) || x.t.codigo - y.t.codigo; });
+  abrirModal('<h3>' + esc(a.nome) + '</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">Hoje na turma ' + esc(rotTurma(t)) + '</p>' + sel('mxT', 'Trocar para', ops.map(function(x){ return [String(x.t.id), rotTurma(x.t) + ' (' + plural(x.livre, 'vaga', 'vagas') + ')']; }), '') + cp('mxD', 'Primeiro dia na turma nova', 'type="date"', '', hojeIso()) + '<div class="fi-ac"><button class="btn btn-principal" id="mxOk">Trocar de turma</button></div><div style="border-top:1px solid var(--linha);margin-top:18px;padding-top:8px;display:flex;flex-direction:column;align-items:flex-start">' + (ts.length > 1 ? '<button class="link" id="mxSo" style="min-height:44px">Tirar só desta turma, fica na outra</button>' : '') + '<button class="link" id="mxSa" style="min-height:44px">Saiu da escola</button><button class="link" id="mxEn" style="min-height:44px">Foi incluído aqui por engano</button></div>');
+  var fim = function(z, txt){ if (z.error) return toast(traduzErro(z.error), true); fecharModal(); toast(txt); recarregarTurmas(t.id); };
+  $('mxOk').onclick = async function(){ if (!$('mxT').value || !$('mxD').value) return toast('Escolha a turma nova e o dia.', true); var para = Number($('mxT').value), d = await comAviso('trocar_de_turma', { p_aluno: id, p_de: t.id, p_para: para, p_data: $('mxD').value }, this); if (!d) return; fecharModal(); toast('Troca registrada.'); recarregarTurmas(para); };
+  if ($('mxSo')) $('mxSo').onclick = async function(){ var dia = await perguntar('Tirar da turma ' + t.codigo + '?', a.nome + ' continua na turma ' + ts.filter(function(z){ return z.id !== t.id; }).map(function(z){ return z.codigo; }).join(', ') + '.', cp('mxQ', 'Primeiro dia sem vir nesta turma', 'type="date"', '', hojeIso()), 'Tirar', 'Voltar', function(){ return $('mxQ').value; }); if (dia === null) return; if (!dia) return toast('Informe o dia.', true); fim(await sb.rpc('tirar_da_turma', { p_aluno: id, p_turma: t.id, p_data: dia }), a.nome + ' saiu da turma ' + t.codigo + '.'); };
+  $('mxSa').onclick = function(){ registrarSaida({ aluno_id: id, aluno: a.nome, sugestao: hojeIso() }, function(){ recarregarTurmas(t.id); }); };
+  $('mxEn').onclick = async function(){ if (!await perguntar('Desfazer a inclusão?', 'Só dá certo se ' + a.nome + ' ainda não tem presença nesta turma. Se veio de uma troca, volta para a turma de antes.', '', 'Desfazer', 'Voltar')) return; fim(await sb.rpc('tirar_da_turma', { p_aluno: id, p_turma: t.id, p_data: null, p_engano: true }), 'Inclusão desfeita.'); };
 }
 
 var erroUrl = new URLSearchParams(location.hash.slice(1) || location.search).get('error_description');
