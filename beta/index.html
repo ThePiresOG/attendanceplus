@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.16">
+<meta name="app-versao" content="6.0.0-beta.17">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -469,6 +469,20 @@ div.turma-card{cursor:pointer}
 .lb-h{font-size:13px;font-weight:700;color:var(--cinza);margin:14px 0 2px}.lb-h:first-child{margin-top:0}
 .lb-mais summary{cursor:pointer;font-size:14px;font-weight:600;padding:12px 0 4px;min-height:44px}
 .lb-pas{margin:0;padding:0;list-style:none;font-size:14px}.lb-pas li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0EEE8}
+/* ===== 6.0.0-beta.17: Fase 3, bloco 2 ===== */
+#painelFechamento,#painelRelAulas,#painelRenovacoes,#painelDesligar,#painelValores{max-width:980px}
+.ra-c{display:flex;align-items:center;gap:8px;font-size:14px}
+.tc{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin-top:12px}
+.tc .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.tc .t b{font-size:17px}.tc .t .v{font-size:19px;font-weight:700;color:var(--verde-escuro)}
+.tc p{margin:4px 0 0;font-size:14px;color:var(--cinza);line-height:1.5}
+.tc .s{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tc .a{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}.tc .a .btn{width:auto;min-height:44px;font-size:14px}
+.tc .a a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.au-l{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #F0EEE8;font-size:14px}.au-l .m{flex:1;min-width:0}.au-l .m small{display:block;color:var(--cinza);font-size:12.5px}
+.au-l label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:13px}.au-l input{width:20px;height:20px}
+.au-l.nao .m b{text-decoration:line-through;font-weight:500}
+.fi-modal .campo textarea{width:100%;min-height:70px;border:1px solid #CFCBC2;border-radius:8px;padding:10px;font:inherit;font-size:16px}
+.fi-check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;margin-bottom:8px}.fi-check input{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -712,6 +726,22 @@ div.turma-card{cursor:pointer}
       <div id="raResultado" style="margin-top:12px"></div>
     </div>
 
+    <!-- 6.0.0-beta.17: Fase 3, bloco 2 -->
+    <div id="painelFechamento" class="painel" hidden>
+      <div class="fi-topo"><div><h2>Fechamento Teachers</h2><p>Quanto cada teacher recebe no mês e o PDF que comprova.</p></div><input type="month" id="ftMes" aria-label="Mês"></div>
+      <div id="ftCorpo"></div>
+    </div>
+    <div id="painelRelAulas" class="painel" hidden>
+      <div class="fi-topo"><div><h2>Relatório de aulas</h2><p>O que cada teacher deu no período e o que falta lançar.</p></div></div>
+      <div class="fi-barra"><label class="ra-c">De <input type="date" id="rlDe"></label><label class="ra-c">Até <input type="date" id="rlAte"></label><button class="btn btn-principal" id="rlVer">Ver relatório</button></div>
+      <div id="rlCorpo"></div>
+    </div>
+    <div id="painelRenovacoes" class="painel" hidden>
+      <div class="chips" id="rnChips"><button data-d="30">Até 30 dias</button><button data-d="60" class="on">Até 60 dias</button><button data-d="90">Até 90 dias</button></div>
+      <div id="rnCorpo"></div>
+    </div>
+    <div id="painelDesligar" class="painel" hidden><div id="dsCorpo"></div></div>
+    <div id="painelValores" class="painel" hidden><div id="vlCorpo"></div></div>
     <!-- 6.0.0-beta.12: Fase 3 -->
     <div id="painelDono" class="painel" hidden><div id="dnCorpo"></div></div>
     <div id="painelFinanceiro" class="painel" hidden>
@@ -1068,7 +1098,7 @@ function mostrarEspera(a){
   mostrarTela('telaAguardando');
 }
 $('btnVerificar').addEventListener('click', decidirTela);
-async function sair(){ await sb.auth.signOut(); acesso = null; BASE = null; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
+async function sair(){ await sb.auth.signOut(); acesso = null; BASE = null; FT = RL = DS = null; RN = []; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
 $('btnSairEspera').addEventListener('click', sair);
 $('btnSair').addEventListener('click', sair);
 
@@ -1493,7 +1523,7 @@ var CATALOGO = [
   { id: 'dashboard', t: 'Painel do dono', d: 'Alunos ativos, receita do mês, inadimplência, vagas e quem contatar.', g: 'Gestão', cap: 'dashboard', fase: 3, st: 'teste', tela: 'dono' },
   { id: 'finance', t: 'Dashboard financeiro', d: 'Faturamento, custos, resultado, ticket médio e inadimplência, mês a mês.', g: 'Gestão', cap: 'financeiro', fase: 3, st: 'teste', tela: 'financeiro', novo: true },
   { id: 'cobraluno', t: 'Mensalidades e cobranças', d: 'Mensalidades do mês, link de pagamento pelo Asaas e baixa automática.', g: 'Gestão', cap: 'financeiro', fase: 3, st: 'teste', tela: 'mensalidades', novo: true },
-  { id: 'fechamento', t: 'Fechamento Teachers', d: 'Quanto cada teacher recebe no mês e o PDF que comprova.', g: 'Gestão', cap: 'financeiro', fase: 3, st: 'fila' },
+  { id: 'fechamento', t: 'Fechamento Teachers', d: 'Quanto cada teacher recebe no mês e o PDF que comprova.', g: 'Gestão', cap: 'financeiro', fase: 3, st: 'teste', tela: 'fechamento' },
   { id: 'nivelamento', t: 'Nivelamento', d: 'Teste de nível do prospecto e a conversão em matrícula.', g: 'Gestão', cap: 'nivelamento|recepcao', fase: 4, st: 'fila' },
   { id: 'faltas', t: 'Faltas e frequência', d: 'Frequência de cada aluno, com quem está abaixo de 75%.', g: 'Gestão', cap: 'dashboard', fase: 1, st: 'teste', tela: 'faltas' },
   { id: 'freela', t: 'Check-in de freelancer', d: 'Dias trabalhados e o comprovante em PDF.', g: 'Gestão', cap: 'financeiro', fase: 4, st: 'fila' },
@@ -1513,8 +1543,8 @@ var CATALOGO = [
   { id: 'turmas', t: 'Turmas', d: 'Turmas ativas, horário, teacher, ocupação e quem está em cada uma.', g: 'Recepção', s: 'Cadastro', cap: 'recepcao', fase: 1, st: 'teste', tela: 'turmas' },
   { id: 'relAluno', t: 'Relatório do aluno', d: 'PDF com presença, notas e comentários.', g: 'Recepção', s: 'Acompanhamento', cap: 'recepcao', fase: 2, st: 'teste', tela: 'relAluno' },
   { id: 'niver', t: 'Aniversariantes', d: 'Quem faz aniversário no mês, com a mensagem pronta.', g: 'Recepção', s: 'Acompanhamento', cap: 'recepcao', fase: 1, st: 'teste', tela: 'niver' },
-  { id: 'renovacoes', t: 'Renovações', d: 'Contratos perto do fim, para falar antes de vencer.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 3, st: 'fila' },
-  { id: 'desligar', t: 'Alunos para desligar', d: 'Contrato baixado ou vencido que precisa sair das turmas.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'renovacoes', t: 'Renovações', d: 'Contratos perto do fim, para falar antes de vencer.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 3, st: 'teste', tela: 'renovacoes' },
+  { id: 'desligar', t: 'Alunos para desligar', d: 'Contrato baixado ou vencido que precisa sair das turmas.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 3, st: 'teste', tela: 'desligar' },
   { id: 'exalunos', t: 'Ex-alunos', d: 'Quem já passou pela escola e o motivo de ter parado.', g: 'Recepção', s: 'Renovar e desligar', cap: 'recepcao', fase: 4, st: 'fila' },
   { id: 'presencaDia', t: 'Presença do dia', d: 'O que já foi lançado, o que falta e o botão para cobrar o teacher.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'teste', tela: 'presencaDia' },
   { id: 'reposicoes', t: 'Reposição de aulas', d: 'Do pedido até a aula: encaixe em outra turma ou aula avulsa.', g: 'Recepção', s: 'No dia a dia', cap: 'recepcao', fase: 1, st: 'teste', tela: 'reposicoes' },
@@ -1525,14 +1555,15 @@ var CATALOGO = [
   { id: 'baixa', t: 'Baixa de contrato', d: 'Encerra o contrato antes do fim e gera o recibo de baixa.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
   { id: 'recibo', t: 'Recibo de matrícula e material', d: 'Recibo da matrícula e do material didático.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
   { id: 'mensalidade', t: 'Recibo de mensalidade', d: 'Recibo das mensalidades, conferindo parcelas e valor.', g: 'Recepção', s: 'Documentos', cap: 'recepcao', fase: 3, st: 'fila' },
-  { id: 'relAulas', t: 'Relatório de aulas', d: 'PDF mensal por teacher, com o que falta lançar.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 3, st: 'fila' },
+  { id: 'relAulas', t: 'Relatório de aulas', d: 'PDF mensal por teacher, com o que falta lançar.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 3, st: 'teste', tela: 'relAulas' },
   { id: 'faltasR', t: 'Faltas e frequência', d: 'O mesmo painel do menu principal.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', espelho: 'faltas' },
   { id: 'faltasSeguidas', t: 'Faltas seguidas', d: 'Quem faltou 3 vezes seguidas ou mais, para confirmar se continua.', g: 'Recepção', s: 'Gestão', cap: 'recepcao', fase: 1, st: 'teste', tela: 'faltasSeguidas' },
-  { id: 'valores', t: 'Valores x contratos', d: 'Valor do contrato comparado com o da turma.', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 3, st: 'fila' },
+  { id: 'valores', t: 'Valores x contratos', d: 'Valor do contrato comparado com o da turma.', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 3, st: 'teste', tela: 'valores' },
   { id: 'avisar', t: 'Avisar a equipe', d: 'O aviso que a equipe vê ao entrar no app.', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 4, st: 'fila' },
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.17', d: '26/12', itens: ['Fechamento Teachers: horas, valor e PDF de cada teacher, com aprovação das aulas fora do previsto.', 'Relatório de aulas, Renovações, Alunos para desligar e Valores x contratos chegaram ao sistema novo.'] },
   { v: '6.0.0-beta.16', d: '23/12', itens: ['Mensalidades: lembretes automáticos no WhatsApp (7 dias antes, 3 dias antes, no dia e no dia seguinte), sem clique. Confere no Asaas quem já pagou, mostra quem recebeu e traz as respostas. Fica desligado até conectar o WhatsApp da escola.'] },
   { v: '6.0.0-beta.14', d: '23/12', itens: ['Dashboard financeiro: importa o relatório "Contas a receber" do sistema anterior direto do PDF, confere o total e preenche os gráficos.', 'Ficha do aluno: pagamentos do sistema anterior aparecem no bloco Mensalidades.'] },
   { v: '6.0.0-beta.13', d: '23/12', itens: ['Mensalidades em atraso: o sistema calcula o valor de tabela (sem o desconto de pontualidade), multa de 2% e juros de 1% ao mês, e troca o link pelo valor certo.', 'Mensalidades de contratos começados até 2026 entram marcadas como boleto antigo, para ninguém ser cobrado duas vezes.'] },
@@ -1656,7 +1687,7 @@ var PAINEIS = { inicio: 'painelInicio', recepcao: 'painelInicio', presenca: 'pai
                 alunos: 'painelAlunos', turmas: 'painelTurmas', niver: 'painelNiver', saude: 'painelSaude',
                 presencaDia: 'painelPresencaDia', reposicoes: 'painelReposicoes', calendario: 'painelCalendario', completar: 'painelCompletar', sugestoes: 'painelSugestoes',
                 conversa: 'painelConversa', faltas: 'painelFaltas', faltasSeguidas: 'painelSeguidas',
-                notas: 'painelNotas', assessment: 'painelAssessment', materiais: 'painelMateriais', relAluno: 'painelRelAluno', dono: 'painelDono', financeiro: 'painelFinanceiro', mensalidades: 'painelMensalidades' };
+                notas: 'painelNotas', assessment: 'painelAssessment', materiais: 'painelMateriais', relAluno: 'painelRelAluno', dono: 'painelDono', financeiro: 'painelFinanceiro', mensalidades: 'painelMensalidades', fechamento: 'painelFechamento', relAulas: 'painelRelAulas', renovacoes: 'painelRenovacoes', desligar: 'painelDesligar', valores: 'painelValores' };
 var telaAtual = 'inicio';
 function irPara(t){ if (location.hash === '#/' + t) rotear(); else location.hash = '#/' + t; }
 function rotear(){
@@ -1674,7 +1705,7 @@ function mostrarPainel(t){
   telaAtual = t;
   Object.keys(PAINEIS).forEach(function(k){ $(PAINEIS[k]).hidden = true; });
   $(PAINEIS[t]).hidden = false;
-  var naRecepcao = (['alunos', 'turmas', 'niver', 'saude', 'presencaDia', 'reposicoes', 'calendario', 'completar', 'faltasSeguidas', 'relAluno'].indexOf(t) >= 0 ||
+  var naRecepcao = (['alunos', 'turmas', 'niver', 'saude', 'presencaDia', 'reposicoes', 'calendario', 'completar', 'faltasSeguidas', 'relAluno', 'relAulas', 'renovacoes', 'desligar', 'valores'].indexOf(t) >= 0 ||
                     (acesso.perfil === 'recepcao' && ['faltas', 'conversa'].indexOf(t) >= 0)) && podeTela('recepcao');
   $('voltarInicio').hidden = t === 'inicio';
   $('voltarInicio').classList.toggle('largo', ['dono', 'financeiro', 'mensalidades', 'alunos'].indexOf(t) >= 0);
@@ -1703,6 +1734,11 @@ function mostrarPainel(t){
   else if (t === 'dono') carregarDono();
   else if (t === 'financeiro') carregarFinanceiro();
   else if (t === 'mensalidades') carregarMensalidades();
+  else if (t === 'fechamento') carregarFechamento();
+  else if (t === 'relAulas') carregarRelAulas();
+  else if (t === 'renovacoes') carregarRenovacoes();
+  else if (t === 'desligar') carregarDesligar();
+  else if (t === 'valores') carregarValores();
 }
 $('voltarInicio').addEventListener('click', function(){ irPara(this.getAttribute('data-vai') || 'inicio'); });
 
@@ -4894,6 +4930,171 @@ function resumoAluno(id){
   $('raFicha').onclick = function(){ fecharModal(); entrouNaFicha = true; location.hash = '#/aluno/' + id; };
 }
 
+
+/* ======================= FASE 3, BLOCO 2 (6.0.0-beta.17) =======================
+   Fechamento Teachers, Relatorio de aulas, Renovacoes, Alunos para desligar, Valores x contratos.
+   Valor e horas pagas so chegam do banco para quem tem "financeiro".
+================================================================================= */
+var FT = null, RL = null, RN = [], RN_DIAS = 60, DS = null;
+var MOTIVOS_SAIDA = ['Financeiro', 'Horário não serve mais', 'Mudou de cidade', 'Trabalho ou faculdade', 'Atingiu o objetivo', 'Insatisfação', 'Saúde', 'Parou de responder', 'Outro'];
+function hs(v){ return String(Math.round(Number(v || 0) * 100) / 100).replace('.', ',') + 'h'; }
+function plural(n, um, muitos){ return n + ' ' + (n === 1 ? um : muitos); }
+function selo(cor, t){ return '<span class="fi-sit ' + cor + '">' + esc(t) + '</span>'; }
+function fimDoMes(mes){ var p = mes.split('-'); return mes + '-' + ('0' + new Date(Number(p[0]), Number(p[1]), 0).getDate()).slice(-2); }
+function mesLongo(mes){ return new Date(mes + '-15T12:00:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }); }
+function carregando(id, t){ $(id).innerHTML = '<div class="vazio">' + (t || 'Carregando...') + '</div>'; }
+function erroEm(id, e){ $(id).innerHTML = '<div class="vazio">' + esc(traduzErro(e)) + '</div>'; }
+
+function resumoAulas(t, fin){
+  return '<div class="s">' + selo('aberta', plural(t.aulas, 'aula', 'aulas')) + (t.conversas ? selo('aberta', plural(t.conversas, 'conversação', 'conversações')) : '') +
+    (t.extras ? selo('incerta', t.extras + ' fora do previsto') : '') + (t.faltando ? selo('vencida', t.faltando === 1 ? '1 aula sem lançamento' : t.faltando + ' aulas sem lançamento') : selo('paga', 'tudo lançado')) + '</div>' +
+    (t.pendentes.length ? '<p>Falta lançar: ' + t.pendentes.slice(0, 6).map(function(x){ return 'turma ' + x.turma + ' em ' + dBr(x.data).slice(0, 5); }).join(', ') + (t.pendentes.length > 6 ? ' e mais ' + (t.pendentes.length - 6) : '') + '.</p>' : '') +
+    (t.avulsas ? '<p>' + plural(t.avulsas, 'reposição avulsa feita', 'reposições avulsas feitas') + ' no período.' + (fin ? ' Não entra na soma: confira se é para pagar.' : '') + '</p>' : '');
+}
+/* detalhe das aulas: no fechamento da para tirar ou incluir as que fogem do previsto */
+function verAulas(t, fin, fechado, depois){
+  var item = function(x){
+    var cont = fin && x.extra && !fechado ? '<label><input type="checkbox" data-au="' + x.id + '"' + (x.conta ? ' checked' : '') + '> conta</label>' : '';
+    return '<div class="au-l' + (fin && !x.conta ? ' nao' : '') + '"><div class="m"><b>' + diaCurto(x.data) + ' · turma ' + x.turma + '</b> · ' + x.horario + ' · ' + hs(x.duracao) +
+      '<small>' + (x.marcados ? x.presentes + ' de ' + plural(x.marcados, 'aluno veio', 'alunos vieram') : 'sem marcação de alunos') + (x.extra ? ' · ' + esc(x.extra) : '') + (fin && Number(x.horas) !== Number(x.duracao) ? ' · ' + esc(x.motivo) : '') + '</small></div>' +
+      (fin ? '<b>' + (x.conta ? hs(x.horas) : '0h') + '</b>' : '') + cont + '</div>'; };
+  abrirModal('<h3>Aulas de ' + esc(t.nome) + '</h3>' + (fin && t.extras && !fechado ? '<p style="font-size:14px;color:var(--cinza);margin:4px 0 0">Nas aulas fora do previsto, desmarque o que não deve ser pago.</p>' : '') +
+    (t.lista.length ? t.lista.map(item).join('') : '<div class="vazio">Nenhuma aula lançada no período.</div>') +
+    (t.conversacao.length ? '<h4>Conversação</h4>' + t.conversacao.map(function(c){ return '<div class="au-l"><div class="m"><b>' + diaCurto(c.data) + '</b> · ' + hs(c.duracao) + '<small>' + (c.situacao === 'nao_houve' ? 'não teve' : c.alunos ? plural(c.alunos, 'aluno', 'alunos') : 'ninguém veio') + '</small></div>' + (fin ? '<b>' + (c.situacao === 'dada' && c.alunos ? hs(c.duracao) : '0h') + '</b>' : '') + '</div>'; }).join('') : ''));
+  document.querySelectorAll('#fiModal [data-au]').forEach(function(c){ c.onchange = async function(){
+    c.disabled = true; var r = await sb.rpc('decidir_aula', { p_aula: Number(c.getAttribute('data-au')), p_contar: c.checked }); c.disabled = false;
+    if (r.error) { c.checked = !c.checked; return toast(traduzErro(r.error), true); }
+    c.closest('.au-l').classList.toggle('nao', !c.checked); toast(c.checked ? 'Aula incluída na conta.' : 'Aula tirada da conta.'); if (depois) depois();
+  }; });
+}
+async function pdfDoTeacher(t, d, fin, btn){
+  var rot = btn.textContent; btn.disabled = true; btn.textContent = 'Gerando...';
+  try { await carregarHtml2pdf(); } catch (e) { btn.disabled = false; btn.textContent = rot; return toast(e.message, true); }
+  var per = d.mes ? mesLongo(d.de.slice(0, 7)) : dBr(d.de) + ' a ' + dBr(d.ate), usa = t.lista.filter(function(x){ return !fin || x.conta; }), fora = fin ? t.lista.filter(function(x){ return !x.conta; }) : [];
+  var h = '<div class="doc-pdf"><div class="doc-cab"><img src="' + LOGO_REL_COR + '" class="doc-logo"><div><h1>' + (fin ? 'Fechamento de aulas' : 'Relatório de aulas') + '</h1><span>Espresso English · Sorocaba/SP</span></div></div>' +
+    '<table class="doc-tab"><tr><th>Teacher</th><td>' + esc(t.nome) + '</td></tr><tr><th>Período</th><td>' + per + '</td></tr><tr><th>Aulas</th><td>' + usa.length + (t.conversas ? ' e ' + plural(t.conversas, 'conversação', 'conversações') : '') + '</td></tr>' +
+    (fin ? '<tr><th>Horas a pagar</th><td>' + hs(t.horas_pagas) + ' x ' + rs(d.valor_hora) + '</td></tr><tr><th>Total</th><td><b>' + rs(t.valor) + '</b></td></tr>' : '<tr><th>Horas de aula</th><td>' + hs(t.horas) + '</td></tr><tr><th>Sem lançamento</th><td>' + (t.faltando || 'nenhuma') + '</td></tr>') + '</table>' +
+    '<h2 class="doc-h2">Aulas</h2><table class="doc-tab doc-lista"><tr><th>Data</th><th>Turma</th><th>Duração</th><th>Alunos</th>' + (fin ? '<th>Pagas</th>' : '') + '<th>Observação</th></tr>' +
+    usa.map(function(x){ return '<tr><td style="white-space:nowrap">' + dBr(x.data) + ' ' + x.horario + '</td><td>' + x.turma + '</td><td>' + hs(x.duracao) + '</td><td>' + (x.marcados ? x.presentes + ' de ' + x.marcados : 'sem marcação') + '</td>' + (fin ? '<td>' + hs(x.horas) + '</td>' : '') + '<td>' + esc([x.extra, fin && Number(x.horas) !== Number(x.duracao) ? x.motivo : ''].filter(Boolean).join(' · ')) + '</td></tr>'; }).join('') + '</table>' +
+    (t.conversacao.length ? '<h2 class="doc-h2">Conversação</h2><table class="doc-tab doc-lista"><tr><th>Data</th><th>Duração</th><th>Alunos</th></tr>' + t.conversacao.map(function(c){ return '<tr><td>' + dBr(c.data) + '</td><td>' + hs(c.duracao) + '</td><td>' + c.alunos + '</td></tr>'; }).join('') + '</table>' : '') +
+    (!fin && t.pendentes.length ? '<h2 class="doc-h2">Aulas sem lançamento</h2><p class="doc-nota">' + t.pendentes.map(function(x){ return dBr(x.data) + ', turma ' + x.turma; }).join('; ') + '.</p>' : '') +
+    (fora.length ? '<p class="doc-nota">Fora da conta: ' + fora.map(function(x){ return dBr(x.data) + ', turma ' + x.turma + ' (' + esc(x.extra || x.motivo) + ')'; }).join('; ') + '.</p>' : '') +
+    (fin ? '<div class="doc-assina"><div class="doc-linha"></div><p>' + esc(t.nome) + '</p></div>' : '') + '<p class="doc-rodape">Emitido em ' + dBr(hojeIso()) + '. Documento gerado pelo AttendancePlus a partir dos registros de aula.</p></div>';
+  var palco = $('raPalco'); palco.innerHTML = h;
+  try {
+    await esperarDesenho(); var nome = (fin ? 'Fechamento_' : 'Aulas_') + semAcento(t.nome).replace(/\s+/g, '_') + '_' + (d.mes ? d.de.slice(0, 7) : d.de + '_a_' + d.ate) + '.pdf';
+    baixarBlob(await html2pdf().set({ margin: [12, 12, 12, 12], filename: nome, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: 'tr' } }).from(palco.firstElementChild).outputPdf('blob'), nome);
+    toast('PDF baixado.');
+  } catch (e) { toast('Falha ao gerar o PDF', true); }
+  palco.innerHTML = ''; btn.disabled = false; btn.textContent = rot;
+}
+
+/* ---------- FECHAMENTO TEACHERS ---------- */
+async function carregarFechamento(manter){
+  if (!$('ftMes').value) { var h = hojeIso(); $('ftMes').value = Number(h.slice(8)) <= 15 ? somaDia(h.slice(0, 8) + '01', -1).slice(0, 7) : h.slice(0, 7); }
+  var mes = $('ftMes').value; if (!manter) carregando('ftCorpo', 'Somando as aulas...');
+  var r = await sb.rpc('relatorio_aulas', { p_de: mes + '-01', p_ate: fimDoMes(mes) }); if ($('ftMes').value !== mes) return;
+  if (r.error) return erroEm('ftCorpo', r.error); FT = r.data;
+  var tot = 0, horas = 0, falt = 0, abertos = [];
+  FT.teachers.forEach(function(t){ var f = t.fechado; tot += Number(f ? f.valor : t.valor); horas += Number(f ? f.horas : t.horas_pagas); falt += t.faltando; if (!f && Number(t.valor) > 0) abertos.push(t); });
+  $('ftCorpo').innerHTML = !FT.teachers.length ? '<div class="vazio">Nenhuma aula em ' + mesLongo(mes) + '.</div>' :
+    '<div class="fi-g q3" style="margin-top:14px">' + quadro('vd', 'dinheiro', 'Total do mês', rs(tot)) + quadro('az', 'relogio', 'Horas a pagar', hs(horas)) + quadro(falt ? 'rs' : 'cz', 'agenda', 'Aulas sem lançamento', falt) + '</div>' +
+    (mes < '2026-11' ? '<div class="fi-nota am">As regras de pagamento de hoje valem desde novembro de 2026. Nos meses anteriores, o valor pago na época pode ter sido diferente.</div>' : '') +
+    FT.teachers.map(function(t, i){ var f = t.fechado;
+      return '<div class="tc"><div class="t"><b>' + esc(t.nome) + '</b><span class="v">' + rs(f ? f.valor : t.valor) + '</span></div><p>' + hs(f ? f.horas : t.horas_pagas) + ' x ' + rs(f ? f.valor_hora : FT.valor_hora) + '</p>' + resumoAulas(t, true) +
+        (f ? '<div class="s">' + selo('paga', 'fechado em ' + dataBr(f.em)) + (f.pago_em ? selo('paga', 'pago em ' + dBr(f.pago_em)) : '') + '</div>' + (Number(f.valor) !== Number(t.valor) ? '<div class="fi-nota am">Mudou depois de fechado: hoje a conta daria ' + rs(t.valor) + '. Reabra se precisar corrigir.</div>' : '') : '') +
+        '<div class="a"><button class="btn btn-claro" data-fa="' + i + '">Ver aulas</button><button class="btn btn-claro" data-fp="' + i + '">Baixar PDF</button>' + (f ? '<button class="link" data-fr="' + i + '">Reabrir</button>' : '') + '</div></div>'; }).join('') +
+    '<div class="fi-ac">' + (abertos.length ? '<button class="btn btn-principal" id="ftFechar">Fechar o mês</button>' : '') + '<button class="btn btn-claro" id="ftHora">Valor da hora: ' + rs(FT.valor_hora) + '</button></div>';
+  var cada = function(a, f){ $('ftCorpo').querySelectorAll('[data-' + a + ']').forEach(function(b){ b.onclick = function(){ f(FT.teachers[Number(b.getAttribute('data-' + a))], b); }; }); };
+  cada('fa', function(t){ verAulas(t, true, !!t.fechado, function(){ carregarFechamento(true); }); }); cada('fp', function(t, b){ pdfDoTeacher(t, FT, true, b); });
+  cada('fr', async function(t){ if (!await perguntar('Reabrir o fechamento de ' + t.nome + '?', 'O custo lançado no financeiro é apagado e a conta volta a ser calculada pelas aulas.', '', 'Reabrir', 'Cancelar')) return;
+    var z = await sb.rpc('reabrir_teacher', { p_mes: mes + '-01', p_professor: t.id }); if (z.error) return toast(traduzErro(z.error), true); toast('Fechamento reaberto.'); carregarFechamento(true); });
+  if ($('ftFechar')) $('ftFechar').onclick = function(){
+    abrirModal('<h3>Fechar ' + mesLongo(mes) + '</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 8px">O valor fica guardado como está e entra como custo de Teachers no dashboard financeiro.</p>' + (falt ? '<div class="fi-nota rs">Ainda há ' + (falt === 1 ? '1 aula sem lançamento' : falt + ' aulas sem lançamento') + ' neste mês.</div>' : '') + (mes === hojeIso().slice(0, 7) ? '<div class="fi-nota am">O mês ainda não acabou.</div>' : '') +
+      '<div class="fi-prev">' + abertos.map(function(t){ return '<label><input type="checkbox" checked value="' + t.id + '"><span class="m">' + esc(t.nome) + '<small>' + hs(t.horas_pagas) + '</small></span><b>' + rs(t.valor) + '</b></label>'; }).join('') + '</div><div class="campo"><label for="ftPag">Data do pagamento</label><input type="date" id="ftPag" value="' + somaDia(fimDoMes(mes), 5) + '"></div><div class="fi-ac"><button class="btn btn-principal" id="ftOk">Fechar</button></div>');
+    $('ftOk').onclick = async function(){ var ids = [].map.call(document.querySelectorAll('#fiModal .fi-prev input:checked'), function(c){ return Number(c.value); }); if (!ids.length) return toast('Marque ao menos um teacher.', true);
+      this.disabled = true; var z = await sb.rpc('fechar_teachers', { p_mes: mes + '-01', p_professores: ids, p_vencimento: $('ftPag').value || null }); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } fecharModal(); toast(z.data === 1 ? '1 fechamento guardado.' : z.data + ' fechamentos guardados.'); carregarFechamento(true); };
+  };
+  if ($('ftHora')) $('ftHora').onclick = function(){
+    abrirModal('<h3>Valor da hora</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">Vale do mês escolhido em diante. Meses já fechados não mudam.</p><div class="campo"><label for="vhV">Valor (R$)</label><input id="vhV" inputmode="decimal" value="' + String(Number(FT.valor_hora).toFixed(2)).replace('.', ',') + '"></div><div class="campo"><label for="vhM">A partir de</label><input type="month" id="vhM" value="' + mes + '"></div><div class="fi-ac"><button class="btn btn-principal" id="vhOk">Salvar</button></div>');
+    $('vhOk').onclick = async function(){ var v = lerValor($('vhV').value); if (!v || !$('vhM').value) return toast('Confira o valor e o mês.', true); this.disabled = true; var z = await sb.rpc('definir_valor_hora', { p_desde: $('vhM').value + '-01', p_valor: v }); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } fecharModal(); toast('Valor da hora salvo.'); carregarFechamento(true); };
+  };
+}
+$('ftMes').addEventListener('change', function(){ if (this.value) carregarFechamento(); });
+
+/* ---------- RELATORIO DE AULAS (recepcao: sem valores) ---------- */
+async function carregarRelAulas(){
+  var h = hojeIso(); if (!$('rlDe').value) $('rlDe').value = h.slice(0, 8) + '01'; if (!$('rlAte').value) $('rlAte').value = fimDoMes(h.slice(0, 7));
+  carregando('rlCorpo', 'Conferindo as aulas...'); var r = await sb.rpc('relatorio_aulas', { p_de: $('rlDe').value, p_ate: $('rlAte').value });
+  if (r.error) return erroEm('rlCorpo', r.error); RL = r.data;
+  $('rlCorpo').innerHTML = RL.teachers.length ? RL.teachers.map(function(t, i){ return '<div class="tc"><div class="t"><b>' + esc(t.nome) + '</b><span class="v">' + hs(t.horas) + ' de aula</span></div>' + resumoAulas(t) + '<div class="a"><button class="btn btn-claro" data-ra="' + i + '">Ver aulas</button><button class="btn btn-claro" data-rp="' + i + '">Baixar PDF</button></div></div>'; }).join('') : '<div class="vazio">Nenhuma aula neste período.</div>';
+  $('rlCorpo').querySelectorAll('[data-ra]').forEach(function(b){ b.onclick = function(){ verAulas(RL.teachers[Number(b.getAttribute('data-ra'))], false); }; });
+  $('rlCorpo').querySelectorAll('[data-rp]').forEach(function(b){ b.onclick = function(){ pdfDoTeacher(RL.teachers[Number(b.getAttribute('data-rp'))], RL, false, b); }; });
+}
+$('rlVer').addEventListener('click', carregarRelAulas);
+
+/* ---------- AJUSTAR CONTRATO ---------- */
+function ajustarContrato(c, depois){
+  abrirModal('<h3>Contrato nº ' + c.numero + '</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">' + esc(c.aluno) + ' · vale até ' + dBr(c.fim) + (c.fim_original ? ' (no papel: ' + dBr(c.fim_original) + ')' : '') + '</p>' +
+    '<div class="campo"><label for="ajF">Vale até</label><input type="date" id="ajF" value="' + (c.fim || '') + '"></div>' + (c.fim_original ? '<label class="fi-check"><input type="checkbox" id="ajO"> Voltar para a data original do contrato</label>' : '') +
+    (podeFin() && c.mensalidade != null ? '<div class="campo"><label for="ajM">Mensalidade (R$)</label><input id="ajM" inputmode="decimal" value="' + Number(c.mensalidade).toFixed(2).replace('.', ',') + '"></div>' : '') +
+    '<label class="fi-check"><input type="checkbox" id="ajE"' + (c.encerrar ? ' checked' : '') + '> Encerrar: a baixa já foi feita fora do sistema</label><div class="campo" id="ajEc"' + (c.encerrar ? '' : ' hidden') + '><label for="ajEd">Data da baixa</label><input type="date" id="ajEd" value="' + (c.encerrar || hojeIso()) + '"></div>' +
+    '<div class="campo"><label for="ajT">Motivo do ajuste</label><textarea id="ajT" maxlength="300" placeholder="Ex.: afastamento de 60 dias feito em papel, antes do sistema"></textarea></div><div class="fi-ac"><button class="btn btn-principal" id="ajOk">Salvar ajuste</button></div>');
+  $('ajE').onchange = function(){ $('ajEc').hidden = !this.checked; };
+  $('ajOk').onclick = async function(){
+    var p = { p_id: c.contrato_id, p_motivo: $('ajT').value.trim() }; if (p.p_motivo.length < 5) return toast('Escreva o motivo do ajuste.', true);
+    if ($('ajO') && $('ajO').checked) p.p_original = true; else if ($('ajF').value && $('ajF').value !== c.fim) p.p_fim = $('ajF').value;
+    if ($('ajM')) { var v = lerValor($('ajM').value); if (!v) return toast('Confira a mensalidade.', true); if (v !== Number(c.mensalidade)) p.p_mensalidade = v; }
+    if ($('ajE').checked) { if (!$('ajEd').value) return toast('Informe a data da baixa.', true); p.p_encerrar = $('ajEd').value; }
+    if (Object.keys(p).length === 2) return toast('Mude a data, o valor ou marque Encerrar.', true);
+    this.disabled = true; var z = await sb.rpc('ajustar_contrato', p); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } BASE = null; fecharModal(); toast('Contrato ajustado.'); depois();
+  };
+}
+
+/* ---------- RENOVACOES ---------- */
+async function carregarRenovacoes(){
+  carregando('rnCorpo'); var r = await sb.rpc('renovacoes', { p_dias: RN_DIAS }); if (r.error) return erroEm('rnCorpo', r.error); RN = r.data;
+  var pend = RN.filter(function(x){ return !x.renovado; }), feitos = RN.filter(function(x){ return x.renovado; }), venc = pend.filter(function(x){ return x.dias < 0; });
+  var card = function(x){ var i = RN.indexOf(x), quem = _primeiro(x.responsavel || x.aluno);
+    var msg = 'Oi, ' + quem + '! Aqui é da Espresso English. ' + (x.responsavel ? 'O contrato de ' + x.aluno : 'O seu contrato') + (x.dias < 0 ? ' venceu em ' : ' vence em ') + dBr(x.fim) + '. Vamos combinar a renovação?';
+    return '<div class="tc"><div class="t"><b>' + esc(x.aluno) + '</b>' + (x.renovado ? selo('paga', 'renovado pelo nº ' + x.renovado) : selo(x.dias < 0 ? 'vencida' : x.dias <= 15 ? 'incerta' : 'aberta', x.dias < 0 ? 'venceu há ' + plural(-x.dias, 'dia', 'dias') : x.dias === 0 ? 'vence hoje' : 'em ' + plural(x.dias, 'dia', 'dias'))) + '</div>' +
+      '<p>Contrato nº ' + x.numero + ' · ' + dBr(x.inicio) + ' a ' + dBr(x.fim) + (x.fim_original ? ' (no papel: ' + dBr(x.fim_original) + ')' : '') + (x.turmas ? ' · turma ' + esc(x.turmas) : '') + (x.mensalidade != null ? ' · ' + rs(x.mensalidade) : '') + (x.parceria ? ' · parceria' : '') + (x.responsavel ? '<br>Responsável: ' + esc(x.responsavel) : '') + '</p>' +
+      (x.renovado ? '' : '<div class="a">' + (x.telefone ? '<a class="btn btn-principal" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(x.telefone, msg)) + '">Falar no WhatsApp</a>' : selo('vencida', 'sem telefone na ficha')) + '<button class="btn btn-claro" data-aj="' + i + '">Ajustar contrato</button><a class="link" href="#/aluno/' + x.aluno_id + '">Ficha</a>' + (/^https?:/.test(x.link_pdf || '') ? '<a class="link" target="_blank" rel="noopener" href="' + esc(x.link_pdf) + '">Contrato atual</a>' : '') + '</div>') + '</div>'; };
+  $('rnCorpo').innerHTML = '<div class="fi-g q3">' + quadro(venc.length ? 'rs' : 'cz', 'alerta', 'Já venceram', venc.length) + quadro('am', 'agenda', 'A renovar', pend.length - venc.length) + quadro('vd', 'pessoas', 'Já renovados', feitos.length) + '</div>' +
+    (pend.length ? pend.map(card).join('') : '<div class="vazio">Nenhum contrato para renovar neste prazo.</div>') + (feitos.length ? '<details class="lb-mais"><summary>Já renovados (' + feitos.length + ')</summary>' + feitos.map(card).join('') + '</details>' : '') +
+    '<p class="nota-rodape">O contrato novo ainda sai pelo app de sempre. Ele chega aqui na próxima entrega.</p>';
+  $('rnCorpo').querySelectorAll('[data-aj]').forEach(function(b){ b.onclick = function(){ ajustarContrato(RN[Number(b.getAttribute('data-aj'))], carregarRenovacoes); }; });
+}
+$('rnChips').addEventListener('click', function(e){ var b = e.target.closest('[data-d]'); if (!b) return; RN_DIAS = Number(b.getAttribute('data-d')); this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); }); carregarRenovacoes(); });
+
+/* ---------- ALUNOS PARA DESLIGAR ---------- */
+async function carregarDesligar(){
+  carregando('dsCorpo'); var r = await sb.rpc('para_desligar'); if (r.error) return erroEm('dsCorpo', r.error); DS = r.data;
+  $('dsCorpo').innerHTML = '<div class="fi-nota am" style="margin-top:0">Aqui entra quem continua na turma com o contrato encerrado ou vencido há mais de ' + DS.tolerancia + ' dias. Registrar a saída tira o aluno da chamada a partir da data, sem apagar o histórico.</div>' +
+    (DS.desligar.length ? DS.desligar.map(function(x, i){ return '<div class="tc"><div class="t"><b>' + esc(x.aluno) + '</b>' + selo('vencida', x.encerrado ? 'contrato encerrado' : 'venceu há ' + plural(x.dias, 'dia', 'dias')) + '</div><p>Contrato nº ' + x.numero + ', até ' + dBr(x.encerrado || x.fim) + ' · turma ' + esc(x.turmas) + '<br>' + (x.ultima_aula ? 'Última presença em ' + dBr(x.ultima_aula) : 'Nenhuma presença registrada') + '</p>' +
+      '<div class="a"><button class="btn btn-principal" data-sa="' + i + '">Registrar saída</button><button class="btn btn-claro" data-aj="' + i + '">Continua: ajustar contrato</button><a class="link" href="#/aluno/' + x.aluno_id + '">Ficha</a></div></div>'; }).join('') : '<div class="vazio">Ninguém para desligar. Todos os alunos em turma têm contrato valendo.</div>') +
+    (DS.abertos.length ? '<div class="fi-tit">Já saíram, mas o contrato segue aberto (' + DS.abertos.length + ')</div>' + DS.abertos.map(function(x, i){ return '<div class="lb-l"><div class="m"><b>' + esc(x.aluno) + '</b><span>nº ' + x.numero + ' · até ' + dBr(x.fim) + (x.saiu_em ? ' · saiu em ' + dBr(x.saiu_em) : '') + '</span></div><button class="btn btn-claro" data-en="' + i + '">Encerrar</button></div>'; }).join('') : '');
+  var cada = function(a, f){ $('dsCorpo').querySelectorAll('[data-' + a + ']').forEach(function(b){ b.onclick = function(){ f(Number(b.getAttribute('data-' + a))); }; }); };
+  cada('sa', function(i){ registrarSaida(DS.desligar[i], carregarDesligar); }); cada('aj', function(i){ ajustarContrato(DS.desligar[i], carregarDesligar); }); cada('en', function(i){ var x = DS.abertos[i]; ajustarContrato(Object.assign({}, x, { encerrar: x.saiu_em || hojeIso() }), carregarDesligar); });
+}
+function registrarSaida(x, depois){
+  abrirModal('<h3>Saída de ' + esc(x.aluno) + '</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">Sai de todas as turmas na data abaixo. As aulas já dadas continuam no histórico.</p><div class="campo"><label for="saD">Data da saída</label><input type="date" id="saD" max="' + hojeIso() + '" value="' + (x.ultima_aula && x.ultima_aula > x.sugestao ? somaDia(x.ultima_aula, 1) : x.sugestao) + '"></div>' +
+    '<div class="campo"><label for="saM">Por que parou?</label><select id="saM"><option value="">Escolha</option>' + MOTIVOS_SAIDA.map(function(m){ return '<option>' + m + '</option>'; }).join('') + '</select></div><div class="campo"><label for="saO">Algum detalhe? (opcional)</label><textarea id="saO" maxlength="300" placeholder="Ex.: quer voltar no ano que vem; só pode à noite"></textarea></div><div class="fi-ac"><button class="btn btn-principal" id="saOk">Registrar saída</button></div>');
+  $('saOk').onclick = async function(){ if (!$('saD').value || !$('saM').value) return toast('Informe a data e o motivo.', true); this.disabled = true;
+    var z = await sb.rpc('registrar_saida', { p_aluno: x.aluno_id, p_data: $('saD').value, p_motivo: $('saM').value, p_observacao: $('saO').value || null }); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } BASE = null; fecharModal(); depois();
+    if (await perguntar('Saída registrada', x.aluno + ' não aparece mais na chamada. Foi engano?', '', 'Está certo', 'Desfazer') === false) { var d = await sb.rpc('desfazer_saida', { p_aluno: x.aluno_id, p_vinculos: z.data }); if (d.error) return toast(traduzErro(d.error), true); BASE = null; toast('Saída desfeita.'); depois(); } };
+}
+
+/* ---------- VALORES x CONTRATOS ---------- */
+async function carregarValores(){
+  carregando('vlCorpo', 'Comparando...'); var r = await sb.rpc('valores_contratos'); if (r.error) return erroEm('vlCorpo', r.error); var d = r.data, de = function(c){ return d.linhas.filter(function(x){ return x.caso === c; }); }, dif = de('diferente'), sem = de('sem_contrato'), dois = de('dois_contratos'), sv = de('sem_valor');
+  var lin = function(x, txt){ return '<div class="lb-l"><div class="m"><b>' + esc(x.aluno) + '</b><span>turma ' + x.turma + (x.numero ? ' · contrato nº ' + x.numero : '') + '</span></div><span style="font-size:14px">' + txt + '</span><a class="link" href="#/aluno/' + x.aluno_id + '">Ficha</a></div>'; }, val = function(v){ return v == null ? 'sem valor' : rs(v); };
+  $('vlCorpo').innerHTML = '<div class="fi-g q3">' + quadro('az', 'pessoas', 'Alunos em turma', d.alunos) + quadro('vd', 'dinheiro', 'Mensalidades por mês', rs(d.soma_vale), 'contrato; sem contrato, o valor da turma') + quadro(dif.length ? 'am' : 'vd', 'alerta', 'Valores diferentes', dif.length) + '</div>' +
+    '<div class="fi-c"><h3>Turma e contrato com valores diferentes (' + dif.length + ')' + (dif.length ? '<button class="btn btn-principal" id="vlIgualar" style="width:auto;min-height:44px;font-size:14px">Usar o valor do contrato</button>' : '') + '</h3><div class="corpo">' + (dif.length ? dif.map(function(x){ return lin(x, val(x.na_turma) + ' na turma, <b>' + val(x.no_contrato) + '</b> no contrato'); }).join('') : 'Tudo batendo.') + '</div></div>' +
+    (dois.length ? '<div class="fi-c"><h3>Dois contratos valendo ao mesmo tempo (' + dois.length + ')</h3><div class="corpo">' + dois.map(function(x){ return lin(x, 'confira qual vale'); }).join('') + '</div></div>' : '') + (sv.length ? '<div class="fi-c"><h3>Contrato sem mensalidade (' + sv.length + ')</h3><div class="corpo">' + sv.map(function(x){ return lin(x, val(x.na_turma) + ' na turma'); }).join('') + '</div></div>' : '') +
+    (sem.length ? '<div class="fi-c"><h3>Alunos em turma sem contrato valendo (' + sem.length + ')</h3><div class="corpo">' + sem.map(function(x){ return lin(x, val(x.na_turma) + ' na turma'); }).join('') + '</div></div>' : '');
+  if ($('vlIgualar')) $('vlIgualar').onclick = async function(){ if (!await perguntar('Usar o valor do contrato?', plural(dif.length, 'aluno passa', 'alunos passam') + ' a ter na turma o mesmo valor do contrato. O valor antigo fica guardado no histórico.', '', 'Atualizar', 'Cancelar')) return; this.disabled = true; var z = await sb.rpc('igualar_valores'); if (z.error) { this.disabled = false; return toast(traduzErro(z.error), true); } toast(plural(z.data, 'valor atualizado.', 'valores atualizados.')); carregarValores(); };
+}
 
 var erroUrl = new URLSearchParams(location.hash.slice(1) || location.search).get('error_description');
 setModo('entrar');
