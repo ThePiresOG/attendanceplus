@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.23">
+<meta name="app-versao" content="6.0.0-beta.24">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -1283,7 +1283,7 @@ var equipe = [];
 var ultimoAguardando = 0;
 async function carregarAcessos(){
   var a = await sb.rpc('lista_acessos');
-  var e = await sb.from('equipe').select('id,nome,perfil,ativo,auth_user_id,email').order('nome');
+  var e = await sb.from('equipe').select('id,nome,perfil,ativo,auth_user_id,email,whatsapp').order('nome');
   if (a.error || e.error) return toast(traduzErro(a.error || e.error), true);
   equipe = (e.data || []).slice().sort(function(x, y){ return (y.ativo - x.ativo) || x.nome.localeCompare(y.nome); });
   var lista = a.data || [];
@@ -1387,7 +1387,7 @@ function cartaoMembro(m, a){
   return '<div class="membro' + (m.ativo ? '' : ' fora') + '" data-id="' + m.id + '">' +
     avatar(a && a.foto_url, m.nome) +
     '<div class="info"><b>' + esc(m.nome) + (eu ? ' (você)' : '') + '</b><span>' + esc(m.email || 'sem e-mail') + ' · ' + esc(status) +
-      (m.ativo ? '' : ' · <strong>acesso retirado</strong>') + '</span></div>' +
+      (m.ativo ? '' : ' · <strong>acesso retirado</strong>') + '</span><span style="display:block">WhatsApp: ' + (m.whatsapp ? esc(fone(m.whatsapp)) : 'sem número') + ' <button class="link btnWhats" style="min-height:44px;padding:0 6px">Mudar</button></span></div>' +
     '<div class="controles"><select class="selPerfilM" aria-label="Perfil de ' + esc(m.nome) + '"' + (eu ? ' disabled' : '') + '>' +
       Object.keys(PERFIS).map(function(k){ return '<option value="' + k + '"' + (k === m.perfil ? ' selected' : '') + '>' + PERFIS[k] + '</option>'; }).join('') +
     '</select>' + (eu ? '' : '<button class="btn ' + (m.ativo ? 'btn-perigo' : 'btn-claro') + ' btnAtivo">' + (m.ativo ? 'Retirar acesso' : 'Devolver acesso') + '</button>') +
@@ -1395,7 +1395,7 @@ function cartaoMembro(m, a){
 }
 function ligarMembro(m){
   var box = document.querySelector('.membro[data-id="' + m.id + '"]'); if (!box) return;
-  var sel = box.querySelector('.selPerfilM'), btn = box.querySelector('.btnAtivo');
+  var sel = box.querySelector('.selPerfilM'), btn = box.querySelector('.btnAtivo'); box.querySelector('.btnWhats').onclick = function(){ mudarWhats(m); };
   async function salvar(perfil, ativo, texto){
     var r = await sb.rpc('alterar_membro', { p_equipe: m.id, p_perfil: perfil, p_ativo: ativo });
     if (r.error) { toast(traduzErro(r.error), true); sel.value = m.perfil; return; }
@@ -1728,6 +1728,7 @@ var CATALOGO = [
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.24', d: '28/12', itens: ['Equipe e acessos: o admin vê e muda o WhatsApp de cada pessoa.', 'Antes de abrir o WhatsApp de alguém da equipe, o sistema mostra o número.'] },
   { v: '6.0.0-beta.23', d: '28/12', itens: ['No celular: barra de baixo com as funções do dia a dia, e as aulas de hoje no Início, a um toque de lançar.', 'O que você marcou na presença não se perde se a tela fechar antes de salvar.', 'Aviso quando chega uma versão nova, com o botão para atualizar.', 'Recados da escola no Início, com a confirmação de quem leu.', 'Freelancers, Avisar a equipe, NR-1 e Ajustes da escola chegaram ao sistema novo.'] },
   { v: '6.0.0-beta.22', d: '28/12', itens: ['Início com a lista Para resolver: renovações, faltas, volta de afastamento, contratos sem assinatura e mais.', 'Configurações: escolha o que avisar e o que abre em janela ao entrar.', 'Contratos sem assinatura: veja quem falta e procure no Drive as vias já assinadas.', 'Cada aluno com a sua pasta no Drive, com todos os documentos.', 'Prospectos, Nivelamento e Ex-alunos chegaram ao sistema novo.'] },
   { v: '6.0.0-beta.21', d: '28/12', itens: ['Botão Voltar em todas as telas, um passo de cada vez até o Início.', 'Configurações: atalhos manuais ou automáticos, o que fazer com o PDF e as pastas do Drive.', 'Contratos, adendos, baixas e recibos podem ser enviados pelo WhatsApp e por e-mail.', 'Contrato de teste cria uma ficha de teste, para experimentar o caminho inteiro.', 'Fechamento Teachers: reposição avulsa entra na soma.'] },
@@ -2357,6 +2358,7 @@ async function cobrarTurma(t){
   var info = BASE && BASE.equipeInfo[t.professor_id] || {};
   var msgTxt = 'Oi, ' + _primeiro(t.professor) + '! A presença da turma ' + t.codigo + ' (' + t.nivel + ') de ' + diaCurto(pdData) +
     ' ainda não foi lançada no AttendancePlus. Consegue lançar hoje? Obrigado!';
+  if (info.whatsapp && !await perguntar('Cobrar ' + t.professor + ' pelo WhatsApp?', 'A mensagem abre pronta para ' + fone(info.whatsapp) + '.', '', 'Abrir o WhatsApp', 'Cancelar')) return;
   var r = await sb.rpc('cobrar_lancamento', { p_turma: t.turma_id, p_data: pdData });
   if (r.error) return toast(traduzErro(r.error), true);
   if (info.whatsapp) window.open(linkWhats(info.whatsapp, msgTxt), 'espresso_whats');
@@ -6010,7 +6012,7 @@ function formAvisar(p){
   $('cqOk').onclick = async function(){ var ids = marcadas('#cqQ input:checked').map(Number), novo = !CQ_ED; this.disabled = true; var z = await sb.rpc('salvar_comunicado', { p_id: CQ_ED, p_titulo: $('cqT').value, p_texto: $('cqX').value, p_pessoas: ids, p_ate: $('cqA').value || null }); this.disabled = false; if (z.error) return toast(traduzErro(z.error), true); toast(novo ? 'Aviso no ar.' : 'Aviso salvo.'); formAvisar(); await carregarAvisar(); if (novo) zapAvisar(CQ.avisos.find(function(a){ return a.id === z.data; })); };
 }
 function cqMsg(a, p){ return 'Oi, ' + _primeiro(p.nome) + '!\n\n*' + a.titulo + '*\n\n' + a.texto + '\n\nO aviso também está no sistema. Quando ler, toque em "Li e estou ciente".'; }
-function zapAvisar(a){ if (!a) return; var l = a.pessoas.filter(function(p){ return !p.visto && p.id !== acesso.equipe_id; }); if (!l.length) return; abrirModal('<h3>Avisar também pelo WhatsApp?</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 10px">Quem abrir o sistema já vê o aviso. Se quiser reforçar, a mensagem abre pronta.</p>' + l.map(function(p){ return '<div class="aj-l"><span>' + esc(p.nome) + '</span>' + (p.fone ? '<a class="btn btn-claro" style="width:auto;min-height:44px;text-decoration:none;display:inline-flex;align-items:center" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(p.fone, cqMsg(a, p))) + '">WhatsApp</a>' : '<small style="color:var(--cinza)">sem número</small>') + '</div>'; }).join('') + '<div class="fi-ac"><button class="btn btn-principal" id="cqFe">Pronto</button></div>'); $('cqFe').onclick = fecharModal; }
+function zapAvisar(a){ if (!a) return; var l = a.pessoas.filter(function(p){ return !p.visto && p.id !== acesso.equipe_id; }); if (!l.length) return; abrirModal('<h3>Avisar também pelo WhatsApp?</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 10px">Quem abrir o sistema já vê o aviso. Se quiser reforçar, a mensagem abre pronta.</p>' + l.map(function(p){ return '<div class="aj-l"><span><b>' + esc(p.nome) + '</b><br><small style="color:var(--cinza)">' + (p.fone ? esc(fone(p.fone)) : 'sem número') + '</small></span>' + (p.fone ? '<a class="btn btn-claro" style="width:auto;min-height:44px;text-decoration:none;display:inline-flex;align-items:center" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(p.fone, cqMsg(a, p))) + '">WhatsApp</a>' : '') + '</div>'; }).join('') + (acesso.perfil === 'admin' ? '<p style="font-size:13.5px;color:var(--cinza);margin:12px 0 0">Número errado? Mude em Equipe e acessos.</p>' : '') + '<div class="fi-ac"><button class="btn btn-principal" id="cqFe">Pronto</button></div>'); $('cqFe').onclick = fecharModal; }
 function listaAvisar(){
   $('cqLista').innerHTML = '<h3 style="font-size:16px;margin:24px 0 0">Avisos enviados</h3>' + (CQ.avisos.length ? CQ.avisos.map(function(a, i){ var v = a.pessoas.filter(function(p){ return p.visto; }).length, n = a.pessoas.length;
     return '<div class="tc"><div class="t"><b>' + esc(a.titulo) + '</b>' + selo(a.fim ? 'aberta' : v === n ? 'paga' : 'incerta', a.fim ? 'encerrado' : v === n ? 'todos leram' : v + ' de ' + n + ' leram') + '</div><p>' + esc(a.quem || '') + ' · ' + dHora(a.em) + (a.ate ? ' · até ' + dBr(a.ate) : '') + '</p><div class="cq-t" style="margin-top:8px">' + esc(a.texto.length > 260 ? a.texto.slice(0, 260) + '...' : a.texto) + '</div><div class="cq-p">' + a.pessoas.map(function(p){ return selo(p.visto ? 'paga' : 'vencida', p.nome + (p.visto ? ' · ' + dHora(p.visto) : ' · não leu')); }).join('') + '</div><div class="a">' + (a.fim || v === n ? '' : '<button class="btn btn-claro" data-z="' + i + '">Lembrar no WhatsApp</button>') + '<button class="btn btn-claro" data-e="' + i + '">' + (a.fim ? 'Reabrir e editar' : 'Editar') + '</button>' + (a.fim ? '' : '<button class="link" data-f="' + i + '">Encerrar</button>') + '<button class="link" data-x="' + i + '">Apagar</button></div></div>'; }).join('') : '<div class="vazio">Nenhum aviso enviado ainda.</div>');
@@ -6026,7 +6028,7 @@ async function carregarAjustes(){
   var num = function(id, t, v, mx){ return '<label for="' + id + '">' + t + '<input id="' + id + '" type="number" inputmode="numeric" min="0" max="' + mx + '" value="' + v + '"></label>'; };
   $('ajCorpo').innerHTML = '<section class="pf"><h3>Sair sozinho</h3><p>Depois de quantos minutos parado o sistema pede a senha de novo. Avisa 1 minuto antes. Use 0 para não sair.</p><div class="pf-n">' + num('ajPc', 'No computador', c.sessao_pc, 480) + num('ajCel', 'No celular', c.sessao_cel, 10080) + '<button class="btn btn-claro" id="ajS">Salvar</button></div></section>' +
     (adm ? '<section class="pf"><h3>O que cada perfil abre</h3><p>Muda na hora em que a pessoa entrar de novo. Financeiro, painel do dono e NR-1 nunca podem ser liberados para recepção e teacher.</p><div style="overflow-x:auto"><table class="aj-t"><thead><tr><th>Função</th>' + PF.map(function(p){ return '<th>' + p[1] + '</th>'; }).join('') + '</tr></thead><tbody>' + Object.keys(CAP_ROT).filter(function(k){ return pm[k]; }).map(function(k){ return '<tr><td>' + CAP_ROT[k] + '</td>' + PF.map(function(p){ var x = pm[k][p[0]] || {}, on = x.sim || (k === 'presenca' && p[0] === 'socio') || (k === 'nivelamento' && p[0] !== 'professor'); return '<td>' + (x.muda ? '<input type="checkbox" data-pf="' + p[0] + '" data-cap="' + k + '"' + (x.sim ? ' checked' : '') + ' aria-label="' + CAP_ROT[k] + ' para ' + p[1] + '">' : '<span class="f">' + (on ? 'sempre' : 'não') + '</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>' : '') +
-    '<section class="pf"><h3>Onde ficam os outros ajustes</h3>' + [['Prazos de renovação e de faltas', 'prefs'], ['Pastas do Drive', 'prefs'], ['Feriados e recessos', 'calendario'], ['Valor da hora dos teachers', 'fechamento'], ['Valor da hora do freelancer', 'freela'], ['Meta de alunos', 'dashboard'], ['Quem entra no sistema e com qual perfil', 'usuarios']].filter(function(x){ return podeId(x[1]); }).map(function(x){ return '<div class="aj-l"><span>' + x[0] + '</span><button class="link" data-ir="' + x[1] + '">' + esc(cartao(x[1]).t) + '</button></div>'; }).join('') + '</section>';
+    '<section class="pf"><h3>Onde ficam os outros ajustes</h3>' + [['Prazos de renovação e de faltas', 'prefs'], ['Pastas do Drive', 'prefs'], ['Feriados e recessos', 'calendario'], ['Valor da hora dos teachers', 'fechamento'], ['Valor da hora do freelancer', 'freela'], ['Meta de alunos', 'dashboard'], ['WhatsApp de cada pessoa da equipe', 'usuarios'], ['Quem entra no sistema e com qual perfil', 'usuarios']].filter(function(x){ return podeId(x[1]); }).map(function(x){ return '<div class="aj-l"><span>' + x[0] + '</span><button class="link" data-ir="' + x[1] + '">' + esc(cartao(x[1]).t) + '</button></div>'; }).join('') + '</section>';
   $('ajS').onclick = async function(){ var z = await sb.rpc('salvar_sessao', { p_pc: $('ajPc').value === '' ? null : Number($('ajPc').value), p_cel: $('ajCel').value === '' ? null : Number($('ajCel').value) }); if (z.error) return toast(traduzErro(z.error), true); toast('Salvo. Vale para toda a equipe.'); carregarSessao(); };
   $('ajCorpo').querySelectorAll('[data-ir]').forEach(function(b){ b.onclick = function(){ abrirCartao(b.getAttribute('data-ir')); }; });
   $('ajCorpo').querySelectorAll('[data-cap]').forEach(function(i){ i.onchange = async function(){ i.disabled = true; var z = await sb.rpc('salvar_permissao', { p_perfil: i.getAttribute('data-pf'), p_cap: i.getAttribute('data-cap'), p_sim: i.checked }); i.disabled = false; if (z.error) { i.checked = !i.checked; return toast(traduzErro(z.error), true); } toast(i.checked ? 'Liberado.' : 'Fechado.'); }; });
@@ -6157,6 +6159,13 @@ async function nrRelatorio(d, b){
     (d.treinos.length ? '<h2>TREINAMENTOS</h2><table class="rc-tab"><thead><tr><th>TEMA</th><th>DATA</th><th>PRESENÇA</th></tr></thead><tbody>' + d.treinos.map(function(t){ return '<tr><td>' + esc(t.tema) + '</td><td>' + dBr(t.dia) + '</td><td>' + (t.presente ? 'Presente' : 'Ausente') + '</td></tr>'; }).join('') + '</tbody></table>' : '') + (d.ciencia.length ? '<h2>CIÊNCIA REGISTRADA NO SISTEMA</h2>' + d.ciencia.map(function(c){ return '<p>' + esc(c.titulo) + ', em ' + dHora(c.em) + '</p>'; }).join('') : '') +
     (d.acoes.length ? '<h2>AÇÕES RELACIONADAS</h2><table class="rc-tab"><thead><tr><th>AÇÃO</th><th>RESPONSÁVEL</th><th>PRAZO</th><th>SITUAÇÃO</th></tr></thead><tbody>' + d.acoes.map(function(a){ return '<tr><td>' + esc(a.descricao) + (a.como ? '<span>' + esc(a.como) + '</span>' : '') + '</td><td>' + esc(a.responsavel) + '</td><td>' + (a.prazo ? dBr(a.prazo) : '') + '</td><td>' + (a.concluida_em ? 'Concluída em ' + dBr(a.concluida_em) : 'Em andamento') + '</td></tr>'; }).join('') + '</tbody></table>' : '') + docAss([[d.nome, 'Colaborador(a) · ciente do conteúdo'], ESCOLA_ASS]) + docPe('Documento interno de gestão de riscos, conforme NR-1. Conteúdo sigiloso.');
   try { baixarBlob(await fazerPdf(html, 'nr1.pdf'), 'NR1_' + nomeArq(d.nome) + '_' + hojeIso() + '.pdf'); toast('Relatório baixado. Conteúdo sigiloso: guarde com cuidado.'); } catch (e) { toast('Falha ao gerar o PDF.', true); } b.disabled = false;
+}
+
+/* ======================= WHATSAPP DA EQUIPE (6.0.0-beta.24) ======================= */
+async function mudarWhats(m){
+  var v = await perguntar('WhatsApp de ' + m.nome, 'É para este número que vão os avisos e as cobranças de presença. Confira antes de salvar.', cp('eqW', 'Número com DDD', 'inputmode="tel" autocomplete="off" placeholder="(15) 99999-0000"', '', m.whatsapp ? fone(m.whatsapp) : ''), 'Salvar', 'Cancelar', function(){ return $('eqW').value; });
+  if (v === null) return; var z = await sb.rpc('salvar_whatsapp_membro', { p_equipe: m.id, p_whatsapp: v }); if (z.error) return toast(traduzErro(z.error), true);
+  BASE = null; CQ = null; toast(z.data ? 'Salvo: ' + fone(z.data) + '.' : 'Número apagado. ' + m.nome + ' fica sem WhatsApp no sistema.'); carregarAcessos();
 }
 
 var erroUrl = new URLSearchParams(location.hash.slice(1) || location.search).get('error_description');
