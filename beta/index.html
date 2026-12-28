@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.24">
+<meta name="app-versao" content="6.0.0-beta.25">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -1261,7 +1261,7 @@ function mostrarEspera(a){
   mostrarTela('telaAguardando');
 }
 $('btnVerificar').addEventListener('click', decidirTela);
-async function sair(){ guarda('ap_mexeu', null); await sb.auth.signOut({ scope: 'local' }); acesso = null; FRL = CQ = CQ_PRE = NRD = NR_P = SES = null; NR_R = {}; NR_ABA = 'resumo'; RC8 = []; recJanela = false; ['nrCorpo', 'cqForm', 'cqLista', 'frCorpo', 'ajCorpo', 'aulasHoje', 'recadosIni'].forEach(function(x){ $(x).innerHTML = ''; }); $('ltNav').innerHTML = ''; APR = null; PREF = {}; NAV = []; DOC_PDF = {}; AV = null; avJanela = false; AS = []; PR = []; NV = []; EX = []; NV_PRE = null; BASE = null; FT = RL = DS = CT = CT_PRE = DOC_TESTE = null; RN = []; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
+async function sair(){ guarda('ap_mexeu', null); await sb.auth.signOut({ scope: 'local' }); acesso = null; FRL = CQ = CQ_PRE = NRD = NR_P = SES = null; NR_R = {}; NR_ABA = 'resumo'; RC8 = []; recJanela = false; ['nrCorpo', 'cqForm', 'cqLista', 'frCorpo', 'ajCorpo', 'aulasHoje', 'recadosIni'].forEach(function(x){ $(x).innerHTML = ''; }); $('ltNav').innerHTML = ''; APR = null; PREF = {}; NAV = []; DOC_PDF = {}; AV = null; avJanela = false; AS = []; PR = []; NV = []; EX = []; NV_PRE = null; BASE = null; FT = FTA = RL = DS = CT = CT_PRE = DOC_TESTE = null; RN = []; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
 $('btnSairEspera').addEventListener('click', sair);
 $('btnSair').addEventListener('click', sair);
 
@@ -1728,6 +1728,7 @@ var CATALOGO = [
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.25', d: '28/12', itens: ['Assessment e relatório do aluno: as notas voltam a aparecer no PDF e o arquivo volta a ser guardado no Drive.', 'Mensalidades e Dashboard financeiro: o que vence no último dia do mês agora aparece na lista.', 'Reposições: a lista de canais voltou a mostrar só o nome.'] },
   { v: '6.0.0-beta.24', d: '28/12', itens: ['Equipe e acessos: o admin vê e muda o WhatsApp de cada pessoa.', 'Antes de abrir o WhatsApp de alguém da equipe, o sistema mostra o número.'] },
   { v: '6.0.0-beta.23', d: '28/12', itens: ['No celular: barra de baixo com as funções do dia a dia, e as aulas de hoje no Início, a um toque de lançar.', 'O que você marcou na presença não se perde se a tela fechar antes de salvar.', 'Aviso quando chega uma versão nova, com o botão para atualizar.', 'Recados da escola no Início, com a confirmação de quem leu.', 'Freelancers, Avisar a equipe, NR-1 e Ajustes da escola chegaram ao sistema novo.'] },
   { v: '6.0.0-beta.22', d: '28/12', itens: ['Início com a lista Para resolver: renovações, faltas, volta de afastamento, contratos sem assinatura e mais.', 'Configurações: escolha o que avisar e o que abre em janela ao entrar.', 'Contratos sem assinatura: veja quem falta e procure no Drive as vias já assinadas.', 'Cada aluno com a sua pasta no Drive, com todos os documentos.', 'Prospectos, Nivelamento e Ex-alunos chegaram ao sistema novo.'] },
@@ -2972,7 +2973,7 @@ async function carregarResumoConversa(){
 }
 
 /* ---------- FALTAS E FREQUENCIA ---------- */
-var ftPeriodo = 'mes', ftFiltro = 'risco', FT = null;
+var ftPeriodo = 'mes', ftFiltro = 'risco', FTA = null;
 function periodoFaltas(){
   var h = hojeIso(), a = Number(h.slice(0, 4)), m = Number(h.slice(5, 7));
   var pad = function(n){ return String(n).padStart(2, '0'); }, fimMes = function(y, mm){ return new Date(y, mm, 0).getDate(); };
@@ -2998,18 +2999,18 @@ async function carregarFaltas(){
   await carregarBase();
   var r = await sb.rpc('relatorio_faltas', { p_de: p[0], p_ate: p[1] });
   if (r.error) { $('ftLista').innerHTML = ''; return toast(traduzErro(r.error), true); }
-  FT = r.data || {}; FT.rotulo = p[2];
+  FTA = r.data || {}; FTA.rotulo = p[2];
   desenharFaltas();
 }
 function desenharFaltas(){
-  if (!FT) return;
-  var al = FT.alunos || [], P = 0, F = 0, R = 0;
+  if (!FTA) return;
+  var al = FTA.alunos || [], P = 0, F = 0, R = 0;
   al.forEach(function(a){ P += a.presencas; F += a.faltas; R += a.remarcacoes; });
   var freq = P + F ? Math.round(100 * P / (P + F)) : null, alto = al.filter(function(a){ return a.risco === 'alto'; }).length;
   var porDia = {}; al.forEach(function(a){ (a.datas_falta || []).forEach(function(d){ porDia[d] = (porDia[d] || 0) + 1; }); });
   var dias = Object.keys(porDia).sort(function(x, y){ return porDia[y] - porDia[x]; }).slice(0, 5);
-  $('ftResumo').innerHTML = '<div class="progresso"><div class="tt"><b>' + (freq === null ? 'Sem aulas lançadas em ' + esc(FT.rotulo) : 'Frequência geral: ' + freq + '%') + '</b>' +
-    '<span>' + dBr(FT.de) + ' a ' + dBr(FT.ate) + '</span></div>' +
+  $('ftResumo').innerHTML = '<div class="progresso"><div class="tt"><b>' + (freq === null ? 'Sem aulas lançadas em ' + esc(FTA.rotulo) : 'Frequência geral: ' + freq + '%') + '</b>' +
+    '<span>' + dBr(FTA.de) + ' a ' + dBr(FTA.ate) + '</span></div>' +
     (freq === null ? '' : '<div class="barra"><i class="b-pronto" style="width:' + freq + '%"></i></div><div class="fases">' +
       '<div><b>' + F + '</b> falta' + (F === 1 ? '' : 's') + ' · <b>' + P + '</b> presença' + (P === 1 ? '' : 's') + ' · <b>' + R + '</b> remarcaç' + (R === 1 ? 'ão' : 'ões') + '</div>' +
       '<div><b>' + al.filter(function(a){ return a.faltas; }).length + '</b> aluno(s) com falta · <b style="color:' + (alto ? '#8E3A2C' : 'inherit') + '">' + alto + '</b> abaixo de 75%</div>' +
@@ -3032,7 +3033,7 @@ function desenharFaltas(){
       ((a.datas_falta || []).length ? '<br>Faltou em ' + a.datas_falta.map(function(d){ return dBr(d).slice(0, 5); }).join(', ') : '') + '</span></span>' + selo + '</button>';
   }).join('') : '<div class="vazio">' + (al.length ? 'Ninguém com esse filtro.' : 'Nenhuma aula lançada no período.') + '</div>';
   document.querySelectorAll('[data-ft]').forEach(function(b){ b.addEventListener('click', function(){ entrouNaFicha = true; location.hash = '#/aluno/' + b.getAttribute('data-ft'); }); });
-  var tu = (FT.turmas || []).filter(function(t){ return t.faltas; }).slice(0, 8);
+  var tu = (FTA.turmas || []).filter(function(t){ return t.faltas; }).slice(0, 8);
   $('ftTurmas').innerHTML = tu.length ? '<div class="grupo-titulo">Turmas com mais faltas</div><div class="bloco">' + tu.map(function(t){
     return '<div class="item-l"><div><b>Turma ' + esc(t.codigo) + ' · ' + esc(t.nivel) + '</b><br><span>' + esc(t.professor || '') + '</span></div><span>' + t.faltas + ' falta' + (t.faltas === 1 ? '' : 's') + ' · ' + t.frequencia + '%</span></div>';
   }).join('') + '</div>' : '';
@@ -3173,7 +3174,7 @@ function faixaDe(letra){
 function _nivelBase(n){ var m = String(n||'').toUpperCase().match(/[ABC][12]/); return m ? m[0] : ''; }
 function _proxNivel(n){ var b = _nivelBase(n); return PROXIMO_NIVEL[b] || 'próximo nível'; }
 
-function selo(v, tam){
+function seloNota(v, tam){
   var l = conceito(v), f = faixaDe(l);
   return '<span class="selo' + (tam ? ' ' + tam : '') + '" style="color:' + f.cor + ';background:' + f.fundo
     + ';border-color:' + f.cor + '33;">' + l + '</span>';
@@ -3324,12 +3325,12 @@ function _cabRel(titulo, sub){
 function _tabelaRel(a, b, ra, rb){
   var linhas = '';
   SKILLS_REL.forEach(function(s, i){
-    linhas += '<tr><td>'+s+'</td><td class="n">'+selo(a[i])+'</td><td class="n">'+selo(b[i])+'</td>'
+    linhas += '<tr><td>'+s+'</td><td class="n">'+seloNota(a[i])+'</td><td class="n">'+seloNota(b[i])+'</td>'
       + _evoCel(a[i], b[i]) + '</tr>';
   });
   var ma = _media(a), mb = _media(b);
-  linhas += '<tr style="background:#F5F4F0;"><td><b>Geral</b></td><td class="n">'+selo(ma)
-    + '</td><td class="n">'+selo(mb)+'</td>' + _evoCel(ma, mb) + '</tr>';
+  linhas += '<tr style="background:#F5F4F0;"><td><b>Geral</b></td><td class="n">'+seloNota(ma)
+    + '</td><td class="n">'+seloNota(mb)+'</td>' + _evoCel(ma, mb) + '</tr>';
   return '<table><tr><th>Habilidade</th><th style="text-align:center;">'+ra
     + '</th><th style="text-align:center;">'+rb+'</th><th style="text-align:center;">Evolução</th></tr>'
     + linhas + '</table>';
@@ -3346,7 +3347,7 @@ function _destaques(a, b, nivel){
   }
   var ganho = degrau(b[cresc]) - degrau(a[cresc]);
   var h = '<div class="dest">'
-    + '<div><span>Ponto forte</span><b>'+SKILLS_REL[forte]+' '+selo(b[forte])+'</b>'
+    + '<div><span>Ponto forte</span><b>'+SKILLS_REL[forte]+' '+seloNota(b[forte])+'</b>'
     + '<small>Sua habilidade mais firme hoje. Use ela como apoio para as outras.</small></div>';
   if(ganho > 0){
     h += '<div><span>Maior evolução</span><b>'+SKILLS_REL[cresc]+' <span class="up" style="display:inline;font-size:9pt;">▲ '
@@ -3450,7 +3451,7 @@ function htmlSemestral(d){
    + '<div class="hero"><div class="txt"><h2>'+titulo+'</h2><p>Do primeiro ao segundo checkpoint, sua média geral foi de '
    + conceito(m1) + ' para ' + conceito(m2) + '. Seguimos juntos rumo ao ' + _proxNivel(p.nivel) + '.</p>'
    + (pct ? '<span class="pct">' + pct + ' de evolução</span>' : '') + '</div>'
-   + '<div class="salto">' + selo(m1,'g') + '<span class="seta">→</span>' + selo(m2,'g') + '</div></div>'
+   + '<div class="salto">' + seloNota(m1,'g') + '<span class="seta">→</span>' + seloNota(m2,'g') + '</div></div>'
    + '<div class="ident">'
    + '<div><span>Aluno</span> <b>'+_esc(d.aluno)+'</b></div>'
    + '<div><span>Turma</span> <b>'+p.turmaId+(p.nivel?(' · '+p.nivel):'')+'</b></div>'
@@ -3489,15 +3490,15 @@ function htmlFinal(d){
    + '<p style="font-size:9.5pt;color:#8a8a84;margin:0;">Sua trajetória completa na Espresso English</p>'
    + '<div class="nome">'+_esc(d.aluno)+'</div>'
    + '<div class="per">'+d.inicio+' a '+d.fim+' · '+comp.length+' semestre(s)</div>'
-   + '<div class="salto"><div>'+selo(mIni,'g')+'<small>Início</small></div><span style="font-size:20pt;color:#B9C4BC;">→</span>'
-   + '<div>'+selo(mFim,'g')+'<small>Hoje</small></div></div>'
+   + '<div class="salto"><div>'+seloNota(mIni,'g')+'<small>Início</small></div><span style="font-size:20pt;color:#B9C4BC;">→</span>'
+   + '<div>'+seloNota(mFim,'g')+'<small>Hoje</small></div></div>'
    + '<div class="sel">'+(sobe>0 ? _degrausTxt(sobe) + (pct ? ' · ' + pct : '') : 'Trajetória consistente')
    + ' · ' + d.livros.length + ' livro(s)</div></div></div>';
 
   h += '<div class="pg quebra">' + _cabRel('Visão geral da trajetória', _esc(d.aluno))
    + '<div class="kpis">'
-   + '<div class="kpi"><b>'+selo(mIni,'m')+'</b><span>Primeira avaliação</span></div>'
-   + '<div class="kpi"><b>'+selo(mFim,'m')+'</b><span>Última avaliação</span></div>'
+   + '<div class="kpi"><b>'+seloNota(mIni,'m')+'</b><span>Primeira avaliação</span></div>'
+   + '<div class="kpi"><b>'+seloNota(mFim,'m')+'</b><span>Última avaliação</span></div>'
    + '<div class="kpi"><b style="color:#DB776B;">'+(sobe>0 ? '▲ '+sobe : '=')+'</b><span>'+(sobe===1?'Degrau':'Degraus')+'</span></div>'
    + '<div class="kpi"><b>'+d.totalAulas+'</b><span>Aulas assistidas</span></div>'
    + '<div class="kpi"><b>'+d.frequencia+'%</b><span>Frequência</span></div></div>'
@@ -3532,7 +3533,7 @@ function htmlFinal(d){
     h += '<div class="pg quebra">' + _cabRel('Semestre a semestre', 'Do mais recente ao primeiro · '+(i+1)+' de '+desc.length);
     desc.slice(i, i+1).forEach(function(p){
       var a = _media(p.cp1.notas), b = _media(p.cp2.notas), sp = _pct(a, b);
-      h += '<div class="sem"><div class="cab"><b>'+p.rotulo+' &nbsp;'+selo(a)+' → '+selo(b)
+      h += '<div class="sem"><div class="cab"><b>'+p.rotulo+' &nbsp;'+seloNota(a)+' → '+seloNota(b)
         + (sp ? ' <span class="up" style="font-size:8pt;">'+sp+'</span>' : '') + '</b><span>Turma '+p.turmaId
         + (p.nivel?(' · '+p.nivel):'') + ' · ' + _esc(p.professor||'—') + '</span></div>'
         + '<div class="mini"><div style="flex:0 0 170px;">'
@@ -4436,8 +4437,8 @@ function htmlSemestralParcial(d){
   var forte = 0, foco = -1, i;
   for (i = 1; i < 8; i++) { if (c.notas[i] > c.notas[forte]) forte = i; }
   for (i = 0; i < 8; i++) { if (i !== forte && (foco < 0 || c.notas[i] < c.notas[foco])) foco = i; }
-  var linhas = SKILLS_REL.map(function(s, k){ return '<tr><td>' + s + '</td><td class="n">' + selo(c.notas[k]) + '</td></tr>'; }).join('') +
-    '<tr style="background:#F5F4F0;"><td><b>Geral</b></td><td class="n">' + selo(m) + '</td></tr>';
+  var linhas = SKILLS_REL.map(function(s, k){ return '<tr><td>' + s + '</td><td class="n">' + seloNota(c.notas[k]) + '</td></tr>'; }).join('') +
+    '<tr style="background:#F5F4F0;"><td><b>Geral</b></td><td class="n">' + seloNota(m) + '</td></tr>';
   var aviso = '<div style="border:1.5px solid #DB776B;background:#FDF3F0;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:8.6pt;line-height:1.5;color:#5b3a33;">' +
     '<b style="color:#B0503F;">Sobre este relatório.</b> Como ' + _esc(nome) + ' chegou à Espresso English em ' + _esc(p.entrada || '') +
     ', poucas semanas antes do fim do semestre, este relatório avaliativo traz as notas de apenas 1 checkpoint. Elas são o ponto de partida. ' +
@@ -4446,7 +4447,7 @@ function htmlSemestralParcial(d){
    + _cabRel('Relatório de Progresso', p.rotulo + ' · Espresso English')
    + '<div class="hero"><div class="txt"><h2>' + nome + ', seja bem-vindo(a) à Espresso English!</h2><p>Este é o seu primeiro relatório. Sua média geral no ' + rotCp.toLowerCase()
    + ' foi ' + conceito(m) + ': esse é o seu ponto de partida rumo ao ' + _proxNivel(p.nivel) + '.</p></div>'
-   + '<div class="salto">' + selo(m, 'g') + '</div></div>'
+   + '<div class="salto">' + seloNota(m, 'g') + '</div></div>'
    + aviso
    + '<div class="ident">'
    + '<div><span>Aluno</span> <b>' + _esc(d.aluno) + '</b></div>'
@@ -4454,7 +4455,7 @@ function htmlSemestralParcial(d){
    + '<div><span>Professor(a)</span> <b>' + _esc(p.professor || '—') + '</b></div>'
    + '<div><span>Frequência</span> <b>' + freq + '</b></div></div>'
    + _trilha(p.nivel, m)
-   + '<div class="dest"><div><span>Ponto forte</span><b>' + SKILLS_REL[forte] + ' ' + selo(c.notas[forte]) + '</b><small>Sua habilidade mais firme hoje. Use ela como apoio para as outras.</small></div>'
+   + '<div class="dest"><div><span>Ponto forte</span><b>' + SKILLS_REL[forte] + ' ' + seloNota(c.notas[forte]) + '</b><small>Sua habilidade mais firme hoje. Use ela como apoio para as outras.</small></div>'
    + (foco >= 0 && c.notas[foco] < c.notas[forte] ? '<div><span>Próximo foco</span><b>' + SKILLS_REL[foco] + '</b><small>A habilidade com mais espaço para crescer rumo ao ' + _proxNivel(p.nivel) + '.</small></div>' : '')
    + '</div>'
    + '<div class="duas"><div style="flex:0 0 250px;"><h2>Perfil de habilidades</h2>'
@@ -4582,14 +4583,14 @@ function grafico(alvo, meses, series, op){
 /* ---------- DASHBOARD FINANCEIRO ---------- */
 var FIN = null, finCats = null;
 function mesHoje(){ return hojeIso().slice(0, 7); }
-function fimDoMes(m){ var d = new Date(m + '-15T12:00:00'); d.setMonth(d.getMonth() + 1); return d.toLocaleDateString('sv-SE').slice(0, 7) + '-01'; }
+function mesSeguinte(m){ var d = new Date(m + '-15T12:00:00'); d.setMonth(d.getMonth() + 1); return d.toLocaleDateString('sv-SE').slice(0, 7) + '-01'; }
 $('fnMes').addEventListener('change', carregarFinanceiro);
 async function carregarFinanceiro(){
   if (!$('fnMes').value) $('fnMes').value = mesHoje();
   var mes = $('fnMes').value;
   if (!FIN) $('fnCorpo').innerHTML = '<div class="vazio" style="margin-top:14px">Somando o mês...</div>';
   var q = await Promise.all([ sb.rpc('painel_financeiro', { p_mes: mes + '-01' }), finCats ? { data: finCats } : sb.from('fin_categorias').select('id,nome,tipo,material_didatico').eq('ativo', true).order('id'),
-    sb.from('fin_lancamentos').select('id,tipo,categoria_id,descricao,valor,vencimento,pago_em').is('apagado_em', null).gte('vencimento', mes + '-01').lt('vencimento', fimDoMes(mes)).order('vencimento') ]);
+    sb.from('fin_lancamentos').select('id,tipo,categoria_id,descricao,valor,vencimento,pago_em').is('apagado_em', null).gte('vencimento', mes + '-01').lt('vencimento', mesSeguinte(mes)).order('vencimento') ]);
   if (mes !== $('fnMes').value) return;
   var er = q.find(function(x){ return x.error; });
   if (er) { $('fnCorpo').innerHTML = '<div class="vazio">' + esc(traduzErro(er.error)) + '</div>'; return; }
@@ -4731,7 +4732,7 @@ async function carregarMensalidades(){
   if (!msAmb) conferirServico();
   carregarLembretes();
   if (!await carregarBase()) return;
-  var r = await lerMensalidades(function(q){ return fl ? q.eq('situacao', 'vencida') : q.gte('vencimento', mes + '-01').lt('vencimento', fimDoMes(mes)); });
+  var r = await lerMensalidades(function(q){ return fl ? q.eq('situacao', 'vencida') : q.gte('vencimento', mes + '-01').lt('vencimento', mesSeguinte(mes)); });
   if (mes !== $('msMes').value || fl !== (msFiltro === 'atrasadas')) return;
   if (r.error) { $('msLista').innerHTML = '<div class="vazio">' + esc(traduzErro(r.error)) + '</div>'; return; }
   MS = r.data || []; desenharMensalidades();
@@ -5740,7 +5741,7 @@ async function organizarPastas(){
 /* ---------- prospectos ---------- */
 var PR = [], PR_F = 'abertos', PR_Q = '';
 var PR_SIT = { novo: 'Novo', em_conversa: 'Em conversa', agendou_nivelamento: 'Agendou nivelamento', fez_nivelamento: 'Fez nivelamento', nao_responde: 'Não responde', perdido: 'Sem interesse agora', virou_aluno: 'Virou aluno' }, PR_COR = { novo: 'aberta', em_conversa: 'aberta', agendou_nivelamento: 'incerta', fez_nivelamento: 'incerta', nao_responde: 'vencida', perdido: 'vencida', virou_aluno: 'paga' };
-var PR_ORI = [['whatsapp', 'WhatsApp'], ['instagram', 'Instagram'], ['google', 'Google'], ['indicacao', 'Indicação'], ['passou_na_escola', 'Passou na porta'], ['cafeteria', 'Cafeteria'], ['evento', 'Evento'], ['site', 'Site'], ['ex_aluno', 'Ex-aluno'], ['outro', 'Outro']], PR_INT = [['trabalho', 'Trabalho'], ['viagem', 'Viagem'], ['estudos', 'Escola ou faculdade'], ['intercambio', 'Intercâmbio'], ['hobby', 'Pessoal'], ['conversacao', 'Conversação'], ['outro', 'Outro']], CANAIS = [['whatsapp', 'WhatsApp'], ['ligacao', 'Ligação'], ['presencial', 'Presencial'], ['email', 'E-mail'], ['instagram', 'Instagram'], ['outro', 'Outro']];
+var PR_ORI = [['whatsapp', 'WhatsApp'], ['instagram', 'Instagram'], ['google', 'Google'], ['indicacao', 'Indicação'], ['passou_na_escola', 'Passou na porta'], ['cafeteria', 'Cafeteria'], ['evento', 'Evento'], ['site', 'Site'], ['ex_aluno', 'Ex-aluno'], ['outro', 'Outro']], PR_INT = [['trabalho', 'Trabalho'], ['viagem', 'Viagem'], ['estudos', 'Escola ou faculdade'], ['intercambio', 'Intercâmbio'], ['hobby', 'Pessoal'], ['conversacao', 'Conversação'], ['outro', 'Outro']], PR_CANAIS = [['whatsapp', 'WhatsApp'], ['ligacao', 'Ligação'], ['presencial', 'Presencial'], ['email', 'E-mail'], ['instagram', 'Instagram'], ['outro', 'Outro']];
 function rotDe(l, k){ var x = l.find(function(o){ return o[0] === k; }); return x ? x[1] : k || ''; }
 function area(id, rot, val, ph){ return '<div class="campo g"><label for="' + id + '">' + rot + '</label><textarea id="' + id + '" maxlength="1000" placeholder="' + (ph || '') + '">' + esc(val || '') + '</textarea></div>'; }
 async function carregarProspectos(){ carregando('prCorpo'); var r = await sb.rpc('prospectos_lista'); if (r.error) return erroEm('prCorpo', r.error); PR = r.data; desenharProspectos(); }
@@ -5755,12 +5756,12 @@ function listaProspectos(){
   $('prL').innerHTML = l.length ? l.map(function(p){ var fim = p.situacao === 'virou_aluno', msg = 'Oi, ' + _primeiro(p.nome) + '! Aqui é da Espresso English. Tudo bem? Passando para continuar a nossa conversa sobre as aulas de inglês.';
     return '<div class="tc"><div class="t"><b>' + esc(p.nome) + '</b>' + selo(PR_COR[p.situacao] || 'aberta', PR_SIT[p.situacao]) + '</div><p>' + [p.telefone ? fone(p.telefone) : p.email, rotDe(PR_ORI, p.origem), p.interesse ? rotDe(PR_INT, p.interesse) : '', p.nivelamento ? 'nivelamento ' + p.nivelamento.nivel + ' em ' + dBr(p.nivelamento.data) : p.nivel ? 'nível ' + p.nivel : ''].filter(Boolean).map(esc).join(' · ') + '<br>Desde ' + dBr(p.registrado_em) + (p.ultimo_contato ? ' · último contato em ' + dBr(p.ultimo_contato) : '') + (p.observacoes ? '<br>' + esc(p.observacoes) : '') + '</p>' + (p.retornar_em && !fim ? '<div class="s">' + selo(p.vencido ? 'vencida' : 'incerta', 'retornar em ' + dBr(p.retornar_em)) + '</div>' : '') +
       '<div class="a">' + (fim ? '' : '<button class="btn btn-principal" data-c="' + p.id + '">Registrar conversa</button>' + (p.telefone ? '<a class="btn btn-claro" target="espresso_whats" rel="noopener" href="' + esc(linkWhats(p.telefone, msg)) + '">WhatsApp</a>' : '') + '<button class="btn btn-claro" data-m="' + p.id + '">Mais opções</button>') + (fim && p.aluno_id ? '<a class="link" href="#/aluno/' + p.aluno_id + '">Ficha do aluno</a>' : '') + '</div>' +
-      (p.contatos.length ? '<details class="cm-h"><summary>Conversas (' + p.contatos.length + ')</summary>' + p.contatos.map(function(c){ return '<div>' + esc(c.resumo) + (c.proximo ? '<br>Próximo passo: ' + esc(c.proximo) : '') + '<br><small>' + dBr(c.quando) + ' · ' + esc(rotDe(CANAIS, c.canal)) + (c.quem ? ' · ' + esc(c.quem) : '') + '</small></div>'; }).join('') + '</details>' : '') + '</div>'; }).join('') : '<div class="vazio">' + (PR_Q ? 'Ninguém com esse nome ou telefone.' : PR_F === 'retorno' ? 'Ninguém para retornar hoje.' : 'Nenhum prospecto aqui.') + '</div>';
+      (p.contatos.length ? '<details class="cm-h"><summary>Conversas (' + p.contatos.length + ')</summary>' + p.contatos.map(function(c){ return '<div>' + esc(c.resumo) + (c.proximo ? '<br>Próximo passo: ' + esc(c.proximo) : '') + '<br><small>' + dBr(c.quando) + ' · ' + esc(rotDe(PR_CANAIS, c.canal)) + (c.quem ? ' · ' + esc(c.quem) : '') + '</small></div>'; }).join('') + '</details>' : '') + '</div>'; }).join('') : '<div class="vazio">' + (PR_Q ? 'Ninguém com esse nome ou telefone.' : PR_F === 'retorno' ? 'Ninguém para retornar hoje.' : 'Nenhum prospecto aqui.') + '</div>';
   var cada = function(a, f){ $('prL').querySelectorAll('[data-' + a + ']').forEach(function(b){ b.onclick = function(){ f(PR.find(function(p){ return p.id === Number(b.getAttribute('data-' + a)); })); }; }); }; cada('c', conversaProspecto); cada('m', maisProspecto);
 }
 function conversaProspecto(p){
   var ops = Object.keys(PR_SIT).filter(function(k){ return k !== 'virou_aluno'; }).map(function(k){ return [k, PR_SIT[k]]; });
-  abrirModal('<h3>Conversa com ' + esc(_primeiro(p.nome)) + '</h3><div class="dc-g" style="margin-top:12px">' + sel('ccC', 'Por onde', CANAIS, '', 'whatsapp', false) + sel('ccS', 'Como fica', ops, '', p.situacao === 'novo' ? 'em_conversa' : p.situacao, false) + area('ccR', 'O que foi conversado', '', 'Ex.: pediu para ligar depois do dia 10') + cp('ccP', 'Próximo passo (opcional)', 'maxlength="300"', '', '') + cp('ccD', 'Retornar em', 'type="date" min="' + hojeIso() + '"', '', '') + '</div><div class="fi-ac"><button class="btn btn-principal" id="ccOk">Salvar</button></div>');
+  abrirModal('<h3>Conversa com ' + esc(_primeiro(p.nome)) + '</h3><div class="dc-g" style="margin-top:12px">' + sel('ccC', 'Por onde', PR_CANAIS, '', 'whatsapp', false) + sel('ccS', 'Como fica', ops, '', p.situacao === 'novo' ? 'em_conversa' : p.situacao, false) + area('ccR', 'O que foi conversado', '', 'Ex.: pediu para ligar depois do dia 10') + cp('ccP', 'Próximo passo (opcional)', 'maxlength="300"', '', '') + cp('ccD', 'Retornar em', 'type="date" min="' + hojeIso() + '"', '', '') + '</div><div class="fi-ac"><button class="btn btn-principal" id="ccOk">Salvar</button></div>');
   $('ccOk').onclick = async function(){ this.disabled = true; var z = await sb.rpc('registrar_contato', { p_id: p.id, p_canal: $('ccC').value, p_resumo: $('ccR').value, p_proximo: $('ccP').value, p_situacao: $('ccS').value, p_retorno: $('ccD').value || null }); if (z.error) { if ($('ccOk')) $('ccOk').disabled = false; return toast(traduzErro(z.error), true); } fecharModal(); toast('Conversa registrada.'); carregarProspectos(); };
 }
 function maisProspecto(p){
@@ -5991,13 +5992,13 @@ async function fazerPdf(html, nome, deitado){
 }
 function nomeArq(s){ return semAcento(s).replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, ''); }
 /** guarda um arquivo na pasta certa do Drive. onde: nr1 | freela */
-async function guardarNoDrive(onde, pessoa, blob, nome, extra){ return chamarPonte('betaGuardarArquivo', Object.assign({ onde: onde, pessoa: pessoa, nome: nome, tipoArquivo: blob.type || 'application/pdf', base64: await blobParaBase64(blob) }, extra || {})); }
+async function guardarArquivoNoDrive(onde, pessoa, blob, nome, extra){ return chamarPonte('betaGuardarArquivo', Object.assign({ onde: onde, pessoa: pessoa, nome: nome, tipoArquivo: blob.type || 'application/pdf', base64: await blobParaBase64(blob) }, extra || {})); }
 async function pdfFreela(p, b){
   var rot = b.textContent; b.disabled = true; b.textContent = 'Gerando...'; var ds = FRL.dias.filter(function(d){ return d.freela === p.id; }), m = FR_MES, alm = ds.some(function(d){ return Number(d.almoco); }), vhs = {}; ds.forEach(function(d){ if (!d.manual && d.valor_hora) vhs[d.valor_hora] = 1; }); vhs = Object.keys(vhs);
   var html = docTopo('COMPROVANTE DE DIAS TRABALHADOS', mesLongo(m).replace(/^./, function(c){ return c.toUpperCase(); }) + ' · emitido em ' + dBr(hojeIso())) + '<div class="rc-ref"><div class="larga"><span>Prestador(a)</span><b>' + esc(p.nome) + '</b></div><div><span>Dias trabalhados</span><b>' + ds.length + '</b></div><div><span>Horas pagas</span><b>' + hs(p.horas) + '</b></div><div><span>Total a receber</span><b>' + rs(p.valor) + '</b></div></div>' +
     '<table class="rc-tab"><thead><tr><th>DATA</th><th>HORÁRIO</th><th>HORAS PAGAS</th><th>O QUE FOI FEITO</th><th class="v">VALOR</th></tr></thead><tbody>' + ds.map(function(d){ return '<tr><td style="white-space:nowrap">' + dBr(d.dia) + '<span>' + FR_SEM[new Date(d.dia + 'T12:00:00').getDay()] + '</span></td><td style="white-space:nowrap">' + (d.entrada ? d.entrada + ' às ' + d.saida : '') + '</td><td>' + (Number(d.horas) ? hs(d.horas) : '') + (Number(d.almoco) ? '<span>' + hs(d.no_local) + ' menos 1h de almoço</span>' : '') + '</td><td>' + esc((d.obs || '').replace(/📌\s*/g, '• ')) + '</td><td class="v">' + rs(d.valor) + '</td></tr>'; }).join('') + '</tbody><tfoot><tr><td colspan="4">TOTAL</td><td class="v">' + rs(p.valor) + '</td></tr></tfoot></table>' +
     '<p>Valor total de <b>' + rs(p.valor) + '</b> (' + esc(p.extenso) + '), referente aos dias discriminados acima' + (vhs.length === 1 ? ', calculado a ' + rs(vhs[0]) + ' por hora trabalhada' : '') + '.' + (alm ? ' O intervalo de almoço não é remunerado e por isso aparece descontado.' : '') + '</p><p style="text-align:right;margin-top:14px">Sorocaba, ' + nrData() + '.</p>' + docAss([[p.nome, 'Prestador(a) de serviço'], ESCOLA_ASS]) + docPe();
-  try { var nome = 'Comprovante_' + nomeArq(p.nome) + '_' + m + '.pdf', blob = await fazerPdf(html, nome); baixarBlob(blob, nome); toast('Comprovante baixado. Guardando no Drive...'); var r = await guardarNoDrive('freela', p.nome, blob, nome); toast(r.sucesso ? 'Comprovante baixado e guardado no Drive, em Freelancers.' : 'Baixado, mas não guardei no Drive. ' + r.erro, !r.sucesso); } catch (e) { toast('Falha ao gerar o PDF.', true); }
+  try { var nome = 'Comprovante_' + nomeArq(p.nome) + '_' + m + '.pdf', blob = await fazerPdf(html, nome); baixarBlob(blob, nome); toast('Comprovante baixado. Guardando no Drive...'); var r = await guardarArquivoNoDrive('freela', p.nome, blob, nome); toast(r.sucesso ? 'Comprovante baixado e guardado no Drive, em Freelancers.' : 'Baixado, mas não guardei no Drive. ' + r.erro, !r.sucesso); } catch (e) { toast('Falha ao gerar o PDF.', true); }
   b.disabled = false; b.textContent = rot;
 }
 
@@ -6133,7 +6134,7 @@ async function nrAta(t, ass, b, guardar){
   if (b) b.disabled = true; var pr = t.participantes.filter(function(p){ return p.presente !== false; }), tem = Object.keys(ass).length, dur = ''; if (t.ini && t.fim) { var m = frConta(t.ini, t.fim, false, 0, 1).local; dur = hs(m); }
   var html = docTopo('ATA DE TREINAMENTO', 'NR-1 · ' + dBr(t.dia)) + '<div class="rc-ref"><div class="larga"><span>Tema</span><b>' + esc(t.tema) + '</b></div><div><span>Data</span><b>' + dBr(t.dia) + '</b></div><div><span>Horário</span><b>' + (t.ini ? t.ini + (t.fim ? ' às ' + t.fim : '') : 'não informado') + '</b></div><div><span>Duração</span><b>' + (dur || 'não informada') + '</b></div><div class="larga"><span>Conduzido por</span><b>' + esc(t.por || '') + '</b></div></div>' + (t.pauta ? '<h2>O QUE FOI TRATADO</h2>' + t.pauta.split(/\n+/).map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') : '') +
     '<h2>LISTA DE PRESENÇA</h2><table class="rc-tab"><thead><tr><th style="width:45%">NOME</th><th>ASSINATURA</th></tr></thead><tbody>' + pr.map(function(p){ return '<tr><td><b>' + esc(p.nome) + '</b></td><td style="height:44px">' + (ass[p.nome] ? '<img src="' + ass[p.nome] + '" style="height:40px">' : '') + '</td></tr>'; }).join('') + '</tbody></table><p>Os participantes acima declaram ter recebido as orientações sobre o tema, incluindo os canais disponíveis para relatar situações que afetem a segurança e a saúde no trabalho.</p>' + docAss([[t.por || 'Responsável', 'Conduziu o treinamento']]) + docPe(tem ? 'Assinaturas coletadas na tela na data do registro.' : '');
-  try { var nome = 'Ata_Treinamento_' + t.dia + '_' + nomeArq(t.tema).slice(0, 40) + '.pdf', blob = await fazerPdf(html, nome); baixarBlob(blob, nome); if (guardar) { var r = await guardarNoDrive('nr1', 'Treinamentos', blob, nome, { tipo: 'Ata de treinamento' + (tem ? ' assinada' : ''), referencia: t.tema + ', ' + dBr(t.dia) }); toast(r.sucesso ? 'Ata baixada e guardada no Drive.' : 'Ata baixada, mas não guardei no Drive. ' + r.erro, !r.sucesso); } else toast('Ata baixada.'); } catch (e) { toast('Falha ao gerar a ata.', true); } if (b) b.disabled = false;
+  try { var nome = 'Ata_Treinamento_' + t.dia + '_' + nomeArq(t.tema).slice(0, 40) + '.pdf', blob = await fazerPdf(html, nome); baixarBlob(blob, nome); if (guardar) { var r = await guardarArquivoNoDrive('nr1', 'Treinamentos', blob, nome, { tipo: 'Ata de treinamento' + (tem ? ' assinada' : ''), referencia: t.tema + ', ' + dBr(t.dia) }); toast(r.sucesso ? 'Ata baixada e guardada no Drive.' : 'Ata baixada, mas não guardei no Drive. ' + r.erro, !r.sucesso); } else toast('Ata baixada.'); } catch (e) { toast('Falha ao gerar a ata.', true); } if (b) b.disabled = false;
 }
 
 /* pessoas: tudo que existe sobre alguem, com o documento assinado */
@@ -6151,7 +6152,7 @@ async function nrPessoa(){
 }
 async function nrSubir(){
   var quem = NR_P; abrirModal('<h3>Documento de ' + esc(quem) + '</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 12px">Vai para a pasta da pessoa no Drive, em NR-1 > Assinados.</p><div class="dc-g">' + sel('nrTd', 'Que documento é', NR_TDOC, 'g', '', false) + cp('nrRf', 'Referência (opcional)', 'placeholder="Ex.: política interna, versão 1"', 'g', '') + '</div><div class="fi-ac"><button class="btn btn-principal" id="nrEs">Escolher PDF ou foto</button></div>');
-  $('nrEs').onclick = function(){ $('nrArq').click(); }; $('nrArq').onchange = async function(){ var f = this.files[0]; this.value = ''; if (!f || !$('nrTd')) return; if (f.size > 15 * 1048576) return toast('O arquivo passa de 15 MB. Se for foto, tire em qualidade menor.', true); var t = $('nrTd').value, b = $('nrEs'); b.disabled = true; b.textContent = 'Guardando...'; var r = await guardarNoDrive('nr1', quem, f, t + ' - ' + quem, { tipo: t, referencia: $('nrRf').value.trim(), tipoArquivo: f.type || (/\.heic$/i.test(f.name) ? 'image/heic' : '') }); if (!r.sucesso) { if ($('nrEs')) { b.disabled = false; b.textContent = 'Escolher PDF ou foto'; } return toast(r.erro, true); } fecharModal(); toast('Documento guardado.'); carregarNr1(); };
+  $('nrEs').onclick = function(){ $('nrArq').click(); }; $('nrArq').onchange = async function(){ var f = this.files[0]; this.value = ''; if (!f || !$('nrTd')) return; if (f.size > 15 * 1048576) return toast('O arquivo passa de 15 MB. Se for foto, tire em qualidade menor.', true); var t = $('nrTd').value, b = $('nrEs'); b.disabled = true; b.textContent = 'Guardando...'; var r = await guardarArquivoNoDrive('nr1', quem, f, t + ' - ' + quem, { tipo: t, referencia: $('nrRf').value.trim(), tipoArquivo: f.type || (/\.heic$/i.test(f.name) ? 'image/heic' : '') }); if (!r.sucesso) { if ($('nrEs')) { b.disabled = false; b.textContent = 'Escolher PDF ou foto'; } return toast(r.erro, true); } fecharModal(); toast('Documento guardado.'); carregarNr1(); };
 }
 async function nrRelatorio(d, b){
   b.disabled = true; var u = d.conversas[0] || {}, html = docTopo('RELATÓRIO NR-1', 'Histórico individual · emitido em ' + dBr(hojeIso())) + '<div class="rc-ref"><div class="larga"><span>Colaborador(a)</span><b>' + esc(d.nome) + '</b></div><div><span>Função</span><b>' + esc(u.funcao || 'não informada') + '</b></div><div><span>Vínculo</span><b>' + esc(u.vinculo || 'não informado') + '</b></div><div><span>Conversas</span><b>' + d.conversas.length + '</b></div></div>' +
