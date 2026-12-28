@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#5A7568">
-<meta name="app-versao" content="6.0.0-beta.20">
+<meta name="app-versao" content="6.0.0-beta.21">
 <title>AttendancePlus · Espresso English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
@@ -537,7 +537,7 @@ div.turma-card{cursor:pointer}
 .lt-s::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}.lt-s[aria-expanded=false]::after{transform:rotate(-45deg);margin-top:0}
 .lt-pe{margin:14px 12px 0;padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.2);font-size:12px;color:rgba(255,255,255,.8)}
 .tema{display:flex;gap:4px;background:rgba(0,0,0,.18);border-radius:10px;padding:4px;margin:6px 0 10px}.tema button{flex:1;min-height:36px;border:0;border-radius:7px;background:none;color:#fff;font:inherit;font-size:12.5px;cursor:pointer}.tema button[aria-pressed=true]{background:#fff;color:#33453C;font-weight:600}
-@media (min-width:1100px){#telaApp{padding-left:236px}#lateral{width:236px;transform:none;visibility:visible;transition:none}#latFundo,.btn-menu,.lt-topo button,#telaApp .voltar-inicio{display:none!important}.lt-i{min-height:36px;font-size:13.5px}.so-cel{display:none!important}}
+@media (min-width:1100px){#telaApp{padding-left:236px}#lateral{width:236px;transform:none;visibility:visible;transition:none}#latFundo,.btn-menu,.lt-topo button{display:none!important}.lt-i{min-height:36px;font-size:13.5px}.so-cel{display:none!important}}
 .btn-menu:focus-visible,.lt-i:focus-visible,.lt-s:focus-visible,.tema button:focus-visible{outline:2px solid #EBAF9F;outline-offset:1px}
 .at-tt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px}.at-tt h2{font-size:16px;margin:0}.at-tt .link{font-size:14px;min-height:44px}
 #menuCards .card-f{min-height:84px}
@@ -549,10 +549,17 @@ div.turma-card{cursor:pointer}
 .pg-qual{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.pg-qual select{flex:1 1 220px;height:46px;border:1px solid var(--l-CFCBC2);border-radius:10px;padding:0 10px;font-size:16px;background:var(--branco)}.pg-qual .btn{width:auto}
 
 /* ===== 6.0.0-beta.20: temas. Os PDFs (raPalco, html2pdf) ficam sempre claros ===== */
-:root,#raPalco,.html2pdf__overlay,.html2pdf__container{--t-8A6A12:#8A6A12;--t-8A3B2D:#8A3B2D;--b-2B2E2C:#2B2E2C;--b-33453C:#33453C;--b-3F7A56:#3F7A56;--b-4C6559:#4C6559;--b-5A7568:#5A7568;--b-B8452F:#B8452F;--b-C1503D:#C1503D;--b-C79A2B:#C79A2B;--b-D6EDDF:#D6EDDF;--b-D9A93B:#D9A93B;--b-DCE8F4:#DCE8F4;--b-E3ECF3:#E3ECF3;--b-E6EFF8:#E6EFF8;--b-E8F1EA:#E8F1EA;--b-E9E9E4:#E9E9E4;--b-E9F2EC:#E9F2EC;--b-EDEBE4:#EDEBE4;--b-EEF0EC:#EEF0EC;--b-EEF0F2:#EEF0F2;--b-EEF2F0:#EEF2F0;--b-EEF3F0:#EEF3F0;--b-F0F8F3:#F0F8F3;--b-F1E8F3:#F1E8F3;--b-F1F1ED:#F1F1ED;--b-F1F6FB:#F1F6FB;--b-F4F8F5:#F4F8F5;--b-F5F4F0:#F5F4F0;--b-F7FAF8:#F7FAF8;--b-F8FAF8:#F8FAF8;--b-FADFD8:#FADFD8;--b-FAF9F6:#FAF9F6;--b-FAFAF8:#FAFAF8;--b-FBE3CB:#FBE3CB;--b-FBEAE6:#FBEAE6;--b-FBEDC4:#FBEDC4;--b-FBF0D8:#FBF0D8;--b-FBF6E6:#FBF6E6;--b-FBFAF7:#FBFAF7;--b-FCEFEA:#FCEFEA;--b-FDF2EF:#FDF2EF;--b-FFF3D6:#FFF3D6;--b-FFF6EE:#FFF6EE;--b-FFF7E0:#FFF7E0;--b-FFF8E8:#FFF8E8;--b-FFFAEC:#FFFAEC;--b-FFFFFF:#FFFFFF;--l-3F7A56:#3F7A56;--l-BFD6C7:#BFD6C7;--l-C1503D:#C1503D;--l-C6DCCB:#C6DCCB;--l-C79A2B:#C79A2B;--l-C9D5CE:#C9D5CE;--l-CBE5D5:#CBE5D5;--l-CCDDEE:#CCDDEE;--l-CFCBC2:#CFCBC2;--l-D3DED7:#D3DED7;--l-D6D2C9:#D6D2C9;--l-E0EAE3:#E0EAE3;--l-E4E1DA:#E4E1DA;--l-EAD9A6:#EAD9A6;--l-F0C6BB:#F0C6BB;--l-F0DCA0:#F0DCA0;--l-F0DFAE:#F0DFAE;--l-F0EEE8:#F0EEE8;--l-F1C7BD:#F1C7BD;--l-F3D2C9:#F3D2C9;--l-F3DAC0:#F3DAC0;--t-1F6B47:#1F6B47;--t-2B5C96:#2B5C96;--t-2D4E66:#2D4E66;--t-2F5E41:#2F5E41;--t-3E5A4B:#3E5A4B;--t-4A4F4C:#4A4F4C;--t-4B5551:#4B5551;--t-4C5661:#4C5661;--t-50555B:#50555B;--t-55606B:#55606B;--t-5B605D:#5B605D;--t-5E2F66:#5E2F66;--t-5F6461:#5F6461;--t-6B5310:#6B5310;--t-6B6F6C:#6B6F6C;--t-7A5B0E:#7A5B0E;--t-8A6410:#8A6410;--t-8A6D1A:#8A6D1A;--t-8E3A2C:#8E3A2C;--t-9A4E12:#9A4E12;--t-A8402E:#A8402E;--t-verde-escuro:#5A7568;--t-erro:#C1503D;--t-ok:#3F7A56;--t-salmao:#DB776B;--l-verde:#5A7568}
+:root,#raPalco,.html2pdf__overlay,.html2pdf__container{--t-8A3B2D:#8A3B2D;--t-8A6A12:#8A6A12;--b-2B2E2C:#2B2E2C;--b-33453C:#33453C;--b-3F7A56:#3F7A56;--b-4C6559:#4C6559;--b-5A7568:#5A7568;--b-B8452F:#B8452F;--b-C1503D:#C1503D;--b-C79A2B:#C79A2B;--b-D6EDDF:#D6EDDF;--b-D9A93B:#D9A93B;--b-DCE8F4:#DCE8F4;--b-E3ECF3:#E3ECF3;--b-E6EFF8:#E6EFF8;--b-E8F1EA:#E8F1EA;--b-E9E9E4:#E9E9E4;--b-E9F2EC:#E9F2EC;--b-EDEBE4:#EDEBE4;--b-EEF0EC:#EEF0EC;--b-EEF0F2:#EEF0F2;--b-EEF2F0:#EEF2F0;--b-EEF3F0:#EEF3F0;--b-F0F8F3:#F0F8F3;--b-F1E8F3:#F1E8F3;--b-F1F1ED:#F1F1ED;--b-F1F6FB:#F1F6FB;--b-F4F8F5:#F4F8F5;--b-F5F4F0:#F5F4F0;--b-F7FAF8:#F7FAF8;--b-F8FAF8:#F8FAF8;--b-FADFD8:#FADFD8;--b-FAF9F6:#FAF9F6;--b-FAFAF8:#FAFAF8;--b-FBE3CB:#FBE3CB;--b-FBEAE6:#FBEAE6;--b-FBEDC4:#FBEDC4;--b-FBF0D8:#FBF0D8;--b-FBF6E6:#FBF6E6;--b-FBFAF7:#FBFAF7;--b-FCEFEA:#FCEFEA;--b-FDF2EF:#FDF2EF;--b-FFF3D6:#FFF3D6;--b-FFF6EE:#FFF6EE;--b-FFF7E0:#FFF7E0;--b-FFF8E8:#FFF8E8;--b-FFFAEC:#FFFAEC;--b-FFFFFF:#FFFFFF;--l-3F7A56:#3F7A56;--l-BFD6C7:#BFD6C7;--l-C1503D:#C1503D;--l-C6DCCB:#C6DCCB;--l-C79A2B:#C79A2B;--l-C9D5CE:#C9D5CE;--l-CBE5D5:#CBE5D5;--l-CCDDEE:#CCDDEE;--l-CFCBC2:#CFCBC2;--l-D3DED7:#D3DED7;--l-D6D2C9:#D6D2C9;--l-E0EAE3:#E0EAE3;--l-E4E1DA:#E4E1DA;--l-EAD9A6:#EAD9A6;--l-F0C6BB:#F0C6BB;--l-F0DCA0:#F0DCA0;--l-F0DFAE:#F0DFAE;--l-F0EEE8:#F0EEE8;--l-F1C7BD:#F1C7BD;--l-F3D2C9:#F3D2C9;--l-F3DAC0:#F3DAC0;--t-1F6B47:#1F6B47;--t-2B5C96:#2B5C96;--t-2D4E66:#2D4E66;--t-2F5E41:#2F5E41;--t-3E5A4B:#3E5A4B;--t-4A4F4C:#4A4F4C;--t-4B5551:#4B5551;--t-4C5661:#4C5661;--t-50555B:#50555B;--t-55606B:#55606B;--t-5B605D:#5B605D;--t-5E2F66:#5E2F66;--t-5F6461:#5F6461;--t-6B5310:#6B5310;--t-6B6F6C:#6B6F6C;--t-7A5B0E:#7A5B0E;--t-8A6410:#8A6410;--t-8A6D1A:#8A6D1A;--t-8E3A2C:#8E3A2C;--t-9A4E12:#9A4E12;--t-A8402E:#A8402E;--t-verde-escuro:#5A7568;--t-erro:#C1503D;--t-ok:#3F7A56;--t-salmao:#DB776B;--l-verde:#5A7568}
 #raPalco,.html2pdf__container{--verde-escuro:#5A7568;--verde-claro:#6F8F79;--azul-claro:#BECCCF;--salmao:#DB776B;--salmao-claro:#EBAF9F;--perola:#F5F4F0;--branco:#FFFFFF;--carvao:#2B2E2C;--cinza:#6B6F6C;--linha:#E4E1DA;--erro:#C1503D;--ok:#3F7A56;color:#2B2E2C;color-scheme:light}
-html[data-tema=escuro]{color-scheme:dark;--t-8A6A12:#D7BA78;--t-8A3B2D:#FAB0A1;--verde-escuro:#4F6A5D;--verde-claro:#6F8F79;--azul-claro:#3B484C;--perola:#161A18;--branco:#212725;--carvao:#ECEFEC;--cinza:#A9B0AB;--linha:#37403B;--erro:#C1503D;--ok:#4E8B66;--sombra:0 1px 2px rgba(0,0,0,.4);--t-verde-escuro:#A3CBB5;--t-erro:#F29A88;--t-ok:#8CCBA3;--t-salmao:#F0A093;--l-verde:#7FA08F;--b-2B2E2C:#2C2F2D;--b-33453C:#21322A;--b-3F7A56:#3F7A56;--b-4C6559:#4C6559;--b-5A7568:#5A7568;--b-B8452F:#B8452F;--b-C1503D:#C1503D;--b-C79A2B:#C79A2B;--b-D6EDDF:#182F22;--b-D9A93B:#D9A93B;--b-DCE8F4:#1F2A36;--b-E3ECF3:#202931;--b-E6EFF8:#1F2831;--b-E8F1EA:#202A23;--b-E9E9E4:#292923;--b-E9F2EC:#202A23;--b-EDEBE4:#2A2820;--b-EEF0EC:#252823;--b-EEF0F2:#24272A;--b-EEF2F0:#222825;--b-EEF3F0:#222824;--b-F0F8F3:#1F2822;--b-F1E8F3:#2D242F;--b-F1F1ED:#272721;--b-F1F6FB:#20262C;--b-F4F8F5:#212623;--b-F5F4F0:#272620;--b-F7FAF8:#212623;--b-F8FAF8:#222522;--b-FADFD8:#3A221C;--b-FAF9F6:#262420;--b-FAFAF8:#242421;--b-FBE3CB:#38240E;--b-FBEAE6:#32231F;--b-FBEDC4:#2F260A;--b-FBF0D8:#2F250D;--b-FBF6E6:#2A2515;--b-FBFAF7:#212725;--b-FCEFEA:#2F231E;--b-FDF2EF:#2D221F;--b-FFF3D6:#2F2408;--b-FFF6EE:#2C231B;--b-FFF7E0:#2C240D;--b-FFF8E8:#2A2414;--b-FFFAEC:#212725;--b-FFFFFF:#212725;--l-3F7A56:#57926D;--l-BFD6C7:#394D41;--l-C1503D:#DD6955;--l-C6DCCB:#3A4D3F;--l-C79A2B:#C49726;--l-C9D5CE:#404A45;--l-CBE5D5:#384E41;--l-CCDDEE:#3B4957;--l-CFCBC2:#4B4740;--l-D3DED7:#414A45;--l-D6D2C9:#4B4740;--l-E0EAE3:#424A44;--l-E4E1DA:#4A4742;--l-EAD9A6:#4F472E;--l-F0C6BB:#5B4039;--l-F0DCA0:#4F472E;--l-F0DFAE:#50472E;--l-F0EEE8:#494843;--l-F1C7BD:#5B403A;--l-F3D2C9:#5B4039;--l-F3DAC0:#564430;--t-1F6B47:#90D6AE;--t-2B5C96:#9BC7FD;--t-2D4E66:#A9CEEB;--t-2F5E41:#A2D5B2;--t-3E5A4B:#B0CFBD;--t-4A4F4C:#C4CAC6;--t-4B5551:#BEC9C5;--t-4C5661:#BBC7D4;--t-50555B:#C0C6CD;--t-55606B:#B8C4D1;--t-5B605D:#BEC4C0;--t-5E2F66:#E7B8EE;--t-5F6461:#BDC3BF;--t-6B5310:#DDC284;--t-6B6F6C:#BABFBB;--t-7A5B0E:#DDBD7D;--t-8A6410:#DCB97A;--t-8A6D1A:#D5BA78;--t-8E3A2C:#F9AFA0;--t-9A4E12:#EFB08A;--t-A8402E:#F4AB9C}
+html[data-tema=escuro]{color-scheme:dark;--t-8A3B2D:#FAB0A1;--t-8A6A12:#D7BA78;--verde-escuro:#4F6A5D;--verde-claro:#6F8F79;--azul-claro:#3B484C;--perola:#161A18;--branco:#212725;--carvao:#ECEFEC;--cinza:#A9B0AB;--linha:#37403B;--erro:#C1503D;--ok:#4E8B66;--sombra:0 1px 2px rgba(0,0,0,.4);--t-verde-escuro:#A3CBB5;--t-erro:#F29A88;--t-ok:#8CCBA3;--t-salmao:#F0A093;--l-verde:#7FA08F;--b-2B2E2C:#2C2F2D;--b-33453C:#21322A;--b-3F7A56:#3F7A56;--b-4C6559:#4C6559;--b-5A7568:#5A7568;--b-B8452F:#B8452F;--b-C1503D:#C1503D;--b-C79A2B:#C79A2B;--b-D6EDDF:#182F22;--b-D9A93B:#D9A93B;--b-DCE8F4:#1F2A36;--b-E3ECF3:#202931;--b-E6EFF8:#1F2831;--b-E8F1EA:#202A23;--b-E9E9E4:#292923;--b-E9F2EC:#202A23;--b-EDEBE4:#2A2820;--b-EEF0EC:#252823;--b-EEF0F2:#24272A;--b-EEF2F0:#222825;--b-EEF3F0:#222824;--b-F0F8F3:#1F2822;--b-F1E8F3:#2D242F;--b-F1F1ED:#272721;--b-F1F6FB:#20262C;--b-F4F8F5:#212623;--b-F5F4F0:#272620;--b-F7FAF8:#212623;--b-F8FAF8:#222522;--b-FADFD8:#3A221C;--b-FAF9F6:#262420;--b-FAFAF8:#242421;--b-FBE3CB:#38240E;--b-FBEAE6:#32231F;--b-FBEDC4:#2F260A;--b-FBF0D8:#2F250D;--b-FBF6E6:#2A2515;--b-FBFAF7:#212725;--b-FCEFEA:#2F231E;--b-FDF2EF:#2D221F;--b-FFF3D6:#2F2408;--b-FFF6EE:#2C231B;--b-FFF7E0:#2C240D;--b-FFF8E8:#2A2414;--b-FFFAEC:#212725;--b-FFFFFF:#212725;--l-3F7A56:#57926D;--l-BFD6C7:#394D41;--l-C1503D:#DD6955;--l-C6DCCB:#3A4D3F;--l-C79A2B:#C49726;--l-C9D5CE:#404A45;--l-CBE5D5:#384E41;--l-CCDDEE:#3B4957;--l-CFCBC2:#4B4740;--l-D3DED7:#414A45;--l-D6D2C9:#4B4740;--l-E0EAE3:#424A44;--l-E4E1DA:#4A4742;--l-EAD9A6:#4F472E;--l-F0C6BB:#5B4039;--l-F0DCA0:#4F472E;--l-F0DFAE:#50472E;--l-F0EEE8:#494843;--l-F1C7BD:#5B403A;--l-F3D2C9:#5B4039;--l-F3DAC0:#564430;--t-1F6B47:#90D6AE;--t-2B5C96:#9BC7FD;--t-2D4E66:#A9CEEB;--t-2F5E41:#A2D5B2;--t-3E5A4B:#B0CFBD;--t-4A4F4C:#C4CAC6;--t-4B5551:#BEC9C5;--t-4C5661:#BBC7D4;--t-50555B:#C0C6CD;--t-55606B:#B8C4D1;--t-5B605D:#BEC4C0;--t-5E2F66:#E7B8EE;--t-5F6461:#BDC3BF;--t-6B5310:#DDC284;--t-6B6F6C:#BABFBB;--t-7A5B0E:#DDBD7D;--t-8A6410:#DCB97A;--t-8A6D1A:#D5BA78;--t-8E3A2C:#F9AFA0;--t-9A4E12:#EFB08A;--t-A8402E:#F4AB9C}
 :where(html[data-tema=escuro]) input,:where(html[data-tema=escuro]) select,:where(html[data-tema=escuro]) textarea{background-color:#1A1F1D;color:var(--carvao)}html[data-tema=escuro] .btn-claro{background:#2A312E}html[data-tema=escuro] #lateral{background:#2C3A33}html[data-tema=escuro] .topo{background:#33453C}html[data-tema=escuro] .toast{background:#ECEFEC;color:#1B1F1D}html[data-tema=escuro] .toast.erro{background:#A8402E;color:#fff}
+/* ===== 6.0.0-beta.21: voltar, configuracoes, envio de documentos ===== */
+.barra-volta{display:flex;gap:4px;align-items:center;margin:-6px 0 8px max(0px,calc((100% - 1100px) / 2))}.barra-volta.largo{margin-left:max(0px,calc((100% - 1320px) / 2))}
+.barra-volta button{min-height:44px;border:0;background:none;color:var(--t-verde-escuro);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0 12px 0 0}.barra-volta #btInicio{font-weight:500;padding:0 12px;border-left:1px solid var(--linha);min-height:28px}
+#painelPrefs{max-width:760px}.pf{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:12px}.pf h3{margin:0 0 4px;font-size:16px}.pf>p{margin:0 0 10px;font-size:14px;color:var(--cinza);line-height:1.5}
+.pf-o{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer;border-top:1px solid var(--linha)}.pf-o input{width:20px;height:20px;margin:2px 0 0;flex:0 0 20px}.pf-o b{display:block;font-size:15px;font-weight:600}.pf-o span span{font-size:13.5px;color:var(--cinza);line-height:1.45;display:block}
+.pf .fi-ac{margin-top:10px}.pf-t{display:flex;gap:8px;flex-wrap:wrap}.pf-t button{min-height:44px;padding:0 18px;border:1px solid var(--linha);border-radius:10px;background:var(--branco);font:inherit;font-size:14px;cursor:pointer}.pf-t button[aria-pressed=true]{background:var(--verde-escuro);color:#fff;font-weight:600}
+.selo-t{display:inline-block;background:var(--b-FFF3D6);color:var(--t-7A5B0E);border-radius:6px;font-size:11.5px;font-weight:600;padding:2px 7px;margin-left:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -644,7 +651,7 @@ html[data-tema=escuro]{color-scheme:dark;--t-8A6A12:#D7BA78;--t-8A3B2D:#FAB0A1;-
       <span><b id="avisoTexto">Novo acesso aguardando perfil</b><span>Toque para escolher o perfil</span></span>
     </button>
 
-    <button class="voltar-inicio" id="voltarInicio" hidden>‹ <span id="voltarRotulo">Início</span></button>
+    <div class="barra-volta" id="voltarInicio" hidden><button id="btVolta">‹ Voltar</button><button id="btInicio">Início</button></div>
 
     <!-- 6.0.0-beta.4: inicio com os cartoes do app -->
     <div id="painelInicio" class="painel" hidden>
@@ -800,6 +807,8 @@ html[data-tema=escuro]{color-scheme:dark;--t-8A6A12:#D7BA78;--t-8A3B2D:#FAB0A1;-
       <div id="raResultado" style="margin-top:12px"></div>
     </div>
 
+    <!-- 6.0.0-beta.21: configuracoes de cada um -->
+    <div id="painelPrefs" class="painel" hidden><h2 class="secao" style="margin-top:0">Configurações</h2><div id="pfCorpo"></div></div>
     <!-- 6.0.0-beta.18: Fase 3, bloco 3 -->
     <div id="painelContratos" class="painel" hidden>
       <div class="chips" id="ctChips"><button data-v="novo" class="on">Novo contrato</button><button data-v="achar">Procurar contrato</button></div>
@@ -1181,7 +1190,7 @@ function mostrarEspera(a){
   mostrarTela('telaAguardando');
 }
 $('btnVerificar').addEventListener('click', decidirTela);
-async function sair(){ await sb.auth.signOut(); acesso = null; $('ltNav').innerHTML = ''; APR = null; BASE = null; FT = RL = DS = CT = CT_PRE = DOC_TESTE = null; RN = []; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
+async function sair(){ await sb.auth.signOut(); acesso = null; $('ltNav').innerHTML = ''; APR = null; PREF = {}; NAV = []; DOC_PDF = {}; BASE = null; FT = RL = DS = CT = CT_PRE = DOC_TESTE = null; RN = []; FIN = null; MS = []; LB = null; msAmb = null; fecharModal(); FOTOS = {}; CAPS = {}; if (location.hash) history.replaceState(null, '', location.pathname + location.search); setModo('entrar'); }
 $('btnSairEspera').addEventListener('click', sair);
 $('btnSair').addEventListener('click', sair);
 
@@ -1193,7 +1202,7 @@ async function abrirApp(){
   mostrarTela('telaApp');
   $('boxTodas').hidden = !eGestao();
   if (acesso.perfil === 'socio') $('chkTodas').checked = true;
-  await carregarCaps();
+  await carregarCaps(); await carregarPref();
   if (acesso.perfil === 'admin') carregarAcessos();
   rotear();
 }
@@ -1483,7 +1492,7 @@ function desenharAlunos(){
   var al = t.alunos || [];
   $('folhaAlunos').innerHTML = al.length ? al.map(function(a){
     var m = folhaAtual.marcas[a.id] || {};
-    return '<div class="aluno-linha" data-a="' + a.id + '">' + avatarHtml(a) + '<div class="nm">' + esc(a.nome) +
+    return '<div class="aluno-linha" data-a="' + a.id + '">' + avatarHtml(a) + '<div class="nm">' + esc(a.nome) + (a.teste ? '<span class="selo-t">teste</span>' : '') +
       (m.status === 'F' && m.avisou ? '<small>Avisou (menos de 12h)</small>' : '') +
       (m.status === 'R' ? '<small style="color:var(--t-8A6A12)">Remarcou · tem reposição</small>' : '') + '</div>' +
       '<div class="pfr">' + ['P','F','R'].map(function(s){
@@ -1612,9 +1621,10 @@ var CATALOGO = [
   { id: 'freela', t: 'Check-in de freelancer', d: 'Dias trabalhados e o comprovante em PDF.', g: 'Gestão', cap: 'financeiro', fase: 4, st: 'fila' },
   { id: 'nr1', t: 'NR-1', d: 'Riscos psicossociais e conversas individuais da equipe.', g: 'Gestão', cap: 'nr1', fase: 4, st: 'fila' },
 
-  { id: 'config', t: 'Configurações', d: 'Tempo de sessão, anos das listas e organização dos botões.', g: 'Administração', cap: 'config', fase: 4, st: 'fila' },
+  { id: 'config', t: 'Ajustes da escola', d: 'Tempo de sessão, anos das listas e organização dos botões.', g: 'Administração', cap: 'config', fase: 4, st: 'fila' },
   { id: 'usuarios', t: 'Equipe e acessos', d: 'Libera quem cria conta e define o perfil de cada um.', g: 'Administração', so: 'admin', fase: 1, st: 'pronto', tela: 'equipe' },
   { id: 'senha', t: 'Trocar minha senha', d: 'Define uma senha nova para a sua entrada.', g: 'Minha conta', fase: 1, st: 'pronto', acao: 'trocarSenha' },
+  { id: 'prefs', t: 'Configurações', d: 'Atalhos, o que fazer com os PDFs, pastas do Drive e tema.', g: 'Minha conta', fase: 4, st: 'teste', tela: 'prefs', novo: true },
   { id: 'sugestoes', t: 'Sugestões', d: 'Ideias de melhoria para o sistema e as respostas do Felipe.', g: 'Minha conta', fase: 1, st: 'pronto', tela: 'sugestoes', novo: true },
   { id: 'novidades', t: 'Novidades do app', d: 'O que mudou no sistema novo, versão por versão.', g: 'Minha conta', fase: 1, st: 'pronto', acao: 'verNovidades' },
 
@@ -1646,6 +1656,7 @@ var CATALOGO = [
   { id: 'saude', t: 'Saúde do sistema', d: 'Banco ligado, último backup e números gerais. Substitui o "Testar conexão".', g: 'Recepção', s: 'Gestão', cap: 'admin', fase: 1, st: 'pronto', tela: 'saude' }
 ];
 var NOVIDADES_BETA = [
+  { v: '6.0.0-beta.21', d: '28/12', itens: ['Botão Voltar em todas as telas, um passo de cada vez até o Início.', 'Configurações: atalhos manuais ou automáticos, o que fazer com o PDF e as pastas do Drive.', 'Contratos, adendos, baixas e recibos podem ser enviados pelo WhatsApp e por e-mail.', 'Contrato de teste cria uma ficha de teste, para experimentar o caminho inteiro.', 'Fechamento Teachers: reposição avulsa entra na soma.'] },
   { v: '6.0.0-beta.20', d: '28/12', itens: ['Menu lateral com tudo organizado por assunto, no computador e no celular, e atalhos que cada um escolhe.', 'Busca: acha aluno, turma, contrato e função, aceita erro de digitação e aprende com a equipe.', 'Temas claro, escuro ou igual ao do aparelho.', 'Fechamento Teachers: PDF novo, com as aulas por turma e sem observações da gestão.', 'Contrato sem desconto não fala mais de desconto.'] },
   { v: '6.0.0-beta.19', d: '26/12', itens: ['Turmas: criar, editar, arquivar, incluir aluno, trocar de turma e registrar saída. Mudança de teacher, dia ou horário vale a partir da data escolhida e não mexe nas aulas antigas.'] },
   { v: '6.0.0-beta.18', d: '26/12', itens: ['Contratos, Afastamento, Baixa, Recibo de matrícula e material e Recibo de mensalidade chegaram ao sistema novo, em modo de teste.', 'Renovações: botão que abre o contrato novo já preenchido.', 'Fechamento Teachers: histórico do valor da hora.'] },
@@ -1726,7 +1737,7 @@ function desenharProgresso(){
 async function abrirCartao(id){
   if (id === '__recepcao') return irPara('recepcao');
   var c = CATALOGO.find(function(x){ return x.id === id; }); if (!c) return;
-  var i = infoCartao(c);
+  var i = infoCartao(c); contarUso(i.id);
   if (i.tela) return irPara(i.tela);
   if (i.acao === 'trocarSenha') return trocarSenha();
   if (i.acao === 'verNovidades') return verNovidades();
@@ -1741,12 +1752,12 @@ var PAINEIS = { inicio: 'painelInicio', recepcao: 'painelInicio', presenca: 'pai
                 alunos: 'painelAlunos', turmas: 'painelTurmas', niver: 'painelNiver', saude: 'painelSaude',
                 presencaDia: 'painelPresencaDia', reposicoes: 'painelReposicoes', calendario: 'painelCalendario', completar: 'painelCompletar', sugestoes: 'painelSugestoes',
                 conversa: 'painelConversa', faltas: 'painelFaltas', faltasSeguidas: 'painelSeguidas',
-                notas: 'painelNotas', assessment: 'painelAssessment', materiais: 'painelMateriais', relAluno: 'painelRelAluno', dono: 'painelDono', financeiro: 'painelFinanceiro', mensalidades: 'painelMensalidades', fechamento: 'painelFechamento', relAulas: 'painelRelAulas', renovacoes: 'painelRenovacoes', desligar: 'painelDesligar', valores: 'painelValores', contratos: 'painelContratos', afastamento: 'painelAfastamento', baixa: 'painelBaixa', recibo: 'painelRecibo', reciboMens: 'painelReciboMens' };
+                notas: 'painelNotas', assessment: 'painelAssessment', materiais: 'painelMateriais', relAluno: 'painelRelAluno', dono: 'painelDono', financeiro: 'painelFinanceiro', mensalidades: 'painelMensalidades', fechamento: 'painelFechamento', relAulas: 'painelRelAulas', renovacoes: 'painelRenovacoes', desligar: 'painelDesligar', valores: 'painelValores', contratos: 'painelContratos', afastamento: 'painelAfastamento', baixa: 'painelBaixa', recibo: 'painelRecibo', reciboMens: 'painelReciboMens', prefs: 'painelPrefs' };
 var telaAtual = 'inicio';
-function irPara(t){ if (location.hash === '#/' + t) rotear(); else location.hash = '#/' + t; }
+function irPara(t){ if (t === 'recepcao') t = 'inicio'; if (location.hash === '#/' + t) rotear(); else location.hash = '#/' + t; }
 function rotear(){
   if (!acesso || $('telaApp').hidden) return;
-  var partes = location.hash.replace(/^#\/?/, '').split('/');
+  anotarTela(); var partes = location.hash.replace(/^#\/?/, '').split('/');
   if (partes[0] === 'aluno' && partes[1] && podeTela('alunos')) { abrirFicha(Number(partes[1])); return; }
   if (!$('ficha').hidden) $('ficha').hidden = true, document.body.style.overflow = '';
   var t = PAINEIS[partes[0]] && podeTela(partes[0]) ? partes[0] : 'inicio';
@@ -1761,8 +1772,6 @@ function mostrarPainel(t){
   $(PAINEIS[t]).hidden = false;
   $('voltarInicio').hidden = t === 'inicio';
   $('voltarInicio').classList.toggle('largo', ['dono', 'financeiro', 'mensalidades', 'alunos'].indexOf(t) >= 0);
-  $('voltarRotulo').textContent = 'Início';
-  $('voltarInicio').setAttribute('data-vai', 'inicio');
   if (!$('ltNav').firstChild) desenharLateral(); else marcarLateral();
   window.scrollTo(0, 0);
   if (t === 'inicio' || t === 'recepcao') desenharMenu(t);
@@ -1797,8 +1806,8 @@ function mostrarPainel(t){
   else if (t === 'baixa') carregarBaixa();
   else if (t === 'recibo') carregarRecibo();
   else if (t === 'reciboMens') carregarReciboMens();
+  else if (t === 'prefs') carregarPrefs();
 }
-$('voltarInicio').addEventListener('click', function(){ irPara(this.getAttribute('data-vai') || 'inicio'); });
 
 /* ---------- minha conta ---------- */
 async function trocarSenha(){
@@ -1825,7 +1834,7 @@ var BASE = null;   // { alunos, dados{}, vinc[], turmas{}, equipe{}, livros{}, f
 async function carregarBase(forcar){
   if (BASE && !forcar) return BASE;
   var q = await Promise.all([
-    sb.from('alunos').select('id,matricula,nome,situacao,foto_caminho,foto_autorizada_em,foto_autorizada_por').order('nome'),
+    sb.from('alunos').select('id,matricula,nome,situacao,teste,foto_caminho,foto_autorizada_em,foto_autorizada_por').order('nome'),
     sb.from('alunos_dados').select('aluno_id,nascimento,tipo,telefone,email,cpf,rg,responsavel,responsavel_cpf,endereco,cep,cidade,uf,profissao,estado_civil'),
     sb.from('vinculos').select('id,aluno_id,turma_id,inicio,saida,motivo_saida'),
     sb.from('turmas').select('id,codigo,nivel,dias,horario,professor_id,status,capacidade,modalidade,tipo,livro_id,duracao_padrao'),
@@ -1967,7 +1976,7 @@ function desenharFicha(a, contratos, parentes, pres){
   var vincs = BASE.vinc.filter(function(v){ return v.aluno_id === a.id; }).sort(function(x, y){ return String(y.inicio).localeCompare(String(x.inicio)); });
   var h = '';
   h += '<div class="ficha-cabeca"><div class="foto-grande" id="fichaFoto">' + (FOTOS[a.id] ? '<img src="' + esc(FOTOS[a.id]) + '" alt="Foto de ' + esc(a.nome) + '">' : esc(iniciais(a.nome))) + '</div>' +
-       '<div><h2>' + esc(a.nome) + tagsNivel(turmasAtuais(a.id)) + '</h2><p>' + (a.situacao === 'ativo' ? 'Aluno ativo' : 'Saiu da escola') + (id_ != null ? ' · ' + id_ + ' anos' : '') + '</p>' +
+       '<div><h2>' + esc(a.nome) + tagsNivel(turmasAtuais(a.id)) + '</h2><p>' + (a.teste ? 'Ficha de teste' : a.situacao === 'ativo' ? 'Aluno ativo' : 'Saiu da escola') + (id_ != null ? ' · ' + id_ + ' anos' : '') + '</p>' +
        (d.tipo === 'menor' ? '<span class="selo">menor de idade</span>' : '') + '</div></div>';
 
   // foto
@@ -2032,7 +2041,7 @@ function desenharFicha(a, contratos, parentes, pres){
   }
   h += '<p class="nota-rodape">O que você edita aqui fica no sistema novo. Até a virada (07/01) o app de sempre não vê essas mudanças: se mudar algo importante, mude nos dois.</p>';
   $('fichaCorpo').innerHTML = h;
-  fichaFase3(a);
+  fichaFase3(a); fichaTeste(a);
   $('fEditar').addEventListener('click', function(){ editarFicha(a.id, function(){ abrirFicha(a.id); }); });
 
   if ($('fAutSalvar')) $('fAutSalvar').addEventListener('click', async function(){
@@ -2584,7 +2593,8 @@ var CHAVES = {
   faltas: 'frequencia porcentagem assiduidade abaixo faltas',
   freela: 'freelancer freela diaria cafeteria barista',
   nr1: 'nr1 nr-1 assedio saude mental psicossocial',
-  config: 'configuracao configuracoes tempo sessao ajustes',
+  prefs: 'configuracao configuracoes configurar preferencias atalho atalhos tema escuro claro pasta drive downloads pdf salvar',
+  config: 'escola configuracoes tempo sessao ajustes',
   usuarios: 'usuario usuarios acesso acessos liberar conta equipe perfil permissao permissoes login funcionario funcionaria recepcionista pessoa',
   senha: 'senha trocar mudar password',
   novidades: 'novidades versao atualizacao mudou mudanca',
@@ -4905,7 +4915,7 @@ function tabelaAlunos(lista){
   var l = alVis.slice().sort(function(a, b){ var x = alVal(a, alOrd), y = alVal(b, alOrd); if (x == null || x === '') return 1; if (y == null || y === '') return -1; var c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y)); return alDesc ? -c : c; });
   var tot = Math.max(1, Math.ceil(l.length / alTam)); alPag = Math.min(alPag, tot - 1);
   $('alTabela').innerHTML = '<div class="fi-c" style="margin-top:0"><div class="fi-rol"><table class="fi-tab"><thead><tr>' + AL_COL.map(function(c){ return '<th aria-sort="' + (alOrd === c[0] ? (alDesc ? 'descending' : 'ascending') : 'none') + '"><button data-o="' + c[0] + '">' + c[1] + (alOrd === c[0] ? (alDesc ? ' ↓' : ' ↑') : '') + '</button></th>'; }).join('') + '</tr></thead><tbody>' +
-    l.slice(alPag * alTam, (alPag + 1) * alTam).map(function(a){ var d = BASE.dados[a.id] || {}; return '<tr class="cl" data-a="' + a.id + '"><td><button class="al">' + avatarHtml(a) + '<span><b>' + esc(a.nome) + tagsNivel(turmasAtuais(a.id)) + '</b>' + (d.tipo === 'menor' && d.responsavel ? '<small>' + esc(d.responsavel) + '</small>' : '') + '</span></button></td><td>' + (a.matricula || '') + '</td><td style="white-space:nowrap">' + esc(cpfFmt(d.cpf)) + '</td><td style="overflow-wrap:anywhere">' + esc(d.email || '') + '</td><td style="white-space:nowrap">' + esc(fone(d.telefone)) + '</td><td>' + (a.situacao === 'ativo' ? 'ativo' : 'saiu') + '</td></tr>'; }).join('') +
+    l.slice(alPag * alTam, (alPag + 1) * alTam).map(function(a){ var d = BASE.dados[a.id] || {}; return '<tr class="cl" data-a="' + a.id + '"><td><button class="al">' + avatarHtml(a) + '<span><b>' + esc(a.nome) + tagsNivel(turmasAtuais(a.id)) + '</b>' + (d.tipo === 'menor' && d.responsavel ? '<small>' + esc(d.responsavel) + '</small>' : '') + '</span></button></td><td>' + (a.matricula || '') + '</td><td style="white-space:nowrap">' + esc(cpfFmt(d.cpf)) + '</td><td style="overflow-wrap:anywhere">' + esc(d.email || '') + '</td><td style="white-space:nowrap">' + esc(fone(d.telefone)) + '</td><td>' + (a.teste ? '<span class="selo-t" style="margin:0">teste</span>' : a.situacao === 'ativo' ? 'ativo' : 'saiu') + '</td></tr>'; }).join('') +
     '</tbody></table></div><div class="al-pe"><span><select id="alTam" aria-label="Resultados por página">' + [10, 25, 50, 100].map(function(n){ return '<option' + (n === alTam ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select> por página</span><span>' + (eGestao() ? '<button class="btn btn-claro" id="alExp">Exportar para Excel</button> ' : '') + '</span><span><button class="btn btn-claro" id="alAnt"' + (alPag ? '' : ' disabled') + '>Anterior</button> ' + (alPag + 1) + ' de ' + tot + ' <button class="btn btn-claro" id="alProx"' + (alPag < tot - 1 ? '' : ' disabled') + '>Próxima</button></span></div></div>';
   $('alTabela').querySelectorAll('[data-o]').forEach(function(b){ b.onclick = function(){ var o = b.getAttribute('data-o'); alDesc = o === alOrd ? !alDesc : false; alOrd = o; tabelaAlunos(); }; });
   $('alTabela').querySelectorAll('[data-a]').forEach(function(t){ t.onclick = function(){ resumoAluno(Number(t.getAttribute('data-a'))); }; });
@@ -4944,7 +4954,7 @@ function resumoAulas(t, fin){
   return '<div class="s">' + selo('aberta', plural(t.aulas, 'aula', 'aulas')) + (t.conversas ? selo('aberta', plural(t.conversas, 'conversação', 'conversações')) : '') +
     (t.extras ? selo('incerta', t.extras + ' fora do previsto') : '') + (t.faltando ? selo('vencida', t.faltando === 1 ? '1 aula sem lançamento' : t.faltando + ' aulas sem lançamento') : selo('paga', 'tudo lançado')) + '</div>' +
     (t.pendentes.length ? '<p>Falta lançar: ' + t.pendentes.slice(0, 6).map(function(x){ return 'turma ' + x.turma + ' em ' + dBr(x.data).slice(0, 5); }).join(', ') + (t.pendentes.length > 6 ? ' e mais ' + (t.pendentes.length - 6) : '') + '.</p>' : '') +
-    (t.avulsas ? '<p>' + plural(t.avulsas, 'reposição avulsa feita', 'reposições avulsas feitas') + ' no período.' + (fin ? ' Não entra na soma: confira se é para pagar.' : '') + '</p>' : '');
+    (t.avulsas ? '<p>' + plural(t.avulsas, 'reposição avulsa feita', 'reposições avulsas feitas') + ' no período.' + (fin ? (t.reposicoes || []).some(function(x){ return !x.veio; }) ? ' Entram na soma só as que o aluno veio.' : ' Já está na soma.' : '') + '</p>' : '');
 }
 /* detalhe das aulas: no fechamento da para tirar ou incluir as que fogem do previsto */
 function verAulas(t, fin, fechado, depois){
@@ -4955,6 +4965,7 @@ function verAulas(t, fin, fechado, depois){
       (fin ? '<b>' + (x.conta ? hs(x.horas) : '0h') + '</b>' : '') + cont + '</div>'; };
   abrirModal('<h3>Aulas de ' + esc(t.nome) + '</h3>' + (fin && t.extras && !fechado ? '<p style="font-size:14px;color:var(--cinza);margin:4px 0 0">Nas aulas fora do previsto, desmarque o que não deve ser pago.</p>' : '') +
     (t.lista.length ? t.lista.map(item).join('') : '<div class="vazio">Nenhuma aula lançada no período.</div>') +
+    ((t.reposicoes || []).length ? '<h4>Reposições avulsas</h4>' + t.reposicoes.map(function(x){ return '<div class="au-l' + (fin && !x.veio ? ' nao' : '') + '"><div class="m"><b>' + diaCurto(x.data) + '</b> · ' + (x.horario || '') + ' · ' + hs(x.duracao) + '<small>' + (x.veio ? plural(x.alunos, 'aluno', 'alunos') : 'ninguém veio') + '</small></div>' + (fin ? '<b>' + (x.veio ? hs(x.duracao) : '0h') + '</b>' : '') + '</div>'; }).join('') : '') +
     (t.conversacao.length ? '<h4>Conversação</h4>' + t.conversacao.map(function(c){ return '<div class="au-l"><div class="m"><b>' + diaCurto(c.data) + '</b> · ' + hs(c.duracao) + '<small>' + (c.situacao === 'nao_houve' ? 'não teve' : c.alunos ? plural(c.alunos, 'aluno', 'alunos') : 'ninguém veio') + '</small></div>' + (fin ? '<b>' + (c.situacao === 'dada' && c.alunos ? hs(c.duracao) : '0h') + '</b>' : '') + '</div>'; }).join('') : ''));
   document.querySelectorAll('#fiModal [data-au]').forEach(function(c){ c.onchange = async function(){
     c.disabled = true; var r = await sb.rpc('decidir_aula', { p_aula: Number(c.getAttribute('data-au')), p_contar: c.checked }); c.disabled = false;
@@ -4972,18 +4983,19 @@ async function pdfDoTeacher(t, d, fin, btn){
   var dm = function(iso){ return dBr(iso).slice(0, 5); }, SEM = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'], ds = function(iso){ return SEM[new Date(iso + 'T12:00:00').getDay()]; };
   var folgas = (cal.data || []).filter(function(c){ return !c.tem_aula && !c.turmas && (c.ate || c.de) >= d.de; }).map(function(c){ return dm(c.de) + (c.ate && c.ate !== c.de ? ' a ' + dm(c.ate) : '') + ' (' + esc(c.motivo) + ')'; });
   var usa = t.lista.filter(function(x){ return !fin || (x.conta && Number(x.horas) > 0); }), h = function(x){ return Number(fin ? x.horas : x.duracao); }, soma = function(l){ return l.reduce(function(s, x){ return s + h(x); }, 0); };
-  var conv = t.conversacao.filter(function(c){ return c.situacao === 'dada' && (!fin || c.alunos); }), hc = conv.reduce(function(s, c){ return s + Number(c.duracao); }, 0), f = t.fechado || {}, vh = f.valor_hora || d.valor_hora, th = fin ? Number(f.horas != null ? f.horas : t.horas_pagas) : soma(usa) + hc, val = f.valor != null ? f.valor : t.valor;
+  var conv = t.conversacao.filter(function(c){ return c.situacao === 'dada' && (!fin || c.alunos); }), hc = conv.reduce(function(s, c){ return s + Number(c.duracao); }, 0), f = t.fechado || {}, vh = f.valor_hora || d.valor_hora, rp = (t.reposicoes || []).filter(function(x){ return !fin || x.veio; }), hr = rp.reduce(function(s, x){ return s + Number(x.duracao); }, 0), th = fin ? Number(f.horas != null ? f.horas : t.horas_pagas) : soma(usa) + hc + hr, val = f.valor != null ? f.valor : t.valor;
   var chip = function(iso, hr){ return '<span>' + ds(iso) + ' ' + dm(iso) + (hr !== 1 ? ' <b>' + hs(hr) + '</b>' : '') + '</span>'; }, porT = {}; usa.forEach(function(x){ (porT[x.turma] = porT[x.turma] || []).push(x); });
   var grupos = Object.keys(porT).map(function(k){ return porT[k]; }).sort(function(a, b){ return a[0].horario.localeCompare(b[0].horario) || a[0].turma - b[0].turma; });
   var kpi = function(v, r, c){ return '<div><b' + (c ? ' class="v"' : '') + '>' + v + '</b><span>' + r + '</span></div>'; }, lin = function(a, b, c){ return '<tr' + (c ? ' class="t"' : '') + '><td>' + a + '</td><td>' + b + '</td></tr>'; };
   var html = '<div class="doc-pdf fch"><div class="fch-topo"><img src="' + LOGO_LARGA + '"><span>CAFETERIA E ESCOLA DE INGLÊS · CNPJ 34.100.484/0001-62</span></div>' +
     '<h1>' + (fin ? 'Fechamento de aulas' : 'Relatório de aulas') + ' · ' + esc(t.nome) + '</h1><p class="sub">' + (d.mes ? mesLongo(d.de.slice(0, 7)).replace(/^./, function(c){ return c.toUpperCase(); }) + ' · ' : '') + dBr(d.de) + ' a ' + dBr(d.ate) + '</p>' +
-    '<div class="fch-k">' + kpi(usa.length + conv.length, 'AULAS DADAS') + kpi(hs(th), 'HORAS') + (fin ? kpi(rs(vh), 'VALOR DA HORA') + kpi(rs(val), 'A PAGAR', 1) : kpi(t.faltando, 'SEM LANÇAMENTO')) + '</div>' +
+    '<div class="fch-k">' + kpi(usa.length + conv.length + rp.length, 'AULAS DADAS') + kpi(hs(th), 'HORAS') + (fin ? kpi(rs(vh), 'VALOR DA HORA') + kpi(rs(val), 'A PAGAR', 1) : kpi(t.faltando, 'SEM LANÇAMENTO')) + '</div>' +
     '<h2>AULAS POR TURMA</h2>' + (grupos.length ? grupos.map(function(g){ return '<div class="fch-t"><p><b>' + g[0].turma + '</b> · ' + esc(g[0].nivel || '') + ' · ' + g[0].horario.replace(':', 'h') + ' <i>|</i> ' + plural(g.length, 'aula', 'aulas') + ' · <b>' + hs(soma(g)) + '</b></p><div>' + g.map(function(x){ return chip(x.data, h(x)); }).join('') + '</div></div>'; }).join('') : '<p class="sub">Nenhuma aula no período.</p>') +
     (conv.length ? '<div class="fch-t"><p><b>Conversação</b> <i>|</i> ' + plural(conv.length, 'encontro', 'encontros') + ' · <b>' + hs(hc) + '</b></p><div>' + conv.map(function(c){ return chip(c.data, Number(c.duracao)); }).join('') + '</div></div>' : '') +
+    (rp.length ? '<div class="fch-t"><p><b>Reposições</b> <i>|</i> ' + plural(rp.length, 'aula', 'aulas') + ' · <b>' + hs(hr) + '</b></p><div>' + rp.map(function(x){ return chip(x.data, Number(x.duracao)); }).join('') + '</div></div>' : '') +
     (!fin && t.pendentes.length ? '<h2>AULAS SEM LANÇAMENTO</h2><p class="sub">' + t.pendentes.map(function(x){ return dm(x.data) + ', turma ' + x.turma; }).join(' · ') + '</p>' : '') +
     (folgas.length ? '<h2>DIAS SEM AULA NO PERÍODO</h2><p class="sub">' + folgas.join(' · ') + '</p>' : '') +
-    '<div class="fch-f"><h2>' + (fin ? 'FECHAMENTO' : 'RESUMO') + '</h2><table>' + lin('Aulas das turmas', usa.length + ' · ' + hs(soma(usa))) + (conv.length ? lin('Conversação', conv.length + ' · ' + hs(hc)) : '') + lin('Total de horas', hs(th), 1) + (fin ? lin('Valor da hora-aula', rs(vh)) + lin('Total a pagar', rs(val), 1) + (f.vencimento ? lin(f.pago_em ? 'Pago em' : 'Data do pagamento', dBr(f.pago_em || f.vencimento)) : '') : '') + '</table>' +
+    '<div class="fch-f"><h2>' + (fin ? 'FECHAMENTO' : 'RESUMO') + '</h2><table>' + lin('Aulas das turmas', usa.length + ' · ' + hs(soma(usa))) + (conv.length ? lin('Conversação', conv.length + ' · ' + hs(hc)) : '') + (rp.length ? lin('Reposições', rp.length + ' · ' + hs(hr)) : '') + lin('Total de horas', hs(th), 1) + (fin ? lin('Valor da hora-aula', rs(vh)) + lin('Total a pagar', rs(val), 1) + (f.vencimento ? lin(f.pago_em ? 'Pago em' : 'Data do pagamento', dBr(f.pago_em || f.vencimento)) : '') : '') + '</table>' +
     (fin ? '<div class="doc-assina"><div class="doc-linha"></div><p>' + esc(t.nome) + '</p></div>' : '') + '<p class="doc-rodape">Gerado pelo AttendancePlus em ' + dBr(hojeIso()) + ', a partir das aulas lançadas no sistema. Espresso English, Sorocaba/SP.</p></div></div>';
   var palco = $('raPalco'), nome = (fin ? 'Fechamento_' : 'Aulas_') + semAcento(t.nome).replace(/\s+/g, '_') + '_' + (d.mes ? d.de.slice(0, 7) : d.de + '_a_' + d.ate) + '.pdf'; palco.innerHTML = html;
   try { await esperarDesenho(); baixarBlob(await html2pdf().set({ margin: [12, 12, 12, 12], filename: nome, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['.fch-t', '.fch-f'] } }).from(palco.firstElementChild).outputPdf('blob'), nome); toast('PDF baixado.'); }
@@ -5147,33 +5159,36 @@ function reciboHtml(d){ var e = esc;
     '<div class="rc-ref"><div><span>Aluno(a)</span><b>' + e(d.aluno) + '</b></div><div><span>Matrícula</span><b>nº ' + e(d.matricula) + '</b></div><div><span>Contrato</span><b>nº ' + e(d.numContrato) + '</b></div>' + (d.periodo ? '<div><span>Período</span><b>' + e(d.periodo) + '</b></div>' : '') + '<div class="larga"><span>Forma de pagamento</span><b>' + e(d.formaTexto) + '</b></div>' + (d.ehMenor ? '<div class="larga aviso">Aluno menor de idade. Recibo emitido em nome do responsável financeiro.</div>' : '') + '</div>' +
     '<p class="rc-fecho">Para clareza e validade, firmamos o presente recibo.</p><p class="rc-data">' + e(d.cidade) + ', ' + e(d.dataExtenso) + '.</p><div class="rc-ass"><div class="rc-linha-ass"></div><b>' + e(d.razao) + '</b><span>CNPJ ' + e(d.cnpj) + '</span></div><p class="rc-pe">' + e(d.carimbo) + '<br>Documento gerado eletronicamente. A autenticidade pode ser conferida junto à secretaria da escola.</p></div>';
 }
-/** Recibo e desenhado aqui e guardado no Drive; os outros o Apps Script monta pelo modelo. */
+/** Recibo e desenhado aqui e guardado no Drive; os outros o Apps Script monta pelo modelo. O PDF fica em DOC_PDF para salvar ou enviar. */
 async function pdfDoDocumento(id){
   var r = await sb.rpc('dados_documento', { p_id: id }); if (r.error) return { erro: traduzErro(r.error) }; var d = r.data;
-  if (d.modelo !== 'recibo') return chamarPonte('betaGerarDocumento', { id: id });
+  if (d.modelo !== 'recibo') { var x = await chamarPonte('betaGerarDocumento', { id: id, comArquivo: true }); if (x.sucesso && x.base64) DOC_PDF[id] = { blob: b64Blob(x.base64), nome: x.nome }; delete x.base64; return x; }
   try { await carregarHtml2pdf(); } catch (e) { return { erro: e.message }; }
   var palco = $('raPalco'), nome = d.nome + '.pdf', blob; palco.innerHTML = reciboHtml(d.campos);
   try { await esperarDesenho(); blob = await html2pdf().set({ margin: [14, 14, 14, 14], filename: nome, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(palco.firstElementChild).outputPdf('blob'); }
   catch (e) { palco.innerHTML = ''; return { erro: 'Falha ao gerar o PDF.' }; }
-  palco.innerHTML = ''; baixarBlob(blob, nome);
-  var g = await chamarPonte('betaGuardarRecibo', { id: id, base64: await blobParaBase64(blob) }); g.baixado = true; return g;
+  palco.innerHTML = ''; DOC_PDF[id] = { blob: blob, nome: nome };
+  return chamarPonte('betaGuardarRecibo', { id: id, base64: await blobParaBase64(blob) });
 }
 /* resultado da emissao: o registro ja esta no banco, o PDF pode ser refeito */
 async function mostrarEmitido(caixa, tipo, doc, extra, depois){
-  var tit = NOME_DOC[tipo] + ' nº ' + numDoc(doc) + ' ' + (tipo === 'baixa' ? 'registrada' : 'registrado');
+  var id = doc.documento, tit = NOME_DOC[tipo] + ' nº ' + numDoc(doc) + ' ' + (tipo === 'baixa' ? 'registrada' : 'registrado'), salvou = false;
   var pinta = function(corpo){ if ($(caixa)) $(caixa).innerHTML = '<div class="dc-ok"><b>' + tit + '</b>' + (extra ? '<p>' + extra + '</p>' : '') + corpo + '</div>'; };
   var tenta = async function(){
-    pinta('<p>Gerando o PDF. Pode levar uns 20 segundos.</p>'); var r = await pdfDoDocumento(doc.documento), sobra = (r.sobrou || []).length ? '<p style="color:var(--t-8A3B2D)">Ficou sem preencher no modelo: ' + esc(r.sobrou.join(', ')) + '. Me avise para corrigir.</p>' : '';
-    pinta((r.sucesso ? (r.baixado ? '<p>PDF baixado e guardado no Drive.</p>' : '') + sobra : '<p style="color:var(--t-8A3B2D)">' + (r.baixado ? 'O PDF foi baixado, mas não foi para o Drive. ' : 'O registro ficou guardado, falta o PDF. ') + esc(r.erro || '') + '</p>') +
-      '<div class="fi-ac">' + (r.sucesso ? '<a class="btn btn-principal" target="_blank" rel="noopener" href="' + esc(r.url) + '">Abrir o PDF</a>' : '<button class="btn btn-principal" id="dcDeNovo">Tentar o PDF de novo</button>') + '<button class="btn btn-claro" id="dcOutro">Fazer outro</button></div>');
-    if ($('dcDeNovo')) $('dcDeNovo').onclick = tenta; if ($('dcOutro')) $('dcOutro').onclick = depois.outro; if (depois.lista) depois.lista(); };
+    pinta('<p>Gerando o PDF. Pode levar uns 20 segundos, e esta tela atualiza sozinha.</p>'); var r = await pdfDoDocumento(id), pc = PREF.pdfPc || 'sempre', tem = !!DOC_PDF[id], sobra = (r.sobrou || []).length ? '<p style="color:var(--t-8A3B2D)">Confira no PDF: ' + esc(r.sobrou.join(', ')) + '. Me avise para corrigir o modelo.</p>' : '';
+    if (tem && pc === 'sempre' && !salvou) { baixarBlob(DOC_PDF[id].blob, DOC_PDF[id].nome); salvou = true; }
+    pinta((r.sucesso ? '<p>' + (salvou ? 'PDF guardado no Drive e salvo em Downloads.' : 'PDF guardado no Drive.' + (tem && pc === 'perguntar' ? ' Quer uma cópia no computador?' : '')) + '</p>' + sobra : '<p style="color:var(--t-8A3B2D)">' + (tem ? 'O PDF foi feito, mas não foi para o Drive. ' : 'O registro ficou guardado, falta o PDF. ') + esc(r.erro || '') + '</p>') +
+      '<div class="fi-ac">' + (r.sucesso ? '<a class="btn btn-principal" target="_blank" rel="noopener" href="' + esc(r.url) + '">Abrir o PDF</a>' : '<button class="btn btn-principal" id="dcDeNovo">Tentar o PDF de novo</button>') + (tem && !salvou ? '<button class="btn btn-claro" id="dcPc">Salvar no computador</button>' : '') + (r.sucesso ? '<button class="btn btn-claro" id="dcWa">Enviar pelo WhatsApp</button><button class="btn btn-claro" id="dcEm">Enviar por e-mail</button>' : '') + '<button class="btn btn-claro" id="dcOutro">Fazer outro</button></div>');
+    var l = function(i, f){ if ($(i)) $(i).onclick = f; }; l('dcDeNovo', tenta); l('dcOutro', depois.outro); l('dcPc', function(){ salvarNoPc(id, pc === 'perguntar'); }); l('dcWa', function(){ enviarDoc(id, 'whatsapp', depois.lista); }); l('dcEm', function(){ enviarDoc(id, 'email', depois.lista); }); if (depois.lista) depois.lista(); };
   window.scrollTo(0, 0); await tenta();
 }
 async function ultimosDocs(id, tipos){
-  var r = await sb.from('documentos').select('id,tipo,numero,teste,importado,aluno,contrato_numero,referencia,link,criado_em').in('tipo', tipos).order('id', { ascending: false }).limit(12); if (r.error || !$(id)) return;
-  $(id).innerHTML = r.data.length ? '<div class="fi-tit">Últimos emitidos</div><div class="dc-b" style="margin-top:0;padding:4px 16px">' + r.data.map(function(d){
-    return '<div class="lb-l"><div class="m"><b>' + esc(d.aluno) + '</b><span>' + NOME_DOC[d.tipo] + ' nº ' + numDoc(d) + (d.referencia ? ' · ' + esc(d.referencia) : '') + ' · ' + dBr(d.criado_em) + '</span></div>' + (/^https:/.test(d.link || '') ? '<a class="link" target="_blank" rel="noopener" href="' + esc(d.link) + '">Abrir PDF</a>' : d.importado ? '' : '<button class="btn btn-claro" data-pdf="' + d.id + '">Gerar PDF</button>') + '</div>'; }).join('') + '</div>' : '';
-  $(id).querySelectorAll('[data-pdf]').forEach(function(b){ b.onclick = async function(){ b.disabled = true; b.textContent = 'Gerando...'; var g = await pdfDoDocumento(Number(b.getAttribute('data-pdf'))); toast(g.sucesso ? 'PDF guardado no Drive.' : g.erro, !g.sucesso); ultimosDocs(id, tipos); }; });
+  var r = await sb.from('documentos').select('id,tipo,numero,teste,importado,aluno,contrato_numero,referencia,link,criado_em,documentos_envios(canal,enviado_em)').in('tipo', tipos).order('id', { ascending: false }).limit(12); if (r.error || !$(id)) return;
+  $(id).innerHTML = r.data.length ? '<div class="fi-tit">Últimos emitidos</div><div class="dc-b" style="margin-top:0;padding:4px 16px">' + r.data.map(function(d){ var ev = (d.documentos_envios || []).slice().sort(function(a, b){ return a.enviado_em < b.enviado_em ? 1 : -1; })[0], ok = /^https:/.test(d.link || '');
+    return '<div class="lb-l"><div class="m"><b>' + esc(d.aluno) + '</b><span>' + NOME_DOC[d.tipo] + ' nº ' + numDoc(d) + (d.referencia ? ' · ' + esc(d.referencia) : '') + ' · ' + dBr(d.criado_em) + (ev ? '<br>' + (ev.canal === 'email' ? 'Enviado por e-mail' : 'Aberto no WhatsApp') + ' em ' + dBr(ev.enviado_em) : '') + '</span></div>' + (ok ? '<a class="link" target="_blank" rel="noopener" href="' + esc(d.link) + '">Abrir PDF</a><button class="btn btn-claro" data-env="' + d.id + '" aria-label="Enviar ou salvar o documento de ' + esc(d.aluno) + '">Enviar</button>' : d.importado ? '' : '<button class="btn btn-claro" data-pdf="' + d.id + '">Gerar PDF</button>') + '</div>'; }).join('') + '</div>' : '';
+  var lista = function(){ ultimosDocs(id, tipos); };
+  $(id).querySelectorAll('[data-pdf]').forEach(function(b){ b.onclick = async function(){ b.disabled = true; b.textContent = 'Gerando...'; var g = await pdfDoDocumento(Number(b.getAttribute('data-pdf'))); toast(g.sucesso ? 'PDF guardado no Drive.' : g.erro, !g.sucesso); lista(); }; });
+  $(id).querySelectorAll('[data-env]').forEach(function(b){ b.onclick = function(){ var i = Number(b.getAttribute('data-env')), d = r.data.find(function(x){ return x.id === i; }); abrirModal('<h3>' + NOME_DOC[d.tipo] + ' nº ' + numDoc(d) + '</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 0">' + esc(d.aluno) + '</p><div class="fi-ac"><button class="btn btn-principal" id="enW">WhatsApp</button><button class="btn btn-claro" id="enE">E-mail</button><button class="btn btn-claro" id="enP">Salvar no computador</button></div>'); $('enW').onclick = function(){ enviarDoc(i, 'whatsapp', lista); }; $('enE').onclick = function(){ enviarDoc(i, 'email', lista); }; $('enP').onclick = function(){ fecharModal(); salvarNoPc(i, PREF.pdfPc === 'perguntar'); }; }; });
 }
 
 /* ---------- CONTRATOS ---------- */
@@ -5198,7 +5213,7 @@ var ECS = [['solteiro(a)', 'Solteiro(a)'], ['casado(a)', 'Casado(a)'], ['divorci
 async function ctForm(aluno, contrato){
   var d = {}; if (aluno) { carregando('ctCorpo', 'Buscando os dados...'); var r = await sb.rpc('dados_para_contrato', { p_aluno: aluno, p_contrato: contrato || null }); if (r.error) return erroEm('ctCorpo', r.error); d = r.data || {}; }
   else d = { inicio: hojeIso(), prazo: 12, cidade: 'Sorocaba', uf: 'SP' };
-  CT = d; var modal = { presencial: 'Presencial', online: 'Online', hibrido: 'Híbrido' }[d.modalidade] || '';
+  CT = d; ctMexeu = false; var modal = { presencial: 'Presencial', online: 'Online', hibrido: 'Híbrido' }[d.modalidade] || '';
   $('ctCorpo').innerHTML = '<div class="dc-b"><div class="dc-q"><div><b>' + esc(d.nome || 'Aluno novo') + '</b><span>' + (d.matricula ? 'Matrícula ' + d.matricula : 'A matrícula é criada junto com o contrato') + (d.anterior ? '<br>Contrato anterior: nº ' + d.anterior + ', até ' + dBr(d.anterior_fim) : '') + '</span></div><button class="link" id="ctTroca">Trocar</button></div>' + (d.remarcadas ? '<div class="fi-nota am">' + (d.remarcadas === 1 ? 'Ainda há 1 aula remarcada' : 'Ainda há ' + d.remarcadas + ' aulas remarcadas') + ' para repor no contrato atual.</div>' : '') + '</div>' +
     '<div class="dc-b"><h3>Aluno</h3><div class="dc-g">' + cp('c_nome', 'Nome completo', 'autocomplete="off"', 'm', d.nome) + cp('c_nascimento', 'Nascimento', 'type="date"', 'p', d.nascimento) + cp('c_cpf', 'CPF', 'inputmode="numeric"', '', cpfFmt(d.cpf)) + cp('c_rg', 'RG', '', '', d.rg) + '</div>' +
       '<div id="ctResp" hidden><h3 style="font-size:15px;margin:6px 0 10px">Responsável financeiro</h3><div class="dc-g">' + cp('c_responsavel', 'Nome completo do responsável', 'autocomplete="off"', 'g', d.responsavel) + cp('c_responsavel_cpf', 'CPF do responsável', 'inputmode="numeric"', '', cpfFmt(d.responsavel_cpf)) + cp('c_responsavel_rg', 'RG do responsável', '', '', d.responsavel_rg) + '</div></div>' +
@@ -5225,8 +5240,8 @@ async function ctForm(aluno, contrato){
     var vazios = ['rg', 'profissao', 'estado_civil', 'email', 'endereco', 'cep', 'cidade', 'uf', 'dias_aula', 'hora_inicio', 'hora_fim', 'modalidade', 'tipo_turma', 'primeiro_venc'].concat(CT.menor ? ['responsavel_rg'] : []).filter(function(k){ return !p[k]; }).map(function(k){ return document.querySelector('label[for=c_' + k + ']').textContent.toLowerCase(); }), c = CT.conta;
     if (!await perguntar('Confere?', '', '<table class="dc-t"><tr><td>Aluno</td><td style="white-space:normal">' + esc(p.nome) + '</td></tr>' + (CT.menor ? '<tr><td>Responsável</td><td style="white-space:normal">' + esc(p.responsavel) + '</td></tr>' : '') + '<tr><td>Período</td><td>' + dBr(p.inicio) + ' a ' + dBr(p.fim) + '</td></tr><tr><td>Mensalidade</td><td>' + rs(c.fin) + '</td></tr><tr class="tot"><td>Total</td><td>' + rs(c.total) + '</td></tr></table>' + (vazios.length ? '<div class="fi-nota am">Vai sair em branco: ' + esc(vazios.join(', ')) + '.</div>' : ''), 'Gerar contrato', 'Voltar')) return;
     var b = this; b.disabled = true; b.textContent = 'Registrando...'; var z = await sb.rpc('emitir_contrato', { p: p }); if (z.error) { b.disabled = false; b.textContent = 'Conferir e gerar'; return toast(traduzErro(z.error), true); }
-    $('ctCorpo').oninput = $('ctCorpo').onchange = null; if (!z.data.teste) BASE = null;
-    mostrarEmitido('ctCorpo', 'contrato', z.data, esc(p.nome) + ' · ' + dBr(p.inicio) + ' a ' + dBr(p.fim) + (z.data.teste && !p.aluno_id ? '<br>Em teste, o aluno não entra no cadastro nem na turma. No contrato oficial, a ficha é criada junto.' : ''), { outro: ctEscolher, lista: function(){ ultimosDocs('ctUlt', ['contrato']); } });
+    $('ctCorpo').oninput = $('ctCorpo').onchange = null; BASE = null; ctMexeu = false;
+    mostrarEmitido('ctCorpo', 'contrato', z.data, esc(p.nome) + ' · ' + dBr(p.inicio) + ' a ' + dBr(p.fim) + (z.data.teste && !p.aluno_id ? '<br>Criei uma ficha de teste, sem matrícula, para você seguir com turma e presença.' : ''), { outro: ctEscolher, lista: function(){ ultimosDocs('ctUlt', ['contrato']); } });
   };
 }
 function ctAchar(){
@@ -5386,7 +5401,7 @@ var MENU = [
   ['Pedagógico', ['notas', 'assessment', 'relAluno', 'materiais']],
   ['Financeiro e gestão', ['dashboard', 'finance', 'cobraluno', 'fechamento', 'relAulas', 'valores', 'freela']],
   ['Administração', ['usuarios', 'avisar', 'nr1', 'saude', 'config']],
-  ['Minha conta', ['sugestoes', 'novidades', 'senha']]
+  ['Minha conta', ['prefs', 'sugestoes', 'novidades', 'senha']]
 ];
 var ATALHOS_PADRAO = { recepcao: ['presencaDia', 'aluno', 'turmas', 'contratos', 'reposicoes', 'renovacoes', 'recibo', 'mensalidade'], professor: ['presenca', 'conversa', 'notas', 'assessment', 'materiais', 'sugestoes'], gestao: ['dashboard', 'presencaDia', 'aluno', 'turmas', 'contratos', 'renovacoes', 'fechamento', 'cobraluno'] };
 function guarda(k, v){ try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
@@ -5396,7 +5411,6 @@ function cartao(id){ return CATALOGO.find(function(c){ return c.id === id; }); }
 function podeId(id){ var c = cartao(id); return !!c && (podeCartao(c) || CATALOGO.some(function(e){ return e.espelho === id && podeCartao(e); })); }
 function menuDaPessoa(){ return MENU.map(function(m){ return [m[0], m[1].filter(podeId).map(cartao)]; }).filter(function(m){ return m[1].length; }); }
 function chaveAt(){ return 'ap_atalhos_' + acesso.equipe_id; }
-function atalhos(){ var p = lerGuarda(chaveAt(), null) || ATALHOS_PADRAO[acesso.perfil === 'recepcao' || acesso.perfil === 'professor' ? acesso.perfil : 'gestao']; return p.filter(podeId).map(cartao); }
 
 /* ---------- menu lateral ---------- */
 function abrirLateral(sim){ var l = $('lateral'), era = l.classList.contains('aberta'); if (sim === era) return; l.classList.toggle('aberta', sim); $('btnMenu').setAttribute('aria-expanded', String(sim)); document.body.style.overflow = sim ? 'hidden' : ''; var f = $('latFundo'); if (sim && !f) { f = document.createElement('div'); f.id = 'latFundo'; f.onclick = function(){ abrirLateral(false); }; $('telaApp').appendChild(f); $('ltFecha').focus(); } else if (!sim) { if (f) f.remove(); $('btnMenu').focus(); } }
@@ -5423,15 +5437,15 @@ if (MQ_ESC && MQ_ESC.addEventListener) MQ_ESC.addEventListener('change', aplicar
 function cartaoAt(c){ return '<button class="card-f ' + c.st + '" data-c="' + c.id + '"><b>' + esc(c.t) + '</b><p>' + esc(c.d) + '</p>' + (c.st === 'fila' ? seloStatus(c) : '') + '</button>'; }
 function desenharMenu(){
   desenharProgresso(); if (!$('ltNav').firstChild) desenharLateral(); var m = menuDaPessoa(), at = atalhos();
-  $('menuCards').innerHTML = '<div class="at-tt"><h2>Seus atalhos</h2><button class="link" id="atEd">Escolher atalhos</button></div><div class="cards">' + (at.length ? at.map(cartaoAt).join('') : '<div class="vazio">Escolha as funções que você mais usa.</div>') + '</div>' +
+  $('menuCards').innerHTML = '<div class="at-tt"><h2>' + (PREF.modoAtalhos === 'auto' ? 'O que você mais usa' : 'Seus atalhos') + '</h2><button class="link" id="atEd">' + (PREF.modoAtalhos === 'auto' ? 'Configurar' : 'Escolher atalhos') + '</button></div><div class="cards">' + (at.length ? at.map(cartaoAt).join('') : '<div class="vazio">Escolha as funções que você mais usa.</div>') + '</div>' +
     '<div class="so-cel"><div class="at-tt"><h2>Tudo no sistema</h2></div>' + m.map(function(s){ return '<details class="ms"><summary>' + esc(s[0]) + '<span>' + s[1].length + '</span></summary>' + s[1].map(function(c){ return '<button data-c="' + c.id + '">' + esc(c.t) + (c.st === 'fila' ? '<small>app de sempre</small>' : '') + '</button>'; }).join('') + '</details>'; }).join('') + '</div>';
-  $('menuCards').querySelectorAll('[data-c]').forEach(function(b){ b.onclick = function(){ abrirCartao(b.getAttribute('data-c')); }; }); $('atEd').onclick = escolherAtalhos;
+  $('menuCards').querySelectorAll('[data-c]').forEach(function(b){ b.onclick = function(){ abrirCartao(b.getAttribute('data-c')); }; }); $('atEd').onclick = PREF.modoAtalhos === 'auto' ? function(){ irPara('prefs'); } : escolherAtalhos;
 }
 function escolherAtalhos(){
   var tem = atalhos().map(function(c){ return c.id; });
-  abrirModal('<h3>Seus atalhos</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 0">Marque até 12. Vale só para você, neste aparelho.</p><div class="at-ed">' + menuDaPessoa().map(function(m){ return '<h4>' + esc(m[0]) + '</h4>' + m[1].map(function(c){ return '<label><input type="checkbox" value="' + c.id + '"' + (tem.indexOf(c.id) >= 0 ? ' checked' : '') + '> ' + esc(c.t) + '</label>'; }).join(''); }).join('') + '</div><div class="fi-ac"><button class="btn btn-principal" id="atOk">Salvar</button><button class="btn btn-claro" id="atPad">Voltar ao padrão</button></div>');
-  $('atOk').onclick = function(){ var l = [].map.call(document.querySelectorAll('.at-ed input:checked'), function(i){ return i.value; }); if (l.length > 12) return toast('Escolha no máximo 12.', true); guarda(chaveAt(), JSON.stringify(tem.filter(function(x){ return l.indexOf(x) >= 0; }).concat(l.filter(function(x){ return tem.indexOf(x) < 0; })))); fecharModal(); desenharMenu(); };
-  $('atPad').onclick = function(){ guarda(chaveAt(), null); fecharModal(); desenharMenu(); };
+  abrirModal('<h3>Seus atalhos</h3><p style="font-size:14px;color:var(--cinza);margin:4px 0 0">Marque até 12. Vale só para você.</p><div class="at-ed">' + menuDaPessoa().map(function(m){ return '<h4>' + esc(m[0]) + '</h4>' + m[1].map(function(c){ return '<label><input type="checkbox" value="' + c.id + '"' + (tem.indexOf(c.id) >= 0 ? ' checked' : '') + '> ' + esc(c.t) + '</label>'; }).join(''); }).join('') + '</div><div class="fi-ac"><button class="btn btn-principal" id="atOk">Salvar</button><button class="btn btn-claro" id="atPad">Voltar ao padrão</button></div>');
+  $('atOk').onclick = function(){ var l = [].map.call(document.querySelectorAll('.at-ed input:checked'), function(i){ return i.value; }); if (l.length > 12) return toast('Escolha no máximo 12.', true); salvarPref({ modoAtalhos: 'manual', atalhos: tem.filter(function(x){ return l.indexOf(x) >= 0; }).concat(l.filter(function(x){ return tem.indexOf(x) < 0; })) }); fecharModal(); if (telaAtual === 'prefs') carregarPrefs(); else desenharMenu(); };
+  $('atPad').onclick = function(){ salvarPref({ modoAtalhos: 'manual', atalhos: null }); fecharModal(); if (telaAtual === 'prefs') carregarPrefs(); else desenharMenu(); };
 }
 
 /* ---------- busca: funcoes, alunos, turmas e contratos. Aceita erro de digitacao e aprende com a equipe ---------- */
@@ -5474,8 +5488,86 @@ async function perguntarSistema(fim){
 }
 $('pgTexto').addEventListener('input', function(){ clearTimeout(pgTempo); pgTempo = setTimeout(perguntarSistema, 250); });
 /* contrato de teste nao cria aluno: explica em vez de dizer que nao achou */
-async function soEmTeste(nome){ var n = semAcento(nome).trim(); if (n.length < 3) return ''; var r = await sb.from('documentos').select('aluno').eq('tipo', 'contrato').eq('teste', true).is('aluno_id', null).limit(50); var x = (r.data || []).find(function(d){ return semAcento(d.aluno).indexOf(n) >= 0; }); return x ? x.aluno + ' só existe em contrato de teste, e contrato de teste não cria aluno. No contrato oficial, a ficha é criada na hora.' : ''; }
+async function soEmTeste(nome){ var n = semAcento(nome).trim(); if (n.length < 3) return ''; var r = await sb.from('documentos').select('aluno').eq('tipo', 'contrato').eq('teste', true).is('aluno_id', null).limit(50); var x = (r.data || []).find(function(d){ return semAcento(d.aluno).indexOf(n) >= 0; }); return x ? x.aluno + ' só existe em contrato de teste, e a ficha de teste foi apagada. Faça outro contrato de teste para criar a ficha de novo.' : ''; }
 function avisoDeTeste(caixa, nome){ soEmTeste(nome).then(function(m){ var v = caixa === 'painelAlunos' ? $('alContagem') : $(caixa) && $(caixa).querySelector('.vazio'); if (m && v) v.textContent = m; }); }
+
+/* ======================= VOLTAR, CONFIGURACOES E ENVIO (6.0.0-beta.21) ======================= */
+var PREF = {}, NAV = [], DOC_PDF = {};
+async function carregarPref(){ var r = await sb.from('preferencias').select('dados').maybeSingle(); PREF = (r.data && r.data.dados) || {}; var v = lerGuarda(chaveAt(), null); if (v && !PREF.atalhos) { salvarPref({ atalhos: v }); guarda(chaveAt(), null); } }
+async function salvarPref(p){ Object.assign(PREF, p); var r = await sb.rpc('salvar_preferencias', { p: p }); if (r.error) toast(traduzErro(r.error), true); return !r.error; }
+function contarUso(id){ if (['prefs', 'senha', 'novidades'].indexOf(id) >= 0) return; PREF.uso = PREF.uso || {}; PREF.uso[id] = (PREF.uso[id] || 0) + 1; sb.rpc('contar_uso', { p_cartao: id }).then(function(){}, function(){}); }
+function atalhosPadrao(){ return ATALHOS_PADRAO[acesso.perfil === 'recepcao' || acesso.perfil === 'professor' ? acesso.perfil : 'gestao']; }
+/* automatico: as mais abertas primeiro; enquanto ha pouco uso, completa com o padrao do perfil */
+function atalhos(){
+  var pad = atalhosPadrao(), l;
+  if (PREF.modoAtalhos === 'auto') { var u = PREF.uso || {}; l = Object.keys(u).filter(podeId).sort(function(a, b){ return u[b] - u[a]; }).slice(0, 12); pad.forEach(function(x){ if (l.length < 8 && l.indexOf(x) < 0) l.push(x); }); } else l = PREF.atalhos || pad;
+  return l.filter(podeId).map(cartao);
+}
+
+/* ---------- voltar: um passo de cada vez, ate o Inicio ---------- */
+function anotarTela(){ var h = location.hash || '#/inicio', n = NAV.length; if (h === '#/recepcao') h = '#/inicio'; if (NAV[n - 1] === h) return; if (h === '#/inicio') NAV = [h]; else if (n > 1 && NAV[n - 2] === h) NAV.pop(); else { if (!n) NAV.push('#/inicio'); NAV.push(h); if (NAV.length > 60) NAV.splice(1, 1); } }
+async function voltarUm(){
+  var painel = PAINEIS[telaAtual] && $(PAINEIS[telaAtual]), passo = painel && ['dcOutro', 'ctTroca', 'afTroca', 'bxTroca', 'rcTroca', 'rmTroca'].map($).find(function(b){ return b && painel.contains(b); });
+  if (passo) { if (passo.id === 'ctTroca' && $('c_nome') && ctMexeu && !await perguntar('Sair sem gerar o contrato?', 'O que você preencheu nesta tela se perde.', '', 'Sair', 'Continuar preenchendo')) return; return passo.click(); }
+  var ant = NAV.length > 1 ? NAV[NAV.length - 2] : '#/inicio'; NAV.pop(); NAV.pop(); if (location.hash === ant) rotear(); else location.hash = ant;
+}
+var ctMexeu = false; $('ctCorpo').addEventListener('input', function(e){ ctMexeu = /^c_/.test(e.target.id); });
+$('btVolta').onclick = voltarUm; $('btInicio').onclick = function(){ irPara('inicio'); };
+
+/* ---------- configuracoes ---------- */
+var PASTAS_ROT = { '18': 'Contratos 18+', menor: 'Contratos de menor', adendo: 'Adendos', baixa: 'Baixas', recibo: 'Recibos' };
+function op(nome, val, atual, t, d){ return '<label class="pf-o"><input type="radio" name="' + nome + '" value="' + val + '"' + (atual === val ? ' checked' : '') + '><span><b>' + t + '</b><span>' + d + '</span></span></label>'; }
+function carregarPrefs(){
+  var modo = PREF.modoAtalhos || 'manual', pc = PREF.pdfPc || 'sempre', tema = guarda('ap_tema') || 'sistema', at = atalhos();
+  $('pfCorpo').innerHTML = '<section class="pf"><h3>Atalhos do Início</h3><p>Hoje: ' + (at.length ? at.map(function(c){ return esc(c.t); }).join(', ') : 'nenhum') + '.</p>' + op('pfAt', 'manual', modo, 'Manual', 'Você escolhe até 12 funções.') + op('pfAt', 'auto', modo, 'Automático', 'O sistema conta o que você mais abre e coloca na frente, até 12.') + (modo === 'manual' ? '<div class="fi-ac"><button class="btn btn-claro" id="pfEsc">Escolher atalhos</button></div>' : '') + '</section>' +
+    (podeTela('contratos') ? '<section class="pf"><h3>Quando um PDF fica pronto</h3><p>O documento sempre vai para o Drive da escola. Aqui você decide sobre a cópia no computador.</p>' + op('pfPc', 'sempre', pc, 'Salvar sozinho', 'Vai para a pasta Downloads, sem perguntar.') + op('pfPc', 'perguntar', pc, 'Perguntar onde salvar', 'Aparece um botão para escolher a pasta e o nome. Se o navegador não deixar escolher, vai para Downloads.') + op('pfPc', 'nao', pc, 'Só no Drive', 'Não guarda cópia no computador.') + '</section>' : '') +
+    (eGestao() ? '<section class="pf"><h3>Pastas do Drive</h3><p>Onde cada documento oficial é guardado. Vale para toda a equipe. Os de teste vão sempre para "Testes do sistema novo".</p><div id="pfPastas"><button class="btn btn-claro" id="pfVer" style="width:auto">Ver e mudar as pastas</button></div></section>' : '') +
+    '<section class="pf"><h3>Tema</h3><p>Vale só neste aparelho.</p><div class="pf-t">' + [['claro', 'Claro'], ['escuro', 'Escuro'], ['sistema', 'Igual ao aparelho']].map(function(x){ return '<button data-t="' + x[0] + '" aria-pressed="' + (x[0] === tema) + '">' + x[1] + '</button>'; }).join('') + '</div></section>';
+  $('pfCorpo').querySelectorAll('input[name=pfAt]').forEach(function(i){ i.onchange = async function(){ await salvarPref({ modoAtalhos: i.value }); carregarPrefs(); }; });
+  $('pfCorpo').querySelectorAll('input[name=pfPc]').forEach(function(i){ i.onchange = async function(){ if (await salvarPref({ pdfPc: i.value })) toast('Configuração salva.'); }; });
+  $('pfCorpo').querySelectorAll('[data-t]').forEach(function(b){ b.onclick = function(){ guarda('ap_tema', b.getAttribute('data-t')); aplicarTema(); carregarPrefs(); }; });
+  if ($('pfEsc')) $('pfEsc').onclick = escolherAtalhos; if ($('pfVer')) $('pfVer').onclick = function(){ verPastas({}); };
+}
+async function verPastas(p){
+  carregando('pfPastas', 'Conferindo no Drive...'); var r = await chamarPonte('betaPastas', p); if (!$('pfPastas')) return; if (!r.sucesso) { toast(r.erro, true); if (p.tipo) return verPastas({}); $('pfPastas').innerHTML = '<div class="vazio">' + esc(r.erro) + '</div>'; return; }
+  if (p.tipo) toast('Pasta salva.');
+  $('pfPastas').innerHTML = r.pastas.map(function(x){ return '<div class="lb-l"><div class="m"><b>' + PASTAS_ROT[x.tipo] + '</b><span>' + esc(x.nome) + (x.padrao ? ' · a de sempre' : '') + '</span></div><a class="link" target="_blank" rel="noopener" href="' + esc(x.url) + '">Abrir</a><button class="btn btn-claro" data-pa="' + x.tipo + '">Mudar</button></div>'; }).join('');
+  $('pfPastas').querySelectorAll('[data-pa]').forEach(function(b){ b.onclick = async function(){ var t = b.getAttribute('data-pa'), v = await perguntar('Pasta de ' + PASTAS_ROT[t], 'Abra a pasta no Google Drive, copie o endereço da barra do navegador e cole aqui. Em branco, volta para a pasta de sempre.', cp('paL', 'Endereço da pasta', 'autocomplete="off" placeholder="https://drive.google.com/drive/folders/..."', '', ''), 'Salvar', 'Cancelar', function(){ return $('paL').value.trim(); });
+    if (v === null) return; var m = v.match(/folders\/([\w-]{10,})/) || v.match(/^([\w-]{20,})$/); if (v && !m) return toast('Esse endereço não parece ser de uma pasta do Drive.', true); verPastas({ tipo: t, pasta: m ? m[1] : '' }); }; });
+}
+
+/* ---------- PDF: salvar no computador ---------- */
+function b64Blob(b){ var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return new Blob([a], { type: 'application/pdf' }); }
+async function pdfDoDoc(id){ if (DOC_PDF[id]) return DOC_PDF[id]; var r = await chamarPonte('betaBaixarDocumento', { id: id }); if (!r.sucesso) { toast(r.erro, true); return null; } return DOC_PDF[id] = { blob: b64Blob(r.base64), nome: r.nome }; }
+async function salvarNoPc(id, perguntaPasta){
+  var d = await pdfDoDoc(id); if (!d) return;
+  if (perguntaPasta && window.showSaveFilePicker) { try { var h = await showSaveFilePicker({ suggestedName: d.nome, types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] }), w = await h.createWritable(); await w.write(d.blob); await w.close(); return toast('PDF salvo.'); } catch (e) { if (e && e.name === 'AbortError') return; } }
+  baixarBlob(d.blob, d.nome); toast('PDF salvo em Downloads.');
+}
+
+/* ---------- enviar por WhatsApp ou e-mail ---------- */
+var NOME_ENVIO = { contrato: 'o contrato', adendo: 'o adendo de afastamento', baixa: 'o recibo de baixa', recibo: 'o recibo', mensalidade: 'o recibo de mensalidade' };
+async function enviarDoc(id, canal, depois){
+  var r = await sb.rpc('dados_envio', { p_id: id }); if (r.error) return toast(traduzErro(r.error), true); var d = r.data, quem = _primeiro(d.responsavel || d.aluno), txt = 'Oi, ' + quem + '! Aqui é da Espresso English. Segue ' + NOME_ENVIO[d.tipo] + (d.responsavel ? ' de ' + d.aluno : '') + ' em PDF.' + (d.tipo === 'contrato' || d.tipo === 'adendo' ? ' Confira os dados, por favor, e nos avise se estiver tudo certo para assinar.' : ' Qualquer dúvida, é só chamar.');
+  var aviso = d.teste ? '<div class="fi-nota am" style="margin-top:0">' + (canal === 'email' ? 'Documento de teste: vai só para o seu e-mail, nunca para o aluno.' : 'Documento de teste: o WhatsApp abre sem o número do aluno. Escolha um contato seu.') + '</div>' : '';
+  var cel = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  if (canal === 'email') {
+    abrirModal('<h3>Enviar por e-mail</h3>' + aviso + '<div class="dc-g" style="margin-top:12px">' + cp('evP', 'Para', 'type="email"' + (d.teste ? ' disabled' : ''), 'g', d.teste ? d.meu_email : d.email) + cp('evA', 'Assunto', 'maxlength="150"', 'g', NOME_DOC[d.tipo] + ' nº ' + numDoc(d) + ' · Espresso English') + '</div><div class="campo"><label for="evM">Mensagem</label><textarea id="evM" maxlength="4000" style="min-height:130px">' + esc(txt) + '</textarea></div><p style="font-size:13px;color:var(--cinza);margin:0">O PDF vai em anexo. As respostas chegam em contato@espressoenglish.com.br.</p><div class="fi-ac"><button class="btn btn-principal" id="evOk">Enviar e-mail</button></div>');
+    $('evOk').onclick = async function(){ var p = $('evP').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p)) return toast('Confira o e-mail.', true); this.disabled = true; this.textContent = 'Enviando...'; var z = await chamarPonte('betaEnviarDocumento', { id: id, para: p, assunto: $('evA').value.trim(), mensagem: $('evM').value }); if (!z.sucesso) { if ($('evOk')) { $('evOk').disabled = false; $('evOk').textContent = 'Enviar e-mail'; } return toast(z.erro, true); } fecharModal(); toast(z.aviso || 'E-mail enviado para ' + z.para + '.'); if (depois) depois(); };
+    return;
+  }
+  abrirModal('<h3>Enviar pelo WhatsApp</h3>' + aviso + '<div class="campo" style="margin-top:12px"><label for="evF">WhatsApp de ' + esc(quem) + '</label><input id="evF" inputmode="tel"' + (d.teste ? ' disabled' : '') + ' value="' + esc(d.teste ? '' : fone(d.telefone || '')) + '"></div><div class="campo"><label for="evM">Mensagem</label><textarea id="evM" style="min-height:110px">' + esc(txt) + '</textarea></div><p id="evD" style="font-size:14px;line-height:1.5;margin:0">Buscando o PDF...</p><div class="fi-ac"><button class="btn btn-principal" id="evOk" disabled>Aguarde</button></div>');
+  var pdf = await pdfDoDoc(id); if (!$('evOk')) return; if (!pdf) return fecharModal();
+  var arq = new File([pdf.blob], pdf.nome, { type: 'application/pdf' }), junto = cel && navigator.canShare && navigator.canShare({ files: [arq] });
+  $('evD').textContent = junto ? 'Toque no botão, escolha o WhatsApp e a conversa. O PDF já vai anexado.' : 'O PDF é salvo no aparelho e a conversa abre com a mensagem pronta. Aí é só arrastar o PDF para a conversa e enviar.'; $('evOk').disabled = false; $('evOk').textContent = junto ? 'Compartilhar o PDF' : 'Salvar o PDF e abrir a conversa';
+  $('evOk').onclick = async function(){ var n = $('evF').value.replace(/\D/g, ''), m = $('evM').value; if (!d.teste && !junto && n.length < 10) return toast('Confira o número, com DDD.', true);
+    if (junto) { try { await navigator.share({ files: [arq], text: m }); } catch (e) { return; } } else { baixarBlob(pdf.blob, pdf.nome); window.open(n ? linkWhats(n, m) : cel ? 'https://wa.me/?text=' + encodeURIComponent(m) : 'https://web.whatsapp.com/send?text=' + encodeURIComponent(m), 'espresso_whats', 'noopener'); }
+    fecharModal(); sb.rpc('registrar_envio', { p_id: id, p_canal: 'whatsapp', p_destino: d.teste ? 'teste' : n || 'compartilhado' }).then(function(){ if (depois) depois(); }, function(){}); };
+}
+
+/* ---------- ficha de teste ---------- */
+function fichaTeste(a){ if (!a.teste) return; $('fichaCorpo').insertAdjacentHTML('afterbegin', '<div class="fi-nota am" style="margin-top:0"><b>Ficha de teste.</b> Veio de um contrato de teste, não tem matrícula e fica fora da meta e do painel. Pode colocar em turma e lançar presença à vontade.<div class="fi-ac"><button class="btn btn-claro" id="ftApaga">Apagar esta ficha</button></div></div>');
+  $('ftApaga').onclick = async function(){ if (!await perguntar('Apagar ' + a.nome + '?', 'Some da turma, da chamada e do cadastro. O contrato de teste continua na lista de documentos.', '', 'Apagar', 'Cancelar')) return; var z = await sb.rpc('apagar_aluno_teste', { p_aluno: a.id }); if (z.error) return toast(traduzErro(z.error), true); BASE = null; toast('Ficha de teste apagada.'); irPara('alunos'); }; }
 
 var erroUrl = new URLSearchParams(location.hash.slice(1) || location.search).get('error_description');
 setModo('entrar');
